@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-11-30T13:53:20.918Z",
+  "gerado_em": "2026-11-30T14:04:13.372Z",
   "cutoff_dias": 90,
   "dias_entrada": 3,
   "lojas": {
@@ -2302,12 +2302,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 2.88,
             "cod_erp": "79887",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 1.44
           },
           {
             "cprod": "98815",
@@ -2331,12 +2332,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 6.12,
             "cod_erp": "79889",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 3.85
           },
           {
             "cprod": "98865",
@@ -2447,12 +2449,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 14.98,
             "cod_erp": "79891",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 7.7
           },
           {
             "cprod": "98942",
@@ -2911,12 +2914,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 9.54,
             "cod_erp": "79894",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 4.24
           },
           {
             "cprod": "99046",
@@ -3906,14 +3910,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0,
-            "preco_atual": 46.1,
+            "preco_atual": 54.9,
             "cod_erp": "79001",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "39269090",
             "cest": null,
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 27.38
           },
           {
             "cprod": "IMCB301BB",
@@ -3935,14 +3940,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0,
-            "preco_atual": 46.1,
+            "preco_atual": 54.9,
             "cod_erp": "79000",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "39269090",
             "cest": null,
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 27.38
           },
           {
             "cprod": "BIPAM517BB",
@@ -3964,14 +3970,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0,
-            "preco_atual": 54.76,
+            "preco_atual": 54.9,
             "cod_erp": "205115",
-            "match_tipo": "ean*",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "39269090",
             "cest": null,
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 27.38
           },
           {
             "cprod": "IMC300BB",
@@ -3993,14 +4000,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0,
-            "preco_atual": 54.76,
+            "preco_atual": 54.9,
             "cod_erp": "205116",
-            "match_tipo": "ean*",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "39269090",
             "cest": null,
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 27.38
           },
           {
             "cprod": "IMC301B",
@@ -4022,14 +4030,15 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0,
-            "preco_atual": 52.38,
+            "preco_atual": 51.9,
             "cod_erp": "205117",
-            "match_tipo": "ean*",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "39269090",
             "cest": null,
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 26.19
           },
           {
             "cprod": "FV301BB",
@@ -4053,12 +4062,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 33.9,
             "cod_erp": "205051",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "39269090",
             "cest": null,
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 16.95
           },
           {
             "cprod": "BFR04BB",
@@ -4082,12 +4092,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 23.8,
             "cod_erp": "204961",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "39269090",
             "cest": null,
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 11.9
           },
           {
             "cprod": "BFR05BB",
@@ -4111,12 +4122,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 23.8,
             "cod_erp": "204962",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "39269090",
             "cest": null,
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 11.9
           },
           {
             "cprod": "CB02BB",
@@ -4140,12 +4152,13 @@
             "credito_icms_pct": 0.04003128555176337,
             "preco_atual": 27.44,
             "cod_erp": "78998",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "35061090",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 23.44
           },
           {
             "cprod": "NNS02B",
@@ -4169,12 +4182,13 @@
             "credito_icms_pct": 0.040031897926634766,
             "preco_atual": 11.9,
             "cod_erp": "52264",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "67041900",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 11.47
           },
           {
             "cprod": "NNH01BB",
@@ -4198,12 +4212,13 @@
             "credito_icms_pct": 0.04002866502866503,
             "preco_atual": 32.56,
             "cod_erp": "205045",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "67041900",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 16.28
           },
           {
             "cprod": "NNH02BB",
@@ -4227,12 +4242,13 @@
             "credito_icms_pct": 0.03994732221246707,
             "preco_atual": 22.78,
             "cod_erp": "205046",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "67041900",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 11.39
           },
           {
             "cprod": "NNH03BB",
@@ -4256,12 +4272,13 @@
             "credito_icms_pct": 0.040058479532163745,
             "preco_atual": 22.78,
             "cod_erp": "205047",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "67041900",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 11.4
           },
           {
             "cprod": "KPEG04BB",
@@ -4283,14 +4300,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.04003267973856209,
-            "preco_atual": 28.9,
+            "preco_atual": 26,
             "cod_erp": "5376",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "35061090",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 16.32
           },
           {
             "cprod": "KPEG06BB",
@@ -4312,14 +4330,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.039990421455938695,
-            "preco_atual": 36.9,
+            "preco_atual": 32,
             "cod_erp": "9843",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "35061090",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 20.88
           },
           {
             "cprod": "KFMS06SBB",
@@ -4372,12 +4391,13 @@
             "credito_icms_pct": 0.039993917274939166,
             "preco_atual": 21.92,
             "cod_erp": "204936",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 10.96
           },
           {
             "cprod": "NS01BB",
@@ -4399,14 +4419,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.04001185536455246,
-            "preco_atual": 32.9,
+            "preco_atual": 29.16,
             "cod_erp": "57388",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 16.87
           },
           {
             "cprod": "BSS01BB",
@@ -4428,14 +4449,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0,
-            "preco_atual": 59.9,
+            "preco_atual": 5.9,
             "cod_erp": "7911",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33072010",
             "cest": "2002700",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 21.52
           },
           {
             "cprod": "BSS02BB",
@@ -4457,14 +4479,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0,
-            "preco_atual": 59.9,
+            "preco_atual": 15.9,
             "cod_erp": "7901",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33072010",
             "cest": "2002700",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 21.43
           },
           {
             "cprod": "BSS03BB",
@@ -4517,12 +4540,13 @@
             "credito_icms_pct": 0.11999374217772217,
             "preco_atual": 63.92,
             "cod_erp": "204061",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 31.96
           },
           {
             "cprod": "ECB05B",
@@ -4546,12 +4570,13 @@
             "credito_icms_pct": 0.11999374217772217,
             "preco_atual": 63.92,
             "cod_erp": "204062",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 31.96
           },
           {
             "cprod": "ECB09B",
@@ -4575,12 +4600,13 @@
             "credito_icms_pct": 0.11999374217772217,
             "preco_atual": 63.92,
             "cod_erp": "204063",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 31.96
           },
           {
             "cprod": "SLB01B",
@@ -4604,12 +4630,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 28.44,
             "cod_erp": "204064",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "34013000",
             "cest": "2003700",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 11.52
           },
           {
             "cprod": "SLB05B",
@@ -4633,12 +4660,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 28.44,
             "cod_erp": "204065",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "34013000",
             "cest": "2003700",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 11.52
           },
           {
             "cprod": "SLB09B",
@@ -4662,12 +4690,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 23.04,
             "cod_erp": "204595",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "34013000",
             "cest": "2003700",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 11.52
           },
           {
             "cprod": "LCB05B",
@@ -4691,12 +4720,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 31.98,
             "cod_erp": "202520",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33072090",
             "cest": "2002901",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 9.06
           },
           {
             "cprod": "LCB06B",
@@ -4720,12 +4750,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 31.98,
             "cod_erp": "202521",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33072090",
             "cest": "2002901",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 9.04
           },
           {
             "cprod": "LCB08B",
@@ -4749,12 +4780,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 31.98,
             "cod_erp": "202519",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33072090",
             "cest": "2002901",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 9.04
           },
           {
             "cprod": "RBTB01BB",
@@ -4776,14 +4808,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.0399810926852326,
-            "preco_atual": 0.1,
+            "preco_atual": 7.05,
             "cod_erp": "204098",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "82121010",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 3.53
           },
           {
             "cprod": "TWZ01BB",
@@ -4807,12 +4840,13 @@
             "credito_icms_pct": 0.039968652037617555,
             "preco_atual": 17.9,
             "cod_erp": "14988",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "82032090",
             "cest": "2005300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 12.76
           },
           {
             "cprod": "TWZ11BB",
@@ -4834,14 +4868,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.04000466526708654,
-            "preco_atual": 23.9,
+            "preco_atual": 22.8,
             "cod_erp": "57382",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "82032090",
             "cest": "2005300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 14.29
           },
           {
             "cprod": "TWZB01BB",
@@ -4863,14 +4898,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998780859494056,
-            "preco_atual": 0.11,
+            "preco_atual": 3.9,
             "cod_erp": "28366",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "82032090",
             "cest": "2005300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 2.28
           },
           {
             "cprod": "TWZB02BB",
@@ -4892,14 +4928,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998780859494056,
-            "preco_atual": 0.11,
+            "preco_atual": 3.9,
             "cod_erp": "28367",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "82032090",
             "cest": "2005300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 2.28
           },
           {
             "cprod": "TWZB03BB",
@@ -4921,14 +4958,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998780859494056,
-            "preco_atual": 6.89,
+            "preco_atual": 5.43,
             "cod_erp": "52210",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "82032090",
             "cest": "2005300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 2.28
           },
           {
             "cprod": "SB303BXSET01BB",
@@ -4950,14 +4988,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.0400171706572546,
-            "preco_atual": 0.29,
+            "preco_atual": 4.9,
             "cod_erp": "28364",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "68053090",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 4.37
           },
           {
             "cprod": "CCS01BB",
@@ -5039,12 +5078,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 45.88,
             "cod_erp": "204092",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33051000",
             "cest": "2001700",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 18.35
           },
           {
             "cprod": "CCS06BB",
@@ -5068,12 +5108,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 45.88,
             "cod_erp": "204093",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33051000",
             "cest": "2001700",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 18.35
           },
           {
             "cprod": "CCS07BB",
@@ -5095,14 +5136,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0,
-            "preco_atual": 45.88,
+            "preco_atual": 50.9,
             "cod_erp": "204094",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33051000",
             "cest": "2001700",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 18.35
           },
           {
             "cprod": "KEW01DBB",
@@ -5155,12 +5197,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 94.16,
             "cod_erp": "204070",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33059000",
             "cest": "2002000",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 29.43
           },
           {
             "cprod": "UC20BB",
@@ -5184,12 +5227,13 @@
             "credito_icms_pct": 0.04002297970126388,
             "preco_atual": 52.22,
             "cod_erp": "204599",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 26.11
           },
           {
             "cprod": "RFS01BB",
@@ -5213,12 +5257,13 @@
             "credito_icms_pct": 0.040007080899274204,
             "preco_atual": 23,
             "cod_erp": "28361",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 16.45
           },
           {
             "cprod": "CPS01B",
@@ -5271,12 +5316,13 @@
             "credito_icms_pct": 0.03997481901164621,
             "preco_atual": 44.86,
             "cod_erp": "202506",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 10.71
           },
           {
             "cprod": "CPS03B",
@@ -5300,12 +5346,13 @@
             "credito_icms_pct": 0.03997481901164621,
             "preco_atual": 39.36,
             "cod_erp": "79033",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 10.78
           },
           {
             "cprod": "MBS02B",
@@ -5329,12 +5376,13 @@
             "credito_icms_pct": 0.04003460751927009,
             "preco_atual": 44.86,
             "cod_erp": "202501",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 20.8
           },
           {
             "cprod": "RMPS15BR",
@@ -5358,12 +5406,13 @@
             "credito_icms_pct": 0.03997539975399754,
             "preco_atual": 57.36,
             "cod_erp": "202512",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 26.54
           },
           {
             "cprod": "RMPS16BR",
@@ -5387,12 +5436,13 @@
             "credito_icms_pct": 0.03997539975399754,
             "preco_atual": 57.36,
             "cod_erp": "202517",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 26.52
           },
           {
             "cprod": "RMLP01BB",
@@ -5416,12 +5466,13 @@
             "credito_icms_pct": 0.03998505231689088,
             "preco_atual": 17.84,
             "cod_erp": "205049",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 8.06
           },
           {
             "cprod": "RMLP02BB",
@@ -5445,12 +5496,13 @@
             "credito_icms_pct": 0.03998505231689088,
             "preco_atual": 17.84,
             "cod_erp": "204086",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 8.09
           },
           {
             "cprod": "RMLP03BB",
@@ -5474,12 +5526,13 @@
             "credito_icms_pct": 0.03998505231689088,
             "preco_atual": 17.84,
             "cod_erp": "204077",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 8.07
           },
           {
             "cprod": "RMLP04BB",
@@ -5503,12 +5556,13 @@
             "credito_icms_pct": 0.03998505231689088,
             "preco_atual": 17.84,
             "cod_erp": "204078",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 8.06
           },
           {
             "cprod": "RMLP05BB",
@@ -5530,14 +5584,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998505231689088,
-            "preco_atual": 13.9,
+            "preco_atual": 12.52,
             "cod_erp": "62525",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 8.05
           },
           {
             "cprod": "RMLP06BB",
@@ -5559,14 +5614,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998505231689088,
-            "preco_atual": 13.9,
+            "preco_atual": 12.52,
             "cod_erp": "62526",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 8.06
           },
           {
             "cprod": "RMLP08BB",
@@ -5588,14 +5644,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998505231689088,
-            "preco_atual": 13.92,
+            "preco_atual": 8.9,
             "cod_erp": "11478",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 8.05
           },
           {
             "cprod": "RMLP14BB",
@@ -5617,14 +5674,15 @@
             "cst": "800",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998505231689088,
-            "preco_atual": 13.9,
+            "preco_atual": 8.9,
             "cod_erp": "11480",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 8.06
           }
         ],
         "uf": "ES"
@@ -7772,12 +7830,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 3.58,
             "cod_erp": "79884",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 1.72
           },
           {
             "cprod": "98536",
@@ -7830,12 +7889,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 4.12,
             "cod_erp": "79885",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 2.02
           },
           {
             "cprod": "98815",
@@ -7859,12 +7919,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 6.12,
             "cod_erp": "79889",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 3.85
           },
           {
             "cprod": "98865",
@@ -7975,12 +8036,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 10.28,
             "cod_erp": "79890",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 5.04
           },
           {
             "cprod": "98889",
@@ -8120,12 +8182,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 7.18,
             "cod_erp": "79892",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 4.41
           },
           {
             "cprod": "99001",
@@ -8991,14 +9054,15 @@
             "cst": "000",
             "icms_pct": 7,
             "credito_icms_pct": 0,
-            "preco_atual": 100.9,
+            "preco_atual": 98.9,
             "cod_erp": "64526",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33059000",
             "cest": "2002100",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 47.1
           }
         ],
         "uf": "MG"
@@ -9401,12 +9465,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 2.84,
             "cod_erp": "79886",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 1.42
           },
           {
             "cprod": "98592",
@@ -9575,12 +9640,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 6.12,
             "cod_erp": "79889",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 3.85
           },
           {
             "cprod": "98823",
@@ -9865,12 +9931,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 14.98,
             "cod_erp": "79891",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 7.7
           },
           {
             "cprod": "98942",
@@ -10039,12 +10106,13 @@
             "credito_icms_pct": 0,
             "preco_atual": 9.54,
             "cod_erp": "79894",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 4.24
           },
           {
             "cprod": "99036",
@@ -10197,14 +10265,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200139470013947,
-            "preco_atual": 47.8,
+            "preco_atual": 38.9,
             "cod_erp": "204887",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 18.32
           },
           {
             "cprod": "8485",
@@ -10226,14 +10295,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 61.8,
+            "preco_atual": 58.9,
             "cod_erp": "78195",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.33
           },
           {
             "cprod": "8486",
@@ -10255,14 +10325,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 61.8,
+            "preco_atual": 58.9,
             "cod_erp": "78196",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 36.9
           },
           {
             "cprod": "8489",
@@ -10284,14 +10355,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 648,
+            "preco_atual": 58.9,
             "cod_erp": "62177",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.33
           },
           {
             "cprod": "8490",
@@ -10313,14 +10385,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 18,
+            "preco_atual": 58.9,
             "cod_erp": "62178",
-            "match_tipo": "balanco",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.33
           },
           {
             "cprod": "8504",
@@ -10342,14 +10415,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 58.6,
+            "preco_atual": 55.9,
             "cod_erp": "78202",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 36.9
           },
           {
             "cprod": "8505",
@@ -10371,14 +10445,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 58.6,
+            "preco_atual": 55.9,
             "cod_erp": "78203",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.28
           },
           {
             "cprod": "8506",
@@ -10400,14 +10475,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 58.6,
+            "preco_atual": 55.9,
             "cod_erp": "78204",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 36.9
           },
           {
             "cprod": "8823",
@@ -10429,14 +10505,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200079554494829,
-            "preco_atual": 83.8,
+            "preco_atual": 67.9,
             "cod_erp": "204888",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 32.28
           },
           {
             "cprod": "8824",
@@ -10458,14 +10535,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200079554494829,
-            "preco_atual": 83.8,
+            "preco_atual": 67.9,
             "cod_erp": "204889",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 32.28
           },
           {
             "cprod": "8826",
@@ -10487,14 +10565,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200079554494829,
-            "preco_atual": 83.8,
+            "preco_atual": 67.9,
             "cod_erp": "204890",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 41.9
           },
           {
             "cprod": "8828",
@@ -10516,14 +10595,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200079554494829,
-            "preco_atual": 83.8,
+            "preco_atual": 67.9,
             "cod_erp": "204891",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 41.9
           },
           {
             "cprod": "8844",
@@ -10545,14 +10625,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 61.8,
+            "preco_atual": 59.9,
             "cod_erp": "202699",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.2
           },
           {
             "cprod": "8845",
@@ -10574,14 +10655,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 61.8,
+            "preco_atual": 59.9,
             "cod_erp": "202700",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.2
           },
           {
             "cprod": "8847",
@@ -10603,14 +10685,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 61.8,
+            "preco_atual": 59.9,
             "cod_erp": "202702",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.2
           },
           {
             "cprod": "8848",
@@ -10632,14 +10715,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 61.8,
+            "preco_atual": 59.9,
             "cod_erp": "202703",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.2
           },
           {
             "cprod": "8941",
@@ -10661,14 +10745,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000710732054018,
-            "preco_atual": 74.4,
+            "preco_atual": 70.9,
             "cod_erp": "79874",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 46.9
           },
           {
             "cprod": "8942",
@@ -10690,14 +10775,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000710732054018,
-            "preco_atual": 69,
+            "preco_atual": 70.9,
             "cod_erp": "78183",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 36.48
           },
           {
             "cprod": "8943",
@@ -10719,14 +10805,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000710732054018,
-            "preco_atual": 69,
+            "preco_atual": 70.9,
             "cod_erp": "78184",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 36.48
           },
           {
             "cprod": "8944",
@@ -10748,14 +10835,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000710732054018,
-            "preco_atual": 74.4,
+            "preco_atual": 70.9,
             "cod_erp": "79120",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.99
           },
           {
             "cprod": "8647",
@@ -10777,14 +10865,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 97.6,
+            "preco_atual": 78.9,
             "cod_erp": "204892",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 37.56
           },
           {
             "cprod": "8648",
@@ -10806,14 +10895,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 83.6,
+            "preco_atual": 78.9,
             "cod_erp": "78945",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 37.72
           },
           {
             "cprod": "8649",
@@ -10835,14 +10925,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 83.6,
+            "preco_atual": 78.9,
             "cod_erp": "78943",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 37.56
           },
           {
             "cprod": "8651",
@@ -10864,14 +10955,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 97.6,
+            "preco_atual": 78.9,
             "cod_erp": "204893",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 37.56
           },
           {
             "cprod": "9011",
@@ -10893,14 +10985,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000928505106778,
-            "preco_atual": 57.8,
+            "preco_atual": 54.9,
             "cod_erp": "78939",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 35.9
           },
           {
             "cprod": "9036",
@@ -10951,14 +11044,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000928505106778,
-            "preco_atual": 71.8,
+            "preco_atual": 56.9,
             "cod_erp": "204725",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 35.9
           },
           {
             "cprod": "8865",
@@ -10980,14 +11074,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 69.4,
+            "preco_atual": 76.9,
             "cod_erp": "78188",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 48.8
           },
           {
             "cprod": "9027",
@@ -11009,14 +11104,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000928505106778,
-            "preco_atual": 59.8,
+            "preco_atual": 58.9,
             "cod_erp": "79869",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 35.9
           },
           {
             "cprod": "8589",
@@ -11038,14 +11134,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12,
-            "preco_atual": 46.8,
+            "preco_atual": 50.9,
             "cod_erp": "78181",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 31.5
           },
           {
             "cprod": "8592",
@@ -11067,14 +11164,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12,
-            "preco_atual": 51.8,
+            "preco_atual": 50.9,
             "cod_erp": "78922",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 23.98
           },
           {
             "cprod": "9003",
@@ -11096,14 +11194,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12,
-            "preco_atual": 46.8,
+            "preco_atual": 52.9,
             "cod_erp": "78180",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 22.22
           },
           {
             "cprod": "9046",
@@ -11125,14 +11224,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000777000777002,
-            "preco_atual": 79.8,
+            "preco_atual": 68.9,
             "cod_erp": "204018",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 42.9
           },
           {
             "cprod": "9056",
@@ -11154,14 +11254,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000777000777002,
-            "preco_atual": 85.8,
+            "preco_atual": 68.9,
             "cod_erp": "204015",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 32.99
           },
           {
             "cprod": "8536",
@@ -11183,14 +11284,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 66.4,
+            "preco_atual": 52.9,
             "cod_erp": "204729",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 25.55
           },
           {
             "cprod": "8538",
@@ -11212,14 +11314,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 66.4,
+            "preco_atual": 52.9,
             "cod_erp": "204894",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 25.45
           },
           {
             "cprod": "8537",
@@ -11241,14 +11344,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 53,
+            "preco_atual": 52.9,
             "cod_erp": "78926",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 25.59
           },
           {
             "cprod": "8815",
@@ -11270,14 +11374,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 46.8,
+            "preco_atual": 52.9,
             "cod_erp": "78218",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 33.2
           },
           {
             "cprod": "8909",
@@ -11299,14 +11404,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 53,
+            "preco_atual": 52.9,
             "cod_erp": "79131",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 24.8
           },
           {
             "cprod": "8937",
@@ -11328,14 +11434,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 46.8,
+            "preco_atual": 52.9,
             "cod_erp": "78219",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 33.2
           },
           {
             "cprod": "9001",
@@ -11357,14 +11464,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001114827201784,
-            "preco_atual": 46.8,
+            "preco_atual": 48.9,
             "cod_erp": "78182",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 21.91
           },
           {
             "cprod": "8891",
@@ -11386,14 +11494,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200139470013947,
-            "preco_atual": 39.8,
+            "preco_atual": 38.9,
             "cod_erp": "78931",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 23.9
           },
           {
             "cprod": "9047",
@@ -11415,14 +11524,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000879507475813,
-            "preco_atual": 72,
+            "preco_atual": 59.9,
             "cod_erp": "204017",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 37.9
           },
           {
             "cprod": "9066",
@@ -11444,14 +11554,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12,
-            "preco_atual": 63,
+            "preco_atual": 53.9,
             "cod_erp": "204895",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 31.5
           },
           {
             "cprod": "9063",
@@ -11473,14 +11584,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001153402537484,
-            "preco_atual": 57.8,
+            "preco_atual": 44.9,
             "cod_erp": "204896",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.9
           },
           {
             "cprod": "9065",
@@ -11502,14 +11614,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001153402537484,
-            "preco_atual": 57.8,
+            "preco_atual": 44.9,
             "cod_erp": "204897",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 28.9
           },
           {
             "cprod": "8867",
@@ -11531,14 +11644,15 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000768049155147,
-            "preco_atual": 69.4,
+            "preco_atual": 74.9,
             "cod_erp": "78189",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049910",
             "cest": "2001400",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 33.63
           }
         ],
         "uf": "PB"
