@@ -2735,41 +2735,42 @@ function getPool(em_pct, marcasA_pct) {
 // manual explícito do admin reescreve. Ver [[premiacao-imutabilidade-semanas-fechadas]].
 const HISTORICO_PREMIOS = {
   '2026-11': {
+    // S4 nov/2026 (23-28/11) congelada em 30/11, recoleta final 11:08
     // S3 nov/2026 congelada em 23/11 (coleta final)
     // S2 (09/11-14/11) congelada em 16/11: pools R$0, nenhuma loja atingiu 70% da meta
     // Congelada 09/11/2026 (run automático): recoleta final idêntica; Meta REAL; maior-resto excl. Outros/caixa.
     L1: {
-      'Tatiane': {S1:20, S2:0, S3:0},
-      'Rayra': {S1:18, S2:0, S3:0},
-      'Sofia': {S1:21, S2:0, S3:0},
-      'Bárbara': {S1:21, S2:0, S3:0},
-      _em_pct: {S1:71.8, S2:51.8, S3:58.9},
-      _pool: {S1:80, S2:0, S3:0},
+      'Tatiane': {S1:20, S2:0, S3:0, S4:0},
+      'Rayra': {S1:18, S2:0, S3:0, S4:0},
+      'Sofia': {S1:21, S2:0, S3:0, S4:0},
+      'Bárbara': {S1:21, S2:0, S3:0, S4:0},
+      _em_pct: {S1:71.8, S2:51.8, S3:58.9, S4:54.6},
+      _pool: {S1:80, S2:0, S3:0, S4:0},
     },
     L3: {
-      'Ana Mira': {S1:23, S2:0, S3:20},
-      'Raimunda': {S1:21, S2:0, S3:16},
-      'Iris': {S1:28, S2:0, S3:24},
-      'Gisele': {S1:28, S2:0, S3:20},
-      _em_pct: {S1:81.8, S2:64.6, S3:75.7},
-      _pool: {S1:100, S2:0, S3:80},
+      'Ana Mira': {S1:23, S2:0, S3:20, S4:28},
+      'Raimunda': {S1:21, S2:0, S3:16, S4:21},
+      'Iris': {S1:28, S2:0, S3:24, S4:20},
+      'Gisele': {S1:28, S2:0, S3:20, S4:31},
+      _em_pct: {S1:81.8, S2:64.6, S3:75.7, S4:80.8},
+      _pool: {S1:100, S2:0, S3:80, S4:100},
     },
     L4: {
-      'Tanaia': {S1:0, S2:0, S3:0},
-      'Josilene': {S1:23, S2:0, S3:33},
-      'Bruna F.': {S1:40, S2:0, S3:62},
-      'Débora': {S1:20, S2:0, S3:48},
-      'Ronald': {S1:17, S2:0, S3:21},
-      _em_pct: {S1:84.5, S2:48.7, S3:90.8},
-      _pool: {S1:100, S2:0, S3:180},
+      'Tanaia': {S1:0, S2:0, S3:0, S4:0},
+      'Josilene': {S1:23, S2:0, S3:33, S4:0},
+      'Bruna F.': {S1:40, S2:0, S3:62, S4:0},
+      'Débora': {S1:20, S2:0, S3:48, S4:0},
+      'Ronald': {S1:17, S2:0, S3:21, S4:0},
+      _em_pct: {S1:84.5, S2:48.7, S3:90.8, S4:62.3},
+      _pool: {S1:100, S2:0, S3:180, S4:0},
     },
     L5: {
-      'Rayssa': {S1:19, S2:0, S3:0},
-      'Joyce': {S1:25, S2:0, S3:0},
-      'Rosiene': {S1:21, S2:0, S3:0},
-      'Karina': {S1:15, S2:0, S3:0},
-      _em_pct: {S1:78.3, S2:53.2, S3:56.3},
-      _pool: {S1:80, S2:0, S3:0},
+      'Rayssa': {S1:19, S2:0, S3:0, S4:0},
+      'Joyce': {S1:25, S2:0, S3:0, S4:0},
+      'Rosiene': {S1:21, S2:0, S3:0, S4:0},
+      'Karina': {S1:15, S2:0, S3:0, S4:0},
+      _em_pct: {S1:78.3, S2:53.2, S3:56.3, S4:38.1},
+      _pool: {S1:80, S2:0, S3:0, S4:0},
     },
   },
   '2026-06': {
