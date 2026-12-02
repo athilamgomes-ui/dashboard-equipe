@@ -248,7 +248,7 @@ const LOJAS_BASE = {
   L4: { nome:'MissBeleza Altamira', cor:'#7c5cfc',
         vendedoras:['Tanaia','Josilene','Bruna F.','Débora','Ronald','Helen'] },
   L5: { nome:'MissBeleza Santarém', cor:'#ef4444',
-        vendedoras:['Rayssa','Joyce','Rosiene','Karina'] },
+        vendedoras:['Rayssa','Rosiene','Laiany','Mikaelly'] },
 };
 
 // ─── DADOS ──────────────────────────────────────────────────────────────────
@@ -968,9 +968,11 @@ const VENDEDORAS_META = {
   'Ronald':   {loja:'L4', badges:['nova']},  // entrou nov/2026
   'Helen':    {loja:'L4', badges:['nova']},  // entrou nov/2026 (cód 174), sem meta individual este mês
   'Rayssa':   {loja:'L5', badges:[]},
-  'Joyce':    {loja:'L5', badges:[]},
   'Rosiene':  {loja:'L5', badges:['gerente']},
-  'Karina':   {loja:'L5', badges:[]},
+  'Laiany':   {loja:'L5', badges:['nova']},  // entrou L5 nov/2026 (Miss Beleza Santarém)
+  'Mikaelly': {loja:'L5', badges:['nova']},  // entrou L5 nov/2026 (Miss Beleza Santarém)
+  'Joyce':    {loja:'L5', badges:[], status:'desligada', desde:'2026-12-01'},  // → Miss Beleza Express
+  'Karina':   {loja:'L5', badges:[], status:'desligada', desde:'2026-12-01'},  // → Miss Beleza Express
   // Desligada: fora do roster ativo (LOJAS_BASE), mas preservada aqui pra
   // integridade do histórico — prêmios congelados em HISTORICO_PREMIOS.
   'Elianna':  {loja:'L4', badges:[], status:'desligada', desde:'2026-06-23'},

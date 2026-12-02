@@ -32,7 +32,7 @@ const VENDEDORAS = {
   L1: ["Tatiane", "Rayra", "Alcione", "Sofia", "Bárbara"],
   L3: ["Ana Mira", "Raimunda", "Brunna", "Naila", "Iris", "Gisele"],
   L4: ["Tanaia", "Josilene", "Bruna F.", "Rosana", "Débora", "Ronald", "Helen"],
-  L5: ["Rayssa", "Joyce", "Rosiene", "Karina", "Lucas"],
+  L5: ["Rayssa", "Rosiene", "Laiany", "Mikaelly"],
 };
 
 // Remove acentos pra comparação (o ERP às vezes grava nomes sem acento:
