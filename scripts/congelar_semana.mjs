@@ -16,6 +16,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const REPO = "/Users/elkgomes/Desktop/claude/dashboard-equipe";
 const PAINEL = path.join(REPO, "dashboard_premiacao.html");
@@ -100,6 +101,41 @@ for (const L of ["L1", "L3", "L4", "L5"]) {
   if (r.pool > 0) console.log(`   soma distribuída = R$${somaShare} (pool R$${r.pool}) ${somaShare === r.pool ? "OK" : "*** DIVERGE ***"}`);
 }
 if (DRY) { console.log("\n[DRY-RUN] nada gravado."); process.exit(0); }
+
+// ── VERIFICAÇÃO ANTI-PARCIAL (regra Athila 03/12/2026) ───────────────────────
+// O congelamento NUNCA grava dado NÃO conferido. Antes de congelar, confere a semana contra o
+// ERP (uma leitura, no próprio passo que já roda 1×/semana — não é rotina nova). Se o ERP não
+// responder OU o painel divergir do ERP (coleta parcial), ABORTA e manda corrigir primeiro.
+// Foi um sábado parcial CONGELADO que zerou prêmios em nov/2026 (L3 S2, L4 S3, e jogou Tatiane/
+// Bruna F. abaixo de 40k). `--skip-verify` só em emergência offline (registrar o porquê).
+if (!process.argv.includes("--skip-verify")) {
+  const per = resultado.L1.periodo.match(/(\d{2})\/(\d{2})\D+(\d{2})\/(\d{2})/);
+  const ano = mesKey.slice(0, 4);
+  const jan = JSON.stringify([{ id: semId, di: `${per[1]}/${per[2]}/${ano}`, df: `${per[3]}/${per[4]}/${ano}` }]);
+  let coletado;
+  try {
+    const out = execFileSync("node", [path.join(REPO, "scripts", "cron_etapa1_vendas.mjs"), jan],
+      { encoding: "utf8", timeout: 180000, stdio: ["ignore", "pipe", "pipe"] });
+    coletado = JSON.parse(out.trim().split("\n").pop());
+  } catch (e) {
+    die("não consegui CONFERIR a semana no ERP (" + String(e.message || e).slice(0, 90) + "). " +
+        "NÃO congelo dado não conferido — rode de novo com o ERP no ar (ou --skip-verify só em emergência).", 11);
+  }
+  const probs = [];
+  for (const L of ["L1", "L3", "L4", "L5"]) {
+    const w = coletado[L] && coletado[L][semId];
+    if (!w) { probs.push(`${L}: ERP não retornou a semana`); continue; }
+    const totErp = Math.round(Object.values(w).reduce((a, b) => a + (+b || 0), 0));
+    if (Math.abs(totErp - resultado[L].total) > 2)
+      probs.push(`${L}: painel R$${resultado[L].total} vs ERP R$${totErp} (dif ${totErp - resultado[L].total})`);
+  }
+  if (probs.length) {
+    die("a semana DIVERGE do ERP (provável coleta PARCIAL) — NÃO vou congelar parcial:\n  " +
+        probs.join("\n  ") + "\nCorrija primeiro com a recoleta final e só então congele:\n  node scripts/atualiza_semana_fechada.mjs " +
+        mesKey + " " + semId + " <etapa1.json> <cliente8.json>", 12);
+  }
+  console.log("✓ verificação ERP OK — painel bate com o ERP nas 4 lojas; pode congelar.");
+}
 
 // ── grava nos dois HTMLs ──
 function grava(file) {
