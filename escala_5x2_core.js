@@ -96,24 +96,23 @@
       if (d === 5) { const cedo = cfg.abre8 ? cedoSab(pres, nSem) : []; 
         if (SAB16.has(isoSeg)) { pres.forEach((id, k) => (sh[id][d] = { s: O, e: Cl, l: [12, 13, 14][k % 3] })); continue; }
         pres.forEach((id) => (sh[id][d] = { s: cedo.includes(id) ? 8 * 60 : 9 * 60, e: Cl })); continue; }
-      const cedo = cfg.abre8 ? escolherCedo(pres, w + d) : [], nao = pres.filter((id) => !cedo.includes(id));
-      const fecha = Cl > 18 * 60 ? nao.slice().sort((a, b) => (b === "G") - (a === "G")).slice(0, 2) : [];
-      const t = TAMH[Math.min(pres.length, 6)], slots = [];
-      ALMOCO_HORAS.forEach((h, i) => slots.push(...Array(t[i]).fill(h)));
-      const atrib = {}, pega = (pref) => { for (const h of pref) { const i = slots.indexOf(h); if (i >= 0) { slots.splice(i, 1); return h; } } return slots.length ? slots.shift() : 13; };
-      if (pres.includes("G")) atrib.G = pega(fecha.includes("G") ? [15, 14, 13, 12] : [14, 15, 13, 12]);
-      if (pres.includes("C")) atrib.C = pega([13, 12, 14, 15]);
-      let resto = pres.filter((id) => !atrib[id]); const k = resto.length ? (w + d) % resto.length : 0;
-      resto = resto.slice(k).concat(resto.slice(0, k));
-      resto.filter((id) => cedo.includes(id)).forEach((id) => (atrib[id] = pega([12, 13, 14])));
-      resto.filter((id) => fecha.includes(id)).forEach((id) => (atrib[id] = pega([15, 14, 13, 12])));
-      resto.filter((id) => !cedo.includes(id) && !fecha.includes(id)).forEach((id) => (atrib[id] = pega([14, 13, 12, 15])));
-      pres.forEach((id) => { const s0 = cedo.includes(id) ? O : fecha.includes(id) ? Cl - 540 : 9 * 60; sh[id][d] = { s: s0, e: s0 + 540, l: atrib[id] }; });
+      // Padrão IGUAL toda semana: quem abre/fecha e o almoço de cada pessoa dependem só do dia da semana e de quem está presente.
+      const cedo = cfg.abre8 ? escolherCedo(pres, d) : [], nao = pres.filter((id) => !cedo.includes(id));
+      let fecha = [];
+      if (Cl > 18 * 60) { const cand = nao.filter((id) => id !== "G"); const k = cand.length ? d % cand.length : 0; fecha = cand.slice(k).concat(cand.slice(0, k)).slice(0, 2); } // gerente entra no horário normal; as outras se alternam até as 20h
+      const rest = nao.filter((id) => id !== "G" && id !== "C");
+      const fixo = (id) => (id === "G" ? 14 : id === "C" ? 13 : cedo.includes(id) ? 12 : null), usado = new Set(pres.map(fixo).filter((x) => x !== null));
+      const almR = {}; rest.forEach((id, i) => { const livre = [15, 13, 14, 12].find((h) => !usado.has(h)); // com 4 ou menos pessoas, cada uma almoça numa hora diferente
+        almR[id] = pres.length <= 4 && livre ? livre : i % 2 === 0 ? 15 : 14; usado.add(almR[id]); });
+      const alm = (id) => (fixo(id) !== null ? fixo(id) : almR[id]);
+      pres.forEach((id) => { const s0 = cedo.includes(id) ? O : fecha.includes(id) ? Cl - 540 : 9 * 60; sh[id][d] = { s: s0, e: s0 + 540, l: alm(id) }; });
+      // Gerente e caixa nunca folgam juntos: quem está na loja abre às 8h e fecha às 18h (abre8 = L1, L3, L4).
+      if (cfg.abre8 && Cl === 18 * 60) { if (!pres.includes("C") && pres.includes("G")) sh.G[d] = { s: 8 * 60, e: 18 * 60, l: 14 }; if (!pres.includes("G") && pres.includes("C")) sh.C[d] = { s: 8 * 60, e: 18 * 60, l: 13 }; }
     }
     // Semanas de dezembro: completa as horas (15 em 15 min) até 42h por pessoa — ou o máximo que o horário da loja deixa, igual para todos.
     let meta = null;
     if (SEMANAS_META.has(isoSeg)) {
-      const info = ids.map((id) => { let net = tipo === "trans" ? 960 : 0, room = 0; const dias = [];
+      const info = ids.filter((id) => id !== "G").map((id) => { let net = tipo === "trans" ? 960 : 0, room = 0; const dias = [];
         for (let d = 0; d < 6; d++) { const x = sh[id][d]; if (!x) continue; const g = x.e - x.s; net += g - (x.l != null ? 60 : 15);
           let r = (fechaH[d] - abreH[d]) * 60 - g; if (d < 5) r = Math.min(r, 660 - g); r = Math.max(0, r); dias.push({ d, r }); room += r; }
         return { id, net, room, dias }; });
