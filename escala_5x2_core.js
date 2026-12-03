@@ -16,7 +16,8 @@
   const CICLO0 = "2027-01-04"; // segunda da 1ª semana do ciclo normal
   const LIMITE_MIN = 42 * 60; // teto semanal vigente: 42h até dez/2027 (a regra seguinte deve ser confirmada)
   // Dezembro/2026: cada semana abaixo fecha com 42h por pessoa (ou o máximo que o horário da loja permite, igual para todos).
-  const SEMANAS_META = new Set(["2026-12-14", "2026-12-21", "2026-12-28"]);
+  const SEMANAS_META = new Set(["2026-12-21"]); // só a semana do horário até 20h estica os turnos para fechar 42h
+  const SAB16 = new Set(["2026-12-14", "2026-12-21", "2026-12-28"]); // nestas semanas o sábado vai das 8h às 16h (1h de almoço)
   // Horário estendido antes do Natal: lojas fecham às 20h (seg–qui da semana do dia 25). Data -> hora de fechamento.
   const HORARIO_FECHA = { "2026-12-21": 20, "2026-12-22": 20, "2026-12-23": 20, "2026-12-24": 20 };
   const CICLO_SEMANAS = 12; // mínimo múltiplo comum dos rodízios (1, 2, 3 e 4 semanas)
@@ -60,7 +61,7 @@
     const fechados = opts.fechados || new Set(FECHADOS_PADRAO);
     const datas = DIAS.map((_, i) => addDias(isoSeg, i));
     const fechDia = datas.map((x) => fechados.has(x));
-    const fechaH = datas.map((x, i) => (i === 5 ? 14 : HORARIO_FECHA[x] || 18));
+    const fechaH = datas.map((x, i) => (i === 5 ? (SAB16.has(isoSeg) ? 16 : 14) : HORARIO_FECHA[x] || 18));
     const abreH = datas.map(() => (cfg.abre8 ? 8 : 9));
     let tipo = "norm";
     if (isoSeg < TRANSICAO) tipo = "antes";
@@ -89,7 +90,9 @@
       const pres = ids.filter((id) => folga[id] !== d);
       ids.forEach((id) => { if (folga[id] === d) cel[id][d] = "FOLGA"; });
       const O = abreH[d] * 60, Cl = fechaH[d] * 60;
-      if (d === 5) { const cedo = cfg.abre8 ? cedoSab(pres, nSem) : []; pres.forEach((id) => (sh[id][d] = { s: cedo.includes(id) ? 8 * 60 : 9 * 60, e: Cl })); continue; }
+      if (d === 5) { const cedo = cfg.abre8 ? cedoSab(pres, nSem) : []; 
+        if (SAB16.has(isoSeg)) { pres.forEach((id, k) => (sh[id][d] = { s: O, e: Cl, l: [12, 13, 14][k % 3] })); continue; }
+        pres.forEach((id) => (sh[id][d] = { s: cedo.includes(id) ? 8 * 60 : 9 * 60, e: Cl })); continue; }
       const cedo = cfg.abre8 ? escolherCedo(pres, w + d) : [], nao = pres.filter((id) => !cedo.includes(id));
       const fecha = Cl > 18 * 60 ? nao.slice().sort((a, b) => (b === "G") - (a === "G")).slice(0, 2) : [];
       const t = TAMH[Math.min(pres.length, 6)], slots = [];
@@ -108,7 +111,7 @@
     let meta = null;
     if (SEMANAS_META.has(isoSeg)) {
       const info = ids.map((id) => { let net = tipo === "trans" ? 960 : 0, room = 0; const dias = [];
-        for (let d = 0; d < 6; d++) { const x = sh[id][d]; if (!x) continue; const g = x.e - x.s; net += g - (d === 5 ? 15 : 60);
+        for (let d = 0; d < 6; d++) { const x = sh[id][d]; if (!x) continue; const g = x.e - x.s; net += g - (x.l != null ? 60 : 15);
           let r = (fechaH[d] - abreH[d]) * 60 - g; if (d < 5) r = Math.min(r, 660 - g); r = Math.max(0, r); dias.push({ d, r }); room += r; }
         return { id, net, room, dias }; });
       const T = Math.min(LIMITE_MIN, ...info.map((i) => i.net + i.room)); meta = T;
@@ -119,7 +122,7 @@
           if (!moved) { const sb = i.dias.find((x) => x.d === 5 && x.r >= 15); if (!sb) break; ext(5); sb.r -= 15; need -= 15; } } });
     }
     ids.forEach((id) => { for (let d = 0; d < 6; d++) { const x = sh[id][d]; if (!x) continue;
-      cel[id][d] = fm(x.s) + "–" + fm(x.e) + "h" + (d === 5 ? "" : " · " + x.l + "–" + (x.l + 1) + "h"); } });
+      cel[id][d] = fm(x.s) + "–" + fm(x.e) + "h" + (x.l == null ? "" : " · " + x.l + "–" + (x.l + 1) + "h"); } });
     const presentes = DIAS.map((_, d) => (fechDia[d] || (tipo === "trans" && d < 2) ? null : ids.filter((id) => cel[id][d] !== "FOLGA" && cel[id][d] !== "regime atual").length));
     return { tipo, datas, fechDia, fechaH, folga, cel, presentes, meta };
   }
