@@ -11,13 +11,15 @@
     // Alessandra = administrativo (não vende; cobre o caixa da Bia no almoço e na folga, junto com o Cauã). Bruna = melhor vendedora e líder de vendas.
     L4: { abre8: true, nome: "L4 · MissBeleza Altamira", gerenteVende: false, semVenda: true, natalFixo: "V0", G: "Alessandra", C: "Bia", V: ["Bruna Figueiró", "Debora Emily", "Josilene", "Ronald Lima", "Helen Paula"],
       natalSeq: ["V2", "V3", "V1", "V4"], novas: { V3: "2027-01-31", V4: "2027-02-28" }, gOff: 0, cOff: 2, vOff: [1, 0, 3, 4, 2], nSab: 1, almC: 12, sozC: 11, natalC: 14, natalL: 12 },
-    L5: { abre8: false, nome: "L5 · MissBeleza Santarém", gerenteVende: true, G: "Rosiene Silva (Rose)", C: "Diego", V: ["Rayssa Elis", "Mikaelly Borges"], novas: { V1: "2027-02-28" }, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 0, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
+    L5: { abre8: false, nome: "L5 · MissBeleza Santarém", gerenteVende: true, G: "Rosiene Silva (Rose)", C: "Diego", V: ["Rayssa Elis", "Mikaelly Borges"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 0, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
     // Miss Beleza Express (Santarém, emp 12): abre 8h–18h. Karina = gerente (vende e cobre o caixa). Caixa sem nome definido.
     // Gerente cobre o caixa (sem reserva compartilhada com a L5), então o almoço do caixa pode coincidir. Laiany é nova (entrou nov/26).
-    L6: { abre8: true, nome: "L6 · MissBeleza Express (Santarém)", gerenteVende: true, G: "Karina Paiva", C: "Caixa", V: ["Joyce Rafaela", "Laiany Ribeiro"], novas: { V1: "2027-02-28" }, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 1, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
+    L6: { abre8: true, nome: "L6 · MissBeleza Express (Santarém)", gerenteVende: true, G: "Karina Paiva", C: "Caixa", V: ["Joyce Rafaela", "Laiany Ribeiro"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 1, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
   };
   // Folga de cada pessoa na semana de transição (dia 0=seg…5=sáb; 9 = não folga na semana: Rose compensa em janeiro).
   const FORCAR_TRANS = { L1: { G: 2, C: 4, V0: 3, V1: 5, V2: 4 }, L3: { G: 3, C: 4, V0: 2, V1: 5 }, L4: { G: 4, C: 3, V0: 2, V1: 2, V2: 3, V3: 4, V4: 5 }, L5: { G: 9, C: 4, V0: 2, V1: 3 }, L6: { G: 3, C: 4, V0: 2, V1: 5 } };
+  // Compensação em janeiro das horas extras do Natal (decisão 04/12/2026): h=5 → só trabalha 3h naquele dia (meio dia de folga); h=8 → dia inteiro de folga.
+  const COMP = {"L1": [{id: "G", h: 5, data: "2027-01-04"}, {id: "C", h: 5, data: "2027-01-11"}], "L3": [{id: "G", h: 5, data: "2027-01-06"}, {id: "C", h: 5, data: "2027-01-20"}], "L4": [{id: "V0", h: 5, data: "2027-01-05"}, {id: "C", h: 5, data: "2027-01-12"}], "L5": [{id: "G", h: 8, data: "2027-01-12"}], "L6": [{id: "G", h: 5, data: "2027-01-12"}, {id: "C", h: 5, data: "2027-01-19"}]}; // dias escolhidos para não coincidir com folgas e cair em dia fraco (ver cartilha)
   const FECHADOS_PADRAO = ["2026-12-25", "2027-01-01"];
   const TRANSICAO = "2026-12-14"; // segunda da semana em que começa o 5x2 (quarta 16/12)
   const CICLO0 = "2027-01-04"; // segunda da 1ª semana do ciclo normal
@@ -85,6 +87,10 @@
         // Vendedora nova (< 3 meses): a folga de dia útil muda a cada semana para medirmos o desempenho em todos os dias.
         if (cfg.novas && cfg.novas[id] && isoSeg <= cfg.novas[id]) f = (((cfg.vOff[i] + nSem) % 5) + 5) % 5;
         folga[id] = sab.has(i) ? 5 : f; });
+      // Loja pequena (L5, Express): a vendedora nova só folga em dia em que ninguém mais folga (presença mínima vale mais que variar o dia).
+      if (cfg.novaLivre && tipo === "norm") cfg.V.forEach((_, i) => { const id = "V" + i; if (!(cfg.novas && cfg.novas[id] && isoSeg <= cfg.novas[id]) || folga[id] === 5) return;
+        const ocupados = new Set(Object.keys(folga).filter((k) => k !== id).map((k) => folga[k])), livres = [0, 1, 2, 3, 4].filter((d) => !ocupados.has(d));
+        if (livres.length) folga[id] = livres[(((nSem % livres.length) + livres.length) % livres.length)]; });
     }
     if (tipo === "trans") { // seg/ter ainda são do regime antigo (todos trabalham): as folgas caem em qua–sex (e sáb p/ 1 vendedora, onde há rodízio de sábado)
       const dias = cfg.nSab > 0 ? [2, 3, 4, 5] : [2, 3, 4], cont = { 2: 0, 3: 0, 4: 0, 5: 0 }, fixo = {};
@@ -98,11 +104,13 @@
     if (tipo === "norm" || tipo === "trans") (opts.trocas || []).forEach(({ a, b }) => {
       if (folga[a] !== undefined && folga[b] !== undefined) { const t = folga[a]; folga[a] = folga[b]; folga[b] = t; } });
     if (opts.forcar) Object.assign(folga, opts.forcar);
+    const comp = opts.comp || COMP[loja] || [];
     const sh = {}; ids.forEach((id) => (sh[id] = Array(6).fill(null)));
     for (let d = 0; d < 6; d++) {
       if (tipo === "trans" && d < 2) { ids.forEach((id) => (cel[id][d] = "regime atual")); continue; }
       if (fechDia[d]) { ids.forEach((id) => (cel[id][d] = "FECHADO")); continue; }
-      const pres = ids.filter((id) => folga[id] !== d);
+      const meio = comp.filter((c) => datas[d] === c.data && folga[c.id] !== d).map((c) => c.id); // meio dia de compensação: planeja o dia sem ela e depois põe as 3h da manhã
+      const pres = ids.filter((id) => folga[id] !== d && !meio.includes(id));
       ids.forEach((id) => { if (folga[id] === d) cel[id][d] = "FOLGA"; });
       const O = abreH[d] * 60, Cl = fechaH[d] * 60;
       if (d === 5) { const cedo = cfg.abre8 ? cedoSab(pres, nSem, gid) : []; 
@@ -133,6 +141,7 @@
         if (natal && id === gidClose) { sh[id][d] = { s: 9 * 60, e: Cl, l: cfg.natalL }; return; }
         if (natal && id === "C") { sh[id][d] = { s: O, e: Cl, l: cfg.natalC, lh: 2 }; return; }
         const s0 = cedo.includes(id) ? O : id === closerV ? Cl - 600 : 9 * 60; sh[id][d] = { s: s0, e: s0 + (id === closerV ? 600 : 540), l: alm(id) }; });
+      meio.forEach((id) => { const c = comp.find((x) => x.id === id); if (c.h >= 8) { cel[id][d] = "FOLGA"; return; } const s0 = id === "C" ? O : Math.max(O, 9 * 60); sh[id][d] = { s: s0, e: s0 + 480 - c.h * 60, l: null }; });
     }
     // Semanas de dezembro: completa as horas (15 em 15 min) até 42h por pessoa — ou o máximo que o horário da loja deixa, igual para todos.
     let meta = null;
@@ -172,7 +181,7 @@
   }
 
   /** Minutos trabalhados na semana: dia útil = turno − 1h de almoço; sábado = turno − 15 min de intervalo; "regime atual" = 8h. */
-  function minutos(res, id) { return res.cel[id].reduce((t, c) => { if (c === "regime atual") return res.tipo === "trans" ? t + 480 : t; const x = parse(c); if (!x) return t; return t + (x.e - x.s) - (x.l !== null ? (x.le - x.l) * 60 : 15); }, 0); }
+  function minutos(res, id) { return res.cel[id].reduce((t, c) => { if (c === "regime atual") return res.tipo === "trans" ? t + 480 : t; const x = parse(c); if (!x) return t; return t + (x.e - x.s) - (x.l !== null ? (x.le - x.l) * 60 : (x.e - x.s) > 300 ? 15 : 0); }, 0); }
   const hm = (min) => Math.floor(min / 60) + "h" + (min % 60 ? String(min % 60).padStart(2, "0") : "");
   /** Média de minutos por semana ao longo de um ciclo completo (12 semanas, sem feriados, sem trocas). */
   function mediaCiclo(loja) {
@@ -180,6 +189,6 @@
     for (let i = 0; i < CICLO_SEMANAS; i++) { const r = semana(loja, addDias(CICLO0, 7 * i), { fechados: new Set() }); Object.keys(tot).forEach((id) => (tot[id] += minutos(r, id))); }
     Object.keys(tot).forEach((id) => (tot[id] = Math.round(tot[id] / CICLO_SEMANAS))); return tot;
   }
-  const api = { CICLO_SEMANAS, HORARIO_FECHA, SEMANAS_META, LIMITE_MIN, minutos, hm, mediaCiclo, DIAS, LOJAS, FECHADOS_PADRAO, TRANSICAO, CICLO0, ONDAS, ALMOCO_HORAS, alertas, pessoas, ordem, semana, naLojaPorHora, segundaDe, addDias, semanasEntre };
+  const api = { COMP, CICLO_SEMANAS, HORARIO_FECHA, SEMANAS_META, LIMITE_MIN, minutos, hm, mediaCiclo, DIAS, LOJAS, FECHADOS_PADRAO, TRANSICAO, CICLO0, ONDAS, ALMOCO_HORAS, alertas, pessoas, ordem, semana, naLojaPorHora, segundaDe, addDias, semanasEntre };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Escala5x2 = api;
 })(typeof window !== "undefined" ? window : globalThis);
