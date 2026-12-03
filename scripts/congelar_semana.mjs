@@ -130,9 +130,24 @@ if (!process.argv.includes("--skip-verify")) {
       probs.push(`${L}: painel R$${resultado[L].total} vs ERP R$${totErp} (dif ${totErp - resultado[L].total})`);
   }
   if (probs.length) {
-    die("a semana DIVERGE do ERP (provável coleta PARCIAL) — NÃO vou congelar parcial:\n  " +
-        probs.join("\n  ") + "\nCorrija primeiro com a recoleta final e só então congele:\n  node scripts/atualiza_semana_fechada.mjs " +
-        mesKey + " " + semId + " <etapa1.json> <cliente8.json>", 12);
+    console.log("⚠️ painel DIVERGE do ERP (provável coleta PARCIAL):\n  " + probs.join("\n  "));
+    console.log("→ AUTO-CORRIGINDO com a recoleta final antes de congelar (nada fica pendente)...");
+    const tmpE1 = "/tmp/congelar_e1.json", tmpC8 = "/tmp/congelar_c8.json";
+    fs.writeFileSync(tmpE1, JSON.stringify(coletado)); // reusa a coleta da verificação (sem puxar o ERP 2x)
+    try {
+      const c8 = execFileSync("node", [path.join(REPO, "scripts", "coleta_cliente8.mjs"), jan, "8"],
+        { encoding: "utf8", timeout: 120000, stdio: ["ignore", "pipe", "pipe"] });
+      fs.writeFileSync(tmpC8, c8.trim().split("\n").pop());
+    } catch { fs.writeFileSync(tmpC8, "{}"); } // cliente 8 é opcional (só a subtração entre lojas)
+    try {
+      execFileSync("node", [path.join(REPO, "scripts", "atualiza_semana_fechada.mjs"), mesKey, semId, tmpE1, tmpC8,
+        "--commit", `premiação: auto-correção (recoleta final) de ${mesKey} ${semId} antes de congelar`], { stdio: "inherit" });
+    } catch { die("a auto-correção (atualiza_semana_fechada) falhou — NÃO congelei (dado seguro). Corrija e tente de novo.", 13); }
+    // re-executa o congelamento com o DADOS já corrigido (--skip-verify: o dado acabou de vir do ERP)
+    const reArgs = [path.join(REPO, "scripts", "congelar_semana.mjs"), mesKey, semId, "--skip-verify"];
+    if (COMENTARIO) reArgs.push("--commit", COMENTARIO);
+    execFileSync("node", reArgs, { stdio: "inherit" });
+    process.exit(0);
   }
   console.log("✓ verificação ERP OK — painel bate com o ERP nas 4 lojas; pode congelar.");
 }
