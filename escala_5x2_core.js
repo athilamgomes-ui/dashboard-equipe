@@ -9,7 +9,7 @@
     L1: { abre8: true, nome: "L1 · Casa da Beleza Altamira", gerenteVende: true, G: "Tatiane", C: "Marines", V: ["Rayra Luana", "Bárbara Sabrina", "Sofia de Oliveira"], gOff: 1, cOff: 2, vOff: [0, 3, 4], nSab: 1 },
     L3: { abre8: true, nome: "L3 · Casa da Beleza Itaituba", gerenteVende: true, G: "Ana Mira", C: "Irislene", V: ["Gisele Pauleane", "Raimunda Erlita", "Vendedora 3 (confirmar)", "Vendedora 4 (confirmar)"], gOff: 2, cOff: 0, vOff: [1, 3, 4, 1], nSab: 2 },
     L4: { abre8: true, nome: "L4 · MissBeleza Altamira", gerenteVende: false, G: "Alessandra", C: "Bia", V: ["Bruna Figueiró", "Debora Emily", "Josilene", "Ronald Lima"], gOff: 1, cOff: 2, vOff: [0, 3, 4, 0], nSab: 1 },
-    L5: { abre8: false, nome: "L5 · MissBeleza Santarém", gerenteVende: false, G: "Rose", C: "Diego", V: ["Karina Paiva", "Rayssa Elis", "Rosiene Silva", "Joyce Rafaela"], gOff: 1, cOff: 3, vOff: [0, 0, 2, 2], nSab: 0 },
+    L5: { abre8: false, nome: "L5 · MissBeleza Santarém", gerenteVende: false, G: "Rose", C: "Diego", V: ["Karina Paiva", "Rayssa Elis", "Rosiene Silva", "Joyce Rafaela"], gOff: 1, cOff: 3, vOff: [0, 2, 4, 0], nSab: 0 },
   };
   const FECHADOS_PADRAO = ["2026-12-25", "2027-01-01"];
   const TRANSICAO = "2026-12-14"; // segunda da semana em que começa o 5x2 (quarta 16/12)
@@ -76,10 +76,13 @@
       const sab = new Set(); if (tipo === "norm") for (let j = 0; j < cfg.nSab; j++) sab.add((((nSem * cfg.nSab + j) % n) + n) % n);
       cfg.V.forEach((_, i) => (folga["V" + i] = sab.has(i) ? 5 : cfg.vOff[i]));
     }
-    if (tipo === "trans") { // a semana começou no regime antigo: folga de seg/ter migra p/ qua–sex (máx. 2 por dia)
-      const cont = { 2: 0, 3: 0, 4: 0 }; Object.values(folga).forEach((d) => { if (d in cont) cont[d]++; });
-      ids.forEach((id) => { if (folga[id] === 0 || folga[id] === 1) {
-        const d = [2, 3, 4].sort((a, b) => (cont[a] >= 2) - (cont[b] >= 2) || cont[a] - cont[b] || a - b)[0]; folga[id] = d; cont[d]++; } });
+    if (tipo === "trans") { // seg/ter ainda são do regime antigo (todos trabalham): as folgas caem em qua–sex (e sáb p/ 1 vendedora, onde há rodízio de sábado)
+      const dias = cfg.nSab > 0 ? [2, 3, 4, 5] : [2, 3, 4], cont = { 2: 0, 3: 0, 4: 0, 5: 0 }, fixo = {};
+      ids.forEach((id) => { fixo[id] = folga[id]; delete folga[id]; });
+      ids.forEach((id) => { const outro = id === "G" ? folga.C : id === "C" ? folga.G : undefined;
+        const cand = dias.filter((d) => d !== outro && !(d === 5 && (id === "G" || id === "C" || cont[5] >= cfg.nSab)));
+        cand.sort((a, b) => cont[a] - cont[b] || (fixo[id] === b) - (fixo[id] === a) || a - b);
+        folga[id] = cand[0]; cont[cand[0]]++; });
     }
     if (tipo === "norm" || tipo === "trans") (opts.trocas || []).forEach(({ a, b }) => {
       if (folga[a] !== undefined && folga[b] !== undefined) { const t = folga[a]; folga[a] = folga[b]; folga[b] = t; } });
