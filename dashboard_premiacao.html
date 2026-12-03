@@ -829,11 +829,11 @@ const DADOS = {
         {id:'S1', label:'Semana 1', periodo:'02/11–07/11', meta:32000, base:32000},{id:'S2', label:'Semana 2', periodo:'09/11–14/11', meta:48000, base:48000},{id:'S3', label:'Semana 3', periodo:'16/11–21/11', meta:50487, base:50487},{id:'S4', label:'Semana 4', periodo:'23/11–28/11', meta:65633, base:65633},{id:'S5', label:'Semana 5', periodo:'30/11–30/11', meta:56574, base:6059},
       ],
       vendas: {
-        S1:{Tatiane:5782,Rayra:5024,Bárbara:6125,Sofia:6042},
-        S2:{Tatiane:9674,Rayra:7844,Sofia:4963,'Bárbara':9223,Outros:65},
+        S1:{Tatiane:5782,Rayra:5024,Sofia:6042,Bárbara:6125},
+        S2:{Tatiane:9674,Rayra:7844,Sofia:4963,Bárbara:9223,Outros:65},
         S3:{Tatiane:11599,Rayra:8345,Sofia:4964,Bárbara:4847},
         S4:{Tatiane:12445,Rayra:12622,Sofia:6292,Bárbara:4491},
-        S5:{Tatiane:3159,Sofia:816,'Bárbara':1967},
+        S5:{Tatiane:3159,Sofia:816,Bárbara:1967},
       },
       marcasA_loja: {S1:24.4,S2:19.4,S3:28.1,S4:28.8,S5:15.8},
       marcasA_indiv: {Tatiane:30.1,Rayra:27.2,Sofia:23.7,Bárbara:24.9},
@@ -850,7 +850,7 @@ const DADOS = {
       vendas: {
         S1:{'Ana Mira':2965,Raimunda:2697,Iris:3730,Gisele:3692},
         S2:{'Ana Mira':4742,Raimunda:4068,Iris:3588,Gisele:4169},
-        S3:{'Ana Mira':3780,Raimunda:3049,Iris:4561,Gisele:3739},
+        S3:{'Ana Mira':3736,Raimunda:3131,Iris:4605,Gisele:3764},
         S4:{'Ana Mira':5826,Raimunda:4513,Iris:4186,Gisele:6467},
         S5:{'Ana Mira':668,Raimunda:1262,Iris:1087,Gisele:776},
       },
@@ -887,8 +887,8 @@ const DADOS = {
       ],
       vendas: {
         S1:{Rayssa:3709,Rosiene:4143,Joyce:4830,Karina:2971},
-        S2:{Rayssa:5661,Rosiene:3673,Laiany:3815,Mikaelly:3037,Joyce:2039,Karina:418,Outros:222},
-        S3:{Rayssa:3914,Rosiene:2980,Laiany:1828,Mikaelly:4728,Joyce:598,Outros:-104},
+        S2:{Rayssa:5661,Rosiene:3673,Joyce:2039,Karina:418,Laiany:3815,Mikaelly:3037,Outros:222},
+        S3:{Rayssa:3914,Rosiene:2980,Joyce:598,Laiany:1828,Mikaelly:4728,Outros:-104},
         S4:{Rayssa:4513,Rosiene:3206,Mikaelly:4769,Outros:-215},
         S5:{Rosiene:2038,Mikaelly:1257},
       },
@@ -2769,8 +2769,9 @@ const HISTORICO_PREMIOS = {
       'Tanaia': {S1:0, S2:0, S3:0, S4:0, S5:0},
       'Josilene': {S1:23, S2:0, S3:33, S4:0, S5:0},
       'Bruna F.': {S1:40, S2:0, S3:62, S4:0, S5:0},
-      'Débora': {S1:20, S2:0, S3:48, S4:0, S5:0},
-      'Ronald': {S1:17, S2:0, S3:21, S4:0, S5:0},
+      'Débora': {S1:21, S2:0, S3:48, S4:0, S5:0},
+      'Ronald': {S1:16, S2:0, S3:21, S4:0, S5:0},
+      'Helen': {S1:0, S2:0, S3:16, S4:0, S5:0},
       _em_pct: {S1:84.5, S2:48.7, S3:90.8, S4:62.3, S5:15.9},
       _pool: {S1:100, S2:0, S3:180, S4:0, S5:0},
     },
@@ -3593,6 +3594,17 @@ function renderAjusteMeta(mesKey, lojaKey, ld) {
   // sumir sozinho (o fetch do Worker semeava uma decisão via aplicarMetasWorkerNoDADOS).
   // Com a automação de sábado fechando o gap, na prática ele só surge se o sábado falhou.
   const semAtual = DADOS[mesKey].semana_atual;
+  // GATE: o card só vale pro mês/semana EM CURSO. Se a semana atual já ENCERROU (df < hoje),
+  // o mês está fechado → NÃO mostrar card (senão oferece reduzir meta de semana já encerrada,
+  // proibido). Corrige bug de nov/2026 (card aparecia em novembro já fechado em 03/12).
+  const _sa = (ld.semanas || []).find(s => s.id === semAtual);
+  if (_sa) {
+    const _m = String(_sa.periodo).match(/(\d{2})\/(\d{2})\D+(\d{2})\/(\d{2})/);
+    if (_m) {
+      const _fim = new Date(parseInt(mesKey.slice(0,4),10), +_m[4]-1, +_m[3]); _fim.setHours(23,59,59,999);
+      if (_fim < new Date()) return ''; // semana atual já encerrada → mês fechado, sem card
+    }
+  }
   const aj = calcularAjusteMeta(ld, semAtual, lojaKey, mesKey);
   if (!aj) return '';
 
