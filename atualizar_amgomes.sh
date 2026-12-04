@@ -76,7 +76,14 @@ if [ "${FORCE_FULL:-0}" = "1" ]; then
 elif [ "$DOW" = "1" ]; then
   PRECISA_FULL=1; log "segunda-feira → full de segurança"
 else
-  node atualiza_fatmensal.mjs light /tmp/lojas_out.json 2>/tmp/fatmensal_err.txt
+  # Mês corrente do ANO ANTERIOR, MESMO intervalo de dias → parcial SIMÉTRICO p/ o YoY do mês.
+  # Sem isso, o anterior ficava congelado no último full (dia 1 da virada) e o % do mês ficava
+  # absurdo (bug recorrente da virada de mês). +1 query barata (~20s). Se falhar, o fatmensal
+  # mantém o anterior que já estava (não zera).
+  node coleta_amgomes_lojas.mjs "01/$MM/$ANO_ANT" "$DD/$MM/$ANO_ANT" > /tmp/lojas_ant_out.json 2>/tmp/lojas_ant_err.txt \
+    && [ -s /tmp/lojas_ant_out.json ] && log "coleta ano anterior (mês corrente, dia-simétrico) ok" \
+    || { log "AVISO: coleta ano anterior do mês falhou — YoY do mês mantém valor anterior"; rm -f /tmp/lojas_ant_out.json; }
+  node atualiza_fatmensal.mjs light /tmp/lojas_out.json /tmp/lojas_ant_out.json 2>/tmp/fatmensal_err.txt
   RC=$?; log "fatmensal light rc=$RC"
   [ "$RC" = "3" ] && PRECISA_FULL=1 && log "virada de mês detectada → full"
 fi
