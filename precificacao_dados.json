@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-04T15:35:29.214Z",
+  "gerado_em": "2026-12-04T15:48:00.513Z",
   "cutoff_dias": 90,
   "dias_entrada": 3,
   "lojas": {
@@ -5076,14 +5076,15 @@
             "cst": "000",
             "icms_pct": 7,
             "credito_icms_pct": 0,
-            "preco_atual": null,
-            "cod_erp": null,
-            "match_tipo": null,
+            "preco_atual": 66.9,
+            "cod_erp": "53128",
+            "match_tipo": "ref",
             "preco_manual": null,
             "ncm": "33059000",
             "cest": "2002000",
             "st": true,
-            "st_motivo": "ncm"
+            "st_motivo": "ncm",
+            "custo_erp": 34.34
           },
           {
             "cprod": "FP0365",
@@ -5135,7 +5136,7 @@
             "cst": "000",
             "icms_pct": 7,
             "credito_icms_pct": 0,
-            "preco_atual": 61.9,
+            "preco_atual": 60.9,
             "cod_erp": "53133",
             "match_tipo": "ean",
             "preco_manual": null,
@@ -5315,7 +5316,7 @@
             "cst": "000",
             "icms_pct": 7,
             "credito_icms_pct": 0,
-            "preco_atual": 56.9,
+            "preco_atual": 53.9,
             "cod_erp": "56704",
             "match_tipo": "ean",
             "preco_manual": null,
