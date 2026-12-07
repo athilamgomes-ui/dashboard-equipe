@@ -1,9 +1,662 @@
 {
-  "gerado_em": "2026-12-07T12:18:38.017Z",
+  "gerado_em": "2026-12-07T12:19:32.256Z",
   "cutoff_dias": 90,
   "dias_entrada": 3,
   "lojas": {
     "L1": [
+      {
+        "id": 5116,
+        "chave_nfe": "23261125086167000148550010000393971010192010",
+        "numero": "39397",
+        "serie": "1",
+        "fornecedor": "EAP COMERCIO, DISTRIBUICAO, IMP. E EXP. DE COSMETICOS LTDA",
+        "cnpj": "25086167000148",
+        "data_emissao": "2026-11-10",
+        "valor": 3946.08,
+        "lancada": true,
+        "natureza": "VENDA",
+        "itens": [
+          {
+            "cprod": "7898449408357",
+            "ean": "7898449408357",
+            "descricao": "LIP GLOSS MY CHERRY PHALLEBEAUTY COSMETICS PH9010",
+            "qtd": 48,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 405.6,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 405.6,
+            "custo_unit_cheio": 8.45,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11999506903353056,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33041000",
+            "cest": "2000900",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449408364",
+            "ean": "7898449408364",
+            "descricao": "GLOSS LOVE MY CHERRY PHALLEBEAUTY COSMETICS PH9009",
+            "qtd": 48,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 347.52,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 347.52,
+            "custo_unit_cheio": 7.24,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11999309392265195,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33041000",
+            "cest": "2000900",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "27898449408375",
+            "ean": "27898449408375",
+            "descricao": "CLAREADOR DE AXILAS E VIRILHAS 100ML OLEO DE ROSA MOSQUETA PH0952 - PHALLEBEAUTY",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 202.92,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 202.92,
+            "custo_unit_cheio": 16.91,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11999802877981472,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049910",
+            "cest": "2001400",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449403741",
+            "ean": "17898449403748",
+            "descricao": "CLAREADOR DE AXILAS E VIRILHAS 100ML MELANINA PHALLEBEAUTY PH0809",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 202.91,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 202.91,
+            "custo_unit_cheio": 16.9092,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12000394263466563,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049910",
+            "cest": "2001400",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449406162",
+            "ean": "7898449406162",
+            "descricao": "BASE LIQUIDA SKIN PERFECT 30ML PHALLEBEAUTY- PH5024",
+            "qtd": 48,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 400.32,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 400.32,
+            "custo_unit_cheio": 8.34,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12000399680255795,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449404410",
+            "ean": "17898449404417",
+            "descricao": "MASCARA PARA CILIOS 5D PH5001 PHALLEBEAUTY",
+            "qtd": 24,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 172.54,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 172.54,
+            "custo_unit_cheio": 7.1892,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11997218036397357,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33042010",
+            "cest": "2001000",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449405271",
+            "ean": "17898449405278",
+            "descricao": "PALETA DE SOMBRAS NUDE PH7007 PHALLEBEAUTY",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 224.69,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 224.69,
+            "custo_unit_cheio": 18.7242,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11998753838622102,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33042010",
+            "cest": null,
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449407244",
+            "ean": "7898449407244",
+            "descricao": "CHOCO PHALLE PH0909",
+            "qtd": 72,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 249.12,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 249.12,
+            "custo_unit_cheio": 3.46,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11998233782915864,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449407237",
+            "ean": "7898449407237",
+            "descricao": "PHALLE HONEY PH0908",
+            "qtd": 72,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 249.12,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 249.12,
+            "custo_unit_cheio": 3.46,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11998233782915864,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898466605807",
+            "ean": "7898466605777",
+            "descricao": "BRUMA ILUMINADORA MATTE 140ML PH025 PHALLE BEAUTY",
+            "qtd": 24,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 173.81,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 173.81,
+            "custo_unit_cheio": 7.2421,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12001610954490535,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449403758",
+            "ean": "17898449403755",
+            "descricao": "FIXADOR DE MAQUIAGEM PHALLE BEAUTY PH0170",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 115.8,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 115.8,
+            "custo_unit_cheio": 9.65,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12003454231433507,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449402867",
+            "ean": "17898449402864",
+            "descricao": "MOUSSE MICELAR ANTIACNE 150ML PHALLEBEAUTY PH0778",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 115.8,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 115.8,
+            "custo_unit_cheio": 9.65,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12003454231433507,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049910",
+            "cest": null,
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449400634",
+            "ean": "17898449400631",
+            "descricao": "MOUSSE MICELAR ROSA MOSQUETA PHALLEBEAUTY PH0565",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 115.8,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 115.8,
+            "custo_unit_cheio": 9.65,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "34013000",
+            "cest": "2003700",
+            "st": true,
+            "st_motivo": "ncm"
+          },
+          {
+            "cprod": "7898449400641",
+            "ean": "17898449400648",
+            "descricao": "MOUSSE MICELAR ANTI OLEOSIDADE 150ML PHALLEBEAUTY PH0566",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 115.8,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 115.8,
+            "custo_unit_cheio": 9.65,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12003454231433507,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049910",
+            "cest": null,
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449402850",
+            "ean": "17898449402857",
+            "descricao": "MOUSSE MICELAR 10 EM 1 150ML MELANINA PHALLEBEAUTY PH0739",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 115.8,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 115.8,
+            "custo_unit_cheio": 9.65,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12003454231433507,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049910",
+            "cest": "2001400",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449402621",
+            "ean": "17898449402628",
+            "descricao": "MOUSSE MICELAR VITAMINA C 150ML PHALLEBEAUTY PH0725",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 115.8,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 115.8,
+            "custo_unit_cheio": 9.65,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12003454231433507,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049910",
+            "cest": "2001400",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898466606019",
+            "ean": "7898466605616",
+            "descricao": "MASCARA FACIAL CARVAO ATIVADO BISNAGA PEEL OF 50G PH051 PHALLEBEAUTY",
+            "qtd": 24,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 173.81,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 173.81,
+            "custo_unit_cheio": 7.2421,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12001610954490535,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049910",
+            "cest": "2001400",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449400689",
+            "ean": "17898449400686",
+            "descricao": "AGUA TERMAL ROSA MOSQUETA 190ML PH0569",
+            "qtd": 11,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 79.66,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 79.66,
+            "custo_unit_cheio": 7.2418,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12001004268139595,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049910",
+            "cest": "2001400",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449400108",
+            "ean": "17898449400105",
+            "descricao": "DEMAQUILANTE BIFASICO 150ML PH0512 PHALLE BEAUTY",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 101.35,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 101.35,
+            "custo_unit_cheio": 8.4458,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11998026640355205,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898466603193",
+            "ean": "7898466603186",
+            "descricao": "OLEO DE ROSA MOSQUETA 30ML PH0150 PHALLE BEAUTY",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 101.35,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 101.35,
+            "custo_unit_cheio": 8.4458,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.11998026640355205,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449400559",
+            "ean": "17898449400556",
+            "descricao": "SERUM FACIAL CLAREADOR 30ML PHALLEBEAUTY PH0557",
+            "qtd": 12,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 86.9,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 86.9,
+            "custo_unit_cheio": 7.2417,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12002301495972381,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          },
+          {
+            "cprod": "7898449400573",
+            "ean": "27898449400577",
+            "descricao": "SERUM FACIAL ROSA MOSQUETA 30 ML PHALLEBEAUTY PH0559",
+            "qtd": 11,
+            "cfop": "6102",
+            "marca": "AMMO Beauty",
+            "valor_bruto": 79.66,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 79.66,
+            "custo_unit_cheio": 7.2418,
+            "cst": "000",
+            "icms_pct": 12,
+            "credito_icms_pct": 0.12001004268139595,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "33049990",
+            "cest": "2001500",
+            "st": false,
+            "st_motivo": null
+          }
+        ],
+        "uf": "CE"
+      },
       {
         "id": 5093,
         "chave_nfe": "26261112806592000112550020001482091781891009",
@@ -631,15 +1284,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.040008449514152944,
-            "preco_atual": 416.9,
+            "preco_atual": 360,
             "cod_erp": "60699",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": "2110300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 94.68
+            "st_motivo": null
           },
           {
             "cprod": "2.09.02.001.03",
@@ -690,15 +1342,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.03999600182773589,
-            "preco_atual": 359.9,
+            "preco_atual": 326.9,
             "cod_erp": "51911",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 210.1
+            "st_motivo": null
           },
           {
             "cprod": "1.09.07.011.03",
@@ -749,15 +1400,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.039992710189535076,
-            "preco_atual": 600.9,
+            "preco_atual": 592.6,
             "cod_erp": "80156",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 296.3
+            "st_motivo": null
           },
           {
             "cprod": "2.09.06.001.03",
@@ -779,15 +1429,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998926462694579,
-            "preco_atual": 229.9,
+            "preco_atual": 220.94,
             "cod_erp": "204184",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 85.85
+            "st_motivo": null
           },
           {
             "cprod": "1.01.05.011.03",
@@ -809,15 +1458,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.04000371264154445,
-            "preco_atual": 526.9,
+            "preco_atual": 473.9,
             "cod_erp": "59644",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 258.58
+            "st_motivo": null
           },
           {
             "cprod": "2.03.01.001.03",
@@ -841,13 +1489,12 @@
             "credito_icms_pct": 0.03999554367201426,
             "preco_atual": 209.9,
             "cod_erp": "204183",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 107.71
+            "st_motivo": null
           },
           {
             "cprod": "2.01.10.010.03",
@@ -869,15 +1516,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.04000234211983137,
-            "preco_atual": 643.9,
+            "preco_atual": 631.9,
             "cod_erp": "41411",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 281.8
+            "st_motivo": null
           },
           {
             "cprod": "2.01.10.001.03",
@@ -899,15 +1545,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.039999777253085046,
-            "preco_atual": 640.9,
+            "preco_atual": 438.9,
             "cod_erp": "76901",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 269.36
+            "st_motivo": null
           },
           {
             "cprod": "1.01.10.010.03",
@@ -929,15 +1574,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.0400037618412503,
-            "preco_atual": 487.9,
+            "preco_atual": 522.56,
             "cod_erp": "80170",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 233.93
+            "st_motivo": null
           },
           {
             "cprod": "2.02.10.010.01",
@@ -961,13 +1605,12 @@
             "credito_icms_pct": 0.04000550444287175,
             "preco_atual": 649.9,
             "cod_erp": "204182",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163100",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 305.21
+            "st_motivo": null
           },
           {
             "cprod": "2.02.10.001.01",
@@ -989,15 +1632,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.03999404660656574,
-            "preco_atual": 587.9,
+            "preco_atual": 564.38,
             "cod_erp": "78107",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163100",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 282.19
+            "st_motivo": null
           }
         ],
         "uf": "SC"
@@ -2302,13 +2944,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 2.88,
             "cod_erp": "79887",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 1.44
+            "st_motivo": null
           },
           {
             "cprod": "98815",
@@ -2332,13 +2973,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 6.12,
             "cod_erp": "79889",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 3.85
+            "st_motivo": null
           },
           {
             "cprod": "98865",
@@ -2449,13 +3089,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 14.98,
             "cod_erp": "79891",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 7.7
+            "st_motivo": null
           },
           {
             "cprod": "98942",
@@ -2914,13 +3553,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 9.54,
             "cod_erp": "79894",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 4.24
+            "st_motivo": null
           },
           {
             "cprod": "99046",
@@ -5911,13 +6549,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 3.58,
             "cod_erp": "79884",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 1.72
+            "st_motivo": null
           },
           {
             "cprod": "98536",
@@ -5970,13 +6607,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 4.12,
             "cod_erp": "79885",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 2.02
+            "st_motivo": null
           },
           {
             "cprod": "98815",
@@ -6000,13 +6636,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 6.12,
             "cod_erp": "79889",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 3.85
+            "st_motivo": null
           },
           {
             "cprod": "98865",
@@ -6117,13 +6752,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 10.28,
             "cod_erp": "79890",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 5.04
+            "st_motivo": null
           },
           {
             "cprod": "98889",
@@ -6263,13 +6897,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 7.18,
             "cod_erp": "79892",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 4.41
+            "st_motivo": null
           },
           {
             "cprod": "99001",
@@ -6490,6 +7123,10 @@
         "valor": 8339.02,
         "lancada": true,
         "natureza": "VENDA DE MERCADORIAS ADQ DE TERCEIROS",
+        "marca_candidatas": [
+          "Impala",
+          "Barbie"
+        ],
         "itens": [
           {
             "cprod": "00010021107",
@@ -6497,7 +7134,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CREMOSO CARAMELO SALGADO COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -6518,9 +7155,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021112",
@@ -6528,7 +7163,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CREMOSO DA MARE COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -6549,9 +7184,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001007048",
@@ -6559,7 +7192,7 @@
             "descricao": "ESMALTE IMPALA TRATAMENTO BASE VITAMINADA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -6580,9 +7213,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010031031",
@@ -6590,7 +7221,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE DISCRETO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -6611,9 +7242,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001006271",
@@ -6621,7 +7250,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA SUAVE COBERTURA CIGANA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -6642,9 +7271,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001005521",
@@ -6652,7 +7279,7 @@
             "descricao": "ESMALTE IMPALA VIVA AME E BRILHE GLITTER 3D VIVA COM AMOR COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 45.44,
             "desconto": 0,
             "frete": 0,
@@ -6673,9 +7300,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001005522",
@@ -6683,7 +7308,7 @@
             "descricao": "ESMALTE IMPALA VIVA AME E BRILHE GLITTER 3D BRILHE COMO DIAMANTE - COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 45.44,
             "desconto": 0,
             "frete": 0,
@@ -6704,9 +7329,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001005523",
@@ -6714,7 +7337,7 @@
             "descricao": "ESMALTE IMPALA VIVA AME E BRILHE GLITTER 3D COMEMORE A VIDA COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 45.44,
             "desconto": 0,
             "frete": 0,
@@ -6735,9 +7358,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001007044",
@@ -6745,7 +7366,7 @@
             "descricao": "ESMALTE IMPALA TRATAMENTO INCOLOR COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -6766,9 +7387,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001007047",
@@ -6776,7 +7395,7 @@
             "descricao": "ESMALTE IMPALA TRATAMENTO BASE FORTALECEDORA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -6797,9 +7416,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001007051",
@@ -6807,7 +7424,7 @@
             "descricao": "ESMALTE IMPALA TRATAMENTO SUPER BRILHO COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -6828,9 +7445,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009487",
@@ -6838,7 +7453,7 @@
             "descricao": "BASE BOMBA ACELERADOR DE CRESCIMENTO IMPALA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -6859,9 +7474,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021109",
@@ -6869,7 +7482,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CREMOSO JUJUBA COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -6890,9 +7503,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009348",
@@ -6900,7 +7511,7 @@
             "descricao": "ESMALTE IMPALA COBERTURA EXTRA FOSCA COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.62,
             "desconto": 0,
             "frete": 0,
@@ -6921,9 +7532,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009349",
@@ -6931,7 +7540,7 @@
             "descricao": "FORTALECEDOR DE UNHAS BASE ENDURECEDORA CASCO DE CAVALO IMPALA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -6952,9 +7561,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009003",
@@ -6962,7 +7569,7 @@
             "descricao": "IMPALA BASE RECUPERADORA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -6983,9 +7590,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001014054",
@@ -6993,7 +7598,7 @@
             "descricao": "VERNIZ EXTRA BRILHO COBERTURA ESPELHADA IMPALA COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 121.86,
             "desconto": 0,
             "frete": 0,
@@ -7014,9 +7619,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009486",
@@ -7024,7 +7627,7 @@
             "descricao": "VERNIZ INTENSIFICADOR DE VERMELHO COBERTURA ESPELHADA IMPALA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7045,9 +7648,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001021381",
@@ -7055,7 +7656,7 @@
             "descricao": "FORTALECEDOR DE UNHAS HIPOALERGENICO BASE ENDURECEDORA CASCO DE CAVALO IMPALA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7076,9 +7677,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001021380",
@@ -7086,7 +7685,7 @@
             "descricao": "VERNIZ EXTRA BRILHO HIPOALERGENICO COBERTURA ESPELHADA IMPALA COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 121.86,
             "desconto": 0,
             "frete": 0,
@@ -7107,9 +7706,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009347",
@@ -7117,7 +7714,7 @@
             "descricao": "OLEO SECANTE IMPALA MELALEUCA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7138,9 +7735,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009758",
@@ -7148,7 +7743,7 @@
             "descricao": "VERNIZ COM PARTICULAS RADIANTES PONTO DE LUZ IMPALA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7169,9 +7764,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010091116",
@@ -7179,7 +7772,7 @@
             "descricao": "BASE BR BOCA ROSA IMPALA COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 80.76,
             "desconto": 0,
             "frete": 0,
@@ -7200,9 +7793,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009560",
@@ -7210,7 +7801,7 @@
             "descricao": "IMPALA VERNIZ TOP COAT GLOSS BRILHO FIXADOR JU PAES COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7231,9 +7822,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001009559",
@@ -7241,7 +7830,7 @@
             "descricao": "IMPALA BASE INTENSA PRIMER JU PAES COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.62,
             "desconto": 0,
             "frete": 0,
@@ -7262,9 +7851,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002422",
@@ -7272,7 +7859,7 @@
             "descricao": "ESMALTE IMPALA BAILARINA CREMOSO NA PONTA DO PE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7293,9 +7880,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002407",
@@ -7303,7 +7888,7 @@
             "descricao": "ESMALTE IMPALA BAILARINA CREMOSO TUTU COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7324,9 +7909,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002405",
@@ -7334,7 +7917,7 @@
             "descricao": "ESMALTE IMPALA BAILARINA CREMOSO BALLET CLASSICO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7355,9 +7938,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002404",
@@ -7365,7 +7946,7 @@
             "descricao": "ESMALTE IMPALA BAILARINA CREMOSO COLLANT COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7386,9 +7967,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002406",
@@ -7396,7 +7975,7 @@
             "descricao": "ESMALTE IMPALA BAILARINA CREMOSO PLIE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7417,9 +7996,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021093",
@@ -7427,7 +8004,7 @@
             "descricao": "ESMALTE IMPALA CACAU SHOW CREMOSO SO MAIS UM PEDACO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7448,9 +8025,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021090",
@@ -7458,7 +8033,7 @@
             "descricao": "ESMALTE IMPALA CACAU SHOW CREMOSO DERRETE NA BOCA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7479,9 +8054,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021095",
@@ -7489,7 +8062,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO INTUICAO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7510,9 +8083,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021097",
@@ -7520,7 +8091,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO INSTANTE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7541,9 +8112,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010051084",
@@ -7551,7 +8120,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA EFEITO PO CROMADO CONCHA MAGICA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7572,9 +8141,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "000100091048",
@@ -7582,7 +8149,7 @@
             "descricao": "TOP COAT PRO FINISH IMPALA BLINDAGEM 4D COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 73.4,
             "desconto": 0,
             "frete": 0,
@@ -7603,9 +8170,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002501",
@@ -7613,7 +8178,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO PRETO COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -7634,9 +8199,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002724",
@@ -7644,7 +8207,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO PATINS COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7665,9 +8228,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002608",
@@ -7675,7 +8236,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO BRANCO COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -7696,9 +8257,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002705",
@@ -7706,7 +8265,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO BUQUE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7727,9 +8286,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021106",
@@ -7737,7 +8294,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CREMOSO SALVAMOR COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -7758,9 +8315,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021094",
@@ -7768,7 +8323,7 @@
             "descricao": "ESMALTE IMPALA CACAU SHOW CREMOSO EXPLOSAO DE CACAU COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7789,9 +8344,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021092",
@@ -7799,7 +8352,7 @@
             "descricao": "ESMALTE IMPALA CACAU SHOW CREMOSO VALE CADA MORDIDA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7820,9 +8373,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010011091",
@@ -7830,7 +8381,7 @@
             "descricao": "ESMALTE IMPALA CACAU SHOW PEROLADO OPS, ACABOU COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7851,9 +8402,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021096",
@@ -7861,7 +8410,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO MEMORIA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -7882,9 +8431,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010051080",
@@ -7892,7 +8439,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA GLITTER PRATA DEMAIS COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7913,9 +8460,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010051083",
@@ -7923,7 +8468,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA EFEITO PO CROMADO ASA DE FADA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7944,9 +8489,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010051082",
@@ -7954,7 +8497,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA EFEITO PO CROMADO CAUDA DE SEREIA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 81.24,
             "desconto": 0,
             "frete": 0,
@@ -7975,9 +8518,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010061110",
@@ -7985,7 +8526,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL SUAVE COBERTURA COCADA COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -8006,9 +8547,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "000100091049",
@@ -8016,7 +8555,7 @@
             "descricao": "TOP COAT PRO FINISH IMPALA BRILHO ABSOLUTO COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 73.4,
             "desconto": 0,
             "frete": 0,
@@ -8037,9 +8576,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002065",
@@ -8047,7 +8584,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO ZAZ COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -8068,9 +8605,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002426",
@@ -8078,7 +8613,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO LOLITA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8099,9 +8634,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002427",
@@ -8109,7 +8642,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO TOMATE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8130,9 +8663,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002428",
@@ -8140,7 +8671,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO ALLURE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8161,9 +8692,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002440",
@@ -8171,7 +8700,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO LEME COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8192,9 +8721,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002615",
@@ -8202,7 +8729,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO MARILYN COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -8223,9 +8750,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002617",
@@ -8233,7 +8758,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO MADONNA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8254,9 +8779,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002706",
@@ -8264,7 +8787,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO INOCENSE COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -8285,9 +8808,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010091117",
@@ -8295,7 +8816,7 @@
             "descricao": "TOP COAT BOCA ROSA EFEITO GEL IMPALA COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 80.76,
             "desconto": 0,
             "frete": 0,
@@ -8316,9 +8837,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002729",
@@ -8326,7 +8845,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO SUTILEZA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8347,9 +8866,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002703",
@@ -8357,7 +8874,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO CROCHE COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -8378,9 +8895,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002728",
@@ -8388,7 +8903,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO XODO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8409,9 +8924,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002801",
@@ -8419,7 +8932,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO COFFEE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8440,9 +8953,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002864",
@@ -8450,7 +8961,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO CHAMEGO MEU COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8471,9 +8982,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001012914",
@@ -8481,7 +8990,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO CAFE CAFE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8502,9 +9011,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001014961",
@@ -8512,7 +9019,7 @@
             "descricao": "ESMALTE IMPALA VIVA AME E BRILHE GLITTER NA MIRA 3D COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 45.44,
             "desconto": 0,
             "frete": 0,
@@ -8533,9 +9040,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021115",
@@ -8543,7 +9048,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CREMOSO MANAUX COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -8564,9 +9069,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002708",
@@ -8574,7 +9077,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO LE ROSE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8595,9 +9098,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002730",
@@ -8605,7 +9106,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO ACONCHEGO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8626,9 +9127,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002731",
@@ -8636,7 +9135,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO SERENA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8657,9 +9156,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002734",
@@ -8667,7 +9164,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO EQUILIBRIO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8688,9 +9185,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002747",
@@ -8698,7 +9193,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO COISA LINDA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8719,9 +9214,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002791",
@@ -8729,7 +9222,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO ADMIRE COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -8750,9 +9243,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002794",
@@ -8760,7 +9251,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO AMOR PROFUNDO COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -8781,9 +9272,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002736",
@@ -8791,7 +9280,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO DADIVA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8812,9 +9301,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002739",
@@ -8822,7 +9309,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO TERRA MOLHADA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8843,9 +9330,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002746",
@@ -8853,7 +9338,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO ABRIGO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8874,9 +9359,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021108",
@@ -8884,7 +9367,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CREMOSO CUSCUZ COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -8905,9 +9388,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002785",
@@ -8915,7 +9396,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO TEU CHEIRO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8936,9 +9417,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002786",
@@ -8946,7 +9425,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO CAFUNE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8967,9 +9446,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002788",
@@ -8977,7 +9454,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO DESCOMPLICADO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -8998,9 +9475,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002789",
@@ -9008,7 +9483,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO PRIMOR COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9029,9 +9504,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002790",
@@ -9039,7 +9512,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO RECOMECOS COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -9060,9 +9533,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001161",
@@ -9070,7 +9541,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO BRILHANTE COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -9091,9 +9562,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001003342",
@@ -9101,7 +9570,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE TOP BLANC COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -9122,9 +9591,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001007042",
@@ -9132,7 +9599,7 @@
             "descricao": "ESMALTE IMPALA TRATAMENTO BASE PARA UNHAS FRACAS COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9153,9 +9620,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001007046",
@@ -9163,7 +9628,7 @@
             "descricao": "OLEO SECANTE IMPALA TRATAMENTO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9184,9 +9649,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002973",
@@ -9194,7 +9657,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO FASCINACAO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9215,9 +9678,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010051114",
@@ -9225,7 +9686,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CINTILANTE SONHOS COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -9246,9 +9707,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002979",
@@ -9256,7 +9715,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO VIVENCIA COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -9277,9 +9736,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002980",
@@ -9287,7 +9744,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO QUERER COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9308,9 +9765,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001012922",
@@ -9318,7 +9773,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO NUDE CLASSICO COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -9339,9 +9794,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021025",
@@ -9349,7 +9802,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO SOFISTICADO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9370,9 +9823,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021026",
@@ -9380,7 +9831,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO ELEGANTE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9401,9 +9852,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001256",
@@ -9411,7 +9860,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO NENEM COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -9432,9 +9881,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001257",
@@ -9442,7 +9889,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO LUA COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -9463,9 +9910,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001473",
@@ -9473,7 +9918,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO PARAISO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9494,9 +9939,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001856",
@@ -9504,7 +9947,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO SEMEAR COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -9525,9 +9968,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001858",
@@ -9535,7 +9976,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO DIZERES COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -9556,9 +9997,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010051111",
@@ -9566,7 +10005,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CINTILANTE LIP STAR COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -9587,9 +10026,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001981",
@@ -9597,7 +10034,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO SEGREDOS COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -9618,9 +10055,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002975",
@@ -9628,7 +10063,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO DELICADO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9649,9 +10084,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001002976",
@@ -9659,7 +10092,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO INTENSO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9680,9 +10113,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001012913",
@@ -9690,7 +10121,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO ROYAL COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9711,9 +10142,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021030",
@@ -9721,7 +10150,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA CREMOSO AFETO COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 34.96,
             "desconto": 0,
             "frete": 0,
@@ -9742,9 +10171,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001001",
@@ -9752,7 +10179,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO AMANTE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9773,9 +10200,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001454",
@@ -9783,7 +10208,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO LENNY COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9804,9 +10229,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001458",
@@ -9814,7 +10237,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO POLAR COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -9835,9 +10258,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001001460",
@@ -9845,7 +10266,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA PEROLADO SONHO COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -9866,9 +10287,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001003125",
@@ -9876,7 +10295,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE BETERRABA COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -9897,9 +10316,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010021113",
@@ -9907,7 +10324,7 @@
             "descricao": "ESMALTE IMPALA BOCA ROSA EFEITO GEL CREMOSO EFEITO BR COMERCIAL",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.38,
             "desconto": 0,
             "frete": 0,
@@ -9928,9 +10345,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001003287",
@@ -9938,7 +10353,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE LUAR COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -9959,9 +10374,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001003343",
@@ -9969,7 +10382,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE TOP POP COMERCIAL",
             "qtd": 36,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 104.88,
             "desconto": 0,
             "frete": 0,
@@ -9990,9 +10403,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001003860",
@@ -10000,7 +10411,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE LEVE E SUAVE COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -10021,9 +10432,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001003861",
@@ -10031,7 +10440,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE SEM PRESSA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -10052,9 +10461,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001003503",
@@ -10062,7 +10469,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE FENDA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -10083,9 +10490,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010031032",
@@ -10093,7 +10498,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE RELIQUIA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -10114,9 +10519,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "00010031033",
@@ -10124,7 +10527,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA TRANSPARENTE DEVANEIO COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -10145,9 +10548,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001006272",
@@ -10155,7 +10556,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA SUAVE COBERTURA GAIA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -10176,9 +10577,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001005284",
@@ -10186,7 +10585,7 @@
             "descricao": "ESMALTE IMPALA A COR DA MODA GLITTER SUBLIME COMERCIAL",
             "qtd": 12,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 40.62,
             "desconto": 0,
             "frete": 0,
@@ -10207,9 +10606,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           },
           {
             "cprod": "0001007043",
@@ -10217,7 +10614,7 @@
             "descricao": "ESMALTE IMPALA TRATAMENTO BASE SEDA COMERCIAL",
             "qtd": 24,
             "cfop": "6102",
-            "marca": "Impala",
+            "marca": "MUNDIAL DISTRIBUIDORA DE PRODUTOS DE CONSUMO LTDA",
             "valor_bruto": 69.92,
             "desconto": 0,
             "frete": 0,
@@ -10238,9 +10635,7 @@
             "ncm": "33043000",
             "cest": "2001200",
             "st": false,
-            "st_motivo": null,
-            "marca_detectada": true,
-            "marca_fonte": "descricao"
+            "st_motivo": null
           }
         ],
         "uf": "MG"
@@ -10901,15 +11296,14 @@
             "cst": "000",
             "icms_pct": 7,
             "credito_icms_pct": 0,
-            "preco_atual": 103.9,
+            "preco_atual": 100.9,
             "cod_erp": "64526",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33059000",
             "cest": "2002100",
             "st": true,
-            "st_motivo": "ncm",
-            "custo_erp": 47.1
+            "st_motivo": "ncm"
           }
         ],
         "uf": "MG"
@@ -11311,13 +11705,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 2.84,
             "cod_erp": "79886",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 1.42
+            "st_motivo": null
           },
           {
             "cprod": "98592",
@@ -11486,13 +11879,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 6.12,
             "cod_erp": "79889",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 3.85
+            "st_motivo": null
           },
           {
             "cprod": "98823",
@@ -11777,13 +12169,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 14.98,
             "cod_erp": "79891",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 7.7
+            "st_motivo": null
           },
           {
             "cprod": "98942",
@@ -11952,13 +12343,12 @@
             "credito_icms_pct": 0,
             "preco_atual": 9.54,
             "cod_erp": "79894",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 4.24
+            "st_motivo": null
           },
           {
             "cprod": "99036",
@@ -12111,15 +12501,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200139470013947,
-            "preco_atual": 38.9,
+            "preco_atual": 47.8,
             "cod_erp": "204887",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 18.32
+            "st_motivo": null
           },
           {
             "cprod": "8485",
@@ -12141,15 +12530,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 58.9,
+            "preco_atual": 61.8,
             "cod_erp": "78195",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.33
+            "st_motivo": null
           },
           {
             "cprod": "8486",
@@ -12171,15 +12559,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 58.9,
+            "preco_atual": 61.8,
             "cod_erp": "78196",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 36.9
+            "st_motivo": null
           },
           {
             "cprod": "8489",
@@ -12201,15 +12588,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 58.9,
+            "preco_atual": 648,
             "cod_erp": "62177",
-            "match_tipo": "ref",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.33
+            "st_motivo": null
           },
           {
             "cprod": "8490",
@@ -12231,15 +12617,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 58.9,
+            "preco_atual": 18,
             "cod_erp": "62178",
-            "match_tipo": "ref",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.33
+            "st_motivo": null
           },
           {
             "cprod": "8504",
@@ -12261,15 +12646,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 55.9,
+            "preco_atual": 58.6,
             "cod_erp": "78202",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 36.9
+            "st_motivo": null
           },
           {
             "cprod": "8505",
@@ -12291,15 +12675,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 55.9,
+            "preco_atual": 58.6,
             "cod_erp": "78203",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.28
+            "st_motivo": null
           },
           {
             "cprod": "8506",
@@ -12321,15 +12704,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 55.9,
+            "preco_atual": 58.6,
             "cod_erp": "78204",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 36.9
+            "st_motivo": null
           },
           {
             "cprod": "8823",
@@ -12351,15 +12733,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200079554494829,
-            "preco_atual": 67.9,
+            "preco_atual": 83.8,
             "cod_erp": "204888",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 32.28
+            "st_motivo": null
           },
           {
             "cprod": "8824",
@@ -12381,15 +12762,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200079554494829,
-            "preco_atual": 67.9,
+            "preco_atual": 83.8,
             "cod_erp": "204889",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 32.28
+            "st_motivo": null
           },
           {
             "cprod": "8826",
@@ -12411,15 +12791,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200079554494829,
-            "preco_atual": 67.9,
+            "preco_atual": 83.8,
             "cod_erp": "204890",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 41.9
+            "st_motivo": null
           },
           {
             "cprod": "8828",
@@ -12441,15 +12820,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200079554494829,
-            "preco_atual": 67.9,
+            "preco_atual": 83.8,
             "cod_erp": "204891",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 41.9
+            "st_motivo": null
           },
           {
             "cprod": "8844",
@@ -12471,15 +12849,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 59.9,
+            "preco_atual": 61.8,
             "cod_erp": "202699",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.2
+            "st_motivo": null
           },
           {
             "cprod": "8845",
@@ -12501,15 +12878,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 59.9,
+            "preco_atual": 61.8,
             "cod_erp": "202700",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.2
+            "st_motivo": null
           },
           {
             "cprod": "8847",
@@ -12531,15 +12907,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 59.9,
+            "preco_atual": 61.8,
             "cod_erp": "202702",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.2
+            "st_motivo": null
           },
           {
             "cprod": "8848",
@@ -12561,15 +12936,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000903342366757,
-            "preco_atual": 59.9,
+            "preco_atual": 61.8,
             "cod_erp": "202703",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.2
+            "st_motivo": null
           },
           {
             "cprod": "8941",
@@ -12591,15 +12965,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000710732054018,
-            "preco_atual": 70.9,
+            "preco_atual": 74.4,
             "cod_erp": "79874",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 46.9
+            "st_motivo": null
           },
           {
             "cprod": "8942",
@@ -12621,15 +12994,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000710732054018,
-            "preco_atual": 70.9,
+            "preco_atual": 69,
             "cod_erp": "78183",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 36.48
+            "st_motivo": null
           },
           {
             "cprod": "8943",
@@ -12651,15 +13023,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000710732054018,
-            "preco_atual": 70.9,
+            "preco_atual": 69,
             "cod_erp": "78184",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 36.48
+            "st_motivo": null
           },
           {
             "cprod": "8944",
@@ -12681,15 +13052,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000710732054018,
-            "preco_atual": 70.9,
+            "preco_atual": 74.4,
             "cod_erp": "79120",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.99
+            "st_motivo": null
           },
           {
             "cprod": "8647",
@@ -12711,15 +13081,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 78.9,
+            "preco_atual": 97.6,
             "cod_erp": "204892",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 37.56
+            "st_motivo": null
           },
           {
             "cprod": "8648",
@@ -12741,15 +13110,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 78.9,
+            "preco_atual": 83.6,
             "cod_erp": "78945",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 37.72
+            "st_motivo": null
           },
           {
             "cprod": "8649",
@@ -12771,15 +13139,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 78.9,
+            "preco_atual": 83.6,
             "cod_erp": "78943",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 37.56
+            "st_motivo": null
           },
           {
             "cprod": "8651",
@@ -12801,15 +13168,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 78.9,
+            "preco_atual": 97.6,
             "cod_erp": "204893",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 37.56
+            "st_motivo": null
           },
           {
             "cprod": "9011",
@@ -12831,15 +13197,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000928505106778,
-            "preco_atual": 54.9,
+            "preco_atual": 57.8,
             "cod_erp": "78939",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 35.9
+            "st_motivo": null
           },
           {
             "cprod": "9036",
@@ -12890,15 +13255,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000928505106778,
-            "preco_atual": 56.9,
+            "preco_atual": 71.8,
             "cod_erp": "204725",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 35.9
+            "st_motivo": null
           },
           {
             "cprod": "8865",
@@ -12920,15 +13284,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001366120218579,
-            "preco_atual": 76.9,
+            "preco_atual": 69.4,
             "cod_erp": "78188",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 48.8
+            "st_motivo": null
           },
           {
             "cprod": "9027",
@@ -12950,15 +13313,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000928505106778,
-            "preco_atual": 58.9,
+            "preco_atual": 59.8,
             "cod_erp": "79869",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 35.9
+            "st_motivo": null
           },
           {
             "cprod": "8589",
@@ -12980,15 +13342,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12,
-            "preco_atual": 50.9,
+            "preco_atual": 46.8,
             "cod_erp": "78181",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 31.5
+            "st_motivo": null
           },
           {
             "cprod": "8592",
@@ -13010,15 +13371,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12,
-            "preco_atual": 50.9,
+            "preco_atual": 51.8,
             "cod_erp": "78922",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 23.98
+            "st_motivo": null
           },
           {
             "cprod": "9003",
@@ -13040,15 +13400,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12,
-            "preco_atual": 52.9,
+            "preco_atual": 46.8,
             "cod_erp": "78180",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 22.22
+            "st_motivo": null
           },
           {
             "cprod": "9046",
@@ -13070,15 +13429,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000777000777002,
-            "preco_atual": 68.9,
+            "preco_atual": 79.8,
             "cod_erp": "204018",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 42.9
+            "st_motivo": null
           },
           {
             "cprod": "9056",
@@ -13100,15 +13458,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000777000777002,
-            "preco_atual": 68.9,
+            "preco_atual": 85.8,
             "cod_erp": "204015",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33041000",
             "cest": "2000900",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 32.99
+            "st_motivo": null
           },
           {
             "cprod": "8536",
@@ -13130,15 +13487,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 52.9,
+            "preco_atual": 66.4,
             "cod_erp": "204729",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 25.55
+            "st_motivo": null
           },
           {
             "cprod": "8538",
@@ -13160,15 +13516,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 52.9,
+            "preco_atual": 66.4,
             "cod_erp": "204894",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 25.45
+            "st_motivo": null
           },
           {
             "cprod": "8537",
@@ -13190,15 +13545,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 52.9,
+            "preco_atual": 53,
             "cod_erp": "78926",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 25.59
+            "st_motivo": null
           },
           {
             "cprod": "8815",
@@ -13220,15 +13574,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 52.9,
+            "preco_atual": 46.8,
             "cod_erp": "78218",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 33.2
+            "st_motivo": null
           },
           {
             "cprod": "8909",
@@ -13250,15 +13603,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 52.9,
+            "preco_atual": 53,
             "cod_erp": "79131",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 24.8
+            "st_motivo": null
           },
           {
             "cprod": "8937",
@@ -13280,15 +13632,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.11997991967871485,
-            "preco_atual": 52.9,
+            "preco_atual": 46.8,
             "cod_erp": "78219",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 33.2
+            "st_motivo": null
           },
           {
             "cprod": "9001",
@@ -13310,15 +13661,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001114827201784,
-            "preco_atual": 48.9,
+            "preco_atual": 46.8,
             "cod_erp": "78182",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 21.91
+            "st_motivo": null
           },
           {
             "cprod": "8891",
@@ -13340,15 +13690,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.1200139470013947,
-            "preco_atual": 38.9,
+            "preco_atual": 39.8,
             "cod_erp": "78931",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 23.9
+            "st_motivo": null
           },
           {
             "cprod": "9047",
@@ -13370,15 +13719,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000879507475813,
-            "preco_atual": 59.9,
+            "preco_atual": 72,
             "cod_erp": "204017",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 37.9
+            "st_motivo": null
           },
           {
             "cprod": "9066",
@@ -13400,15 +13748,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12,
-            "preco_atual": 53.9,
+            "preco_atual": 63,
             "cod_erp": "204895",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049100",
             "cest": "2001300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 31.5
+            "st_motivo": null
           },
           {
             "cprod": "9063",
@@ -13430,15 +13777,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001153402537484,
-            "preco_atual": 44.9,
+            "preco_atual": 57.8,
             "cod_erp": "204896",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.9
+            "st_motivo": null
           },
           {
             "cprod": "9065",
@@ -13460,15 +13806,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12001153402537484,
-            "preco_atual": 44.9,
+            "preco_atual": 57.8,
             "cod_erp": "204897",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33042010",
             "cest": "2001000",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 28.9
+            "st_motivo": null
           },
           {
             "cprod": "8867",
@@ -13490,15 +13835,14 @@
             "cst": "000",
             "icms_pct": 12,
             "credito_icms_pct": 0.12000768049155147,
-            "preco_atual": 74.9,
+            "preco_atual": 69.4,
             "cod_erp": "78189",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "33049910",
             "cest": "2001400",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 33.63
+            "st_motivo": null
           }
         ],
         "uf": "PB"
