@@ -951,7 +951,7 @@ function renderYoY() {
         <td style="padding:5px 4px;font-weight:600;">${lbl}${parcial ? ' <span style="font-size:9px;color:var(--muted);font-weight:400;">(parcial)</span>' : ''}</td>
         <td style="text-align:right;padding:5px 4px;color:var(--muted);">${fR(bDisplay)}</td>
         <td style="text-align:right;padding:5px 4px;font-weight:600;color:${corAtual};">${fR(a)}</td>
-        <td style="text-align:right;padding:5px 4px;font-weight:700;color:${cor};"${parcial ? ' title="mês em curso: comparado aos mesmos dias do ano anterior"' : ''}>${pct >= 0 ? '▲' : '▼'} ${fPct(pct)}${parcial ? ' *' : ''}</td>
+        <td style="text-align:right;padding:5px 4px;font-weight:700;color:${parcial ? 'var(--muted)' : cor};"${parcial ? ' title="mês em curso: 2025 é o mês CHEIO (referência); não comparável ao parcial de 2026. O acumulado compara os mesmos dias."' : ''}>${parcial ? '—' : (pct >= 0 ? '▲' : '▼') + ' ' + fPct(pct)}</td>
       </tr>`;
     });
     const totPct = totB > 0 ? ((totA - totB) / totB) * 100 : 0;
@@ -961,7 +961,7 @@ function renderYoY() {
       <td style="text-align:right;padding:7px 4px;font-weight:800;color:var(--text2);">${fR(totB)}</td>
       <td style="text-align:right;padding:7px 4px;font-weight:800;color:${corAtual};">${fR(totA)}</td>
       <td style="text-align:right;padding:7px 4px;font-weight:800;color:${totCor};">${totPct >= 0 ? '▲' : '▼'} ${fPct(totPct)}</td>
-    </tr>${temParcial ? `<tr><td colspan="4" style="padding:6px 4px;font-size:9px;color:var(--muted);font-weight:400;line-height:1.4;text-align:left;">* mês em curso: a coluna de ${fatMensal.anoAnterior} mostra o mês CHEIO (referência do ano fechado); o Δ% e o acumulado comparam os MESMOS dias dos dois anos.</td></tr>` : ''}</tfoot>`;
+    </tr>${temParcial ? `<tr><td colspan="4" style="padding:6px 4px;font-size:9px;color:var(--muted);font-weight:400;line-height:1.4;text-align:left;">Mês em curso: a coluna de ${fatMensal.anoAnterior} mostra o mês CHEIO (ano fechado — referência). O Δ% fica "—" (não dá pra comparar com o parcial de ${fatMensal.anoAtual}); o acumulado compara os MESMOS dias dos dois anos.</td></tr>` : ''}</tfoot>`;
     tbl.innerHTML = html;
 
     // Badge no cabeçalho do card
