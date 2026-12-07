@@ -55,6 +55,29 @@ try {
 const LOJAS = ["L1", "L3", "L4", "L5", "L6"];
 const intBR = s => Math.round(parseFloat(String(s).replace(/\./g, "").replace(",", ".")) || 0);
 
+// Atualiza fatMensal.anteriorParcial{Lx} = faturamento do mês corrente do ANO ANTERIOR até o MESMO
+// dia de hoje (parcial SIMÉTRICO), a partir de uma coleta coleta_amgomes_lojas (arq). Usado só no
+// Δ% e no acumulado do mês em curso — a coluna de 2025 segue mostrando o mês CHEIO (fatMensal.anterior).
+// Se a coleta faltar/quebrar, preserva o que já estava (não zera). Loja inexistente no ano anterior = 0.
+function atualizarAnteriorParcial(fatMensal, arq, empToLoja) {
+  if (!arq || !fs.existsSync(arq)) {
+    log("AVISO: sem coleta do ano anterior — anteriorParcial (Δ%/acum do mês em curso) mantém valor anterior");
+    return;
+  }
+  try {
+    const d = JSON.parse(fs.readFileSync(arq, "utf8"));
+    const ap = fatMensal.anteriorParcial || {};
+    for (const [emp, loja] of Object.entries(empToLoja)) {
+      const cells = d?.[emp]?.cells;
+      ap[loja] = cells ? intBR(cells[5]) : 0;
+    }
+    fatMensal.anteriorParcial = ap;
+    log("anteriorParcial (parcial simétrico do mês em curso) → " + LOJAS.map(l => `${l}=${ap[l] ?? 0}`).join(" "));
+  } catch (e) {
+    log(`AVISO: anteriorParcial NÃO atualizado (${e.message}) — mantém valor anterior`);
+  }
+}
+
 if (modo === "light") {
   const arq = process.argv[3] || "/tmp/lojas_out.json";
   const data = JSON.parse(fs.readFileSync(arq, "utf8"));
@@ -83,30 +106,13 @@ if (modo === "light") {
   }
   fatMensal.mesParcial = mesAtual;
 
-  // ⚠️ ANO ANTERIOR do mês corrente TAMBÉM precisa ser parcial SIMÉTRICO (mesmo nº de dias).
-  // Sem isso, o YoY do mês corrente vira um % absurdo entre o parcial de hoje e um parcial VELHO
-  // do ano anterior, congelado no último `full` (que no mês de virada foi coletado no dia 1).
-  // Era o bug recorrente da virada de mês (out/2025 e dez/2025). Se o pipeline passar a coleta do
-  // ano anterior (argv[4], MESMO intervalo de dias via coleta_amgomes_lojas), atualiza anterior[n-1].
-  const arqAnt = process.argv[4];
-  if (arqAnt && fs.existsSync(arqAnt)) {
-    try {
-      const dAnt = JSON.parse(fs.readFileSync(arqAnt, "utf8"));
-      const antMes = {};
-      for (const [emp, loja] of Object.entries(empToLoja)) {
-        const cells = dAnt?.[emp]?.cells;
-        antMes[loja] = cells ? intBR(cells[5]) : 0;   // loja inexistente no ano anterior (ex. L6) = 0
-      }
-      for (const loja of LOJAS) {
-        if (!fatMensal.anterior[loja]) fatMensal.anterior[loja] = Array(n).fill(0);
-        fatMensal.anterior[loja][n - 1] = antMes[loja];
-      }
-      log(`light: anterior do mês ${mesAtual} atualizado simétrico → ` +
-          LOJAS.map(l => `${l}=${antMes[l]}`).join(" "));
-    } catch (e) { log(`AVISO: anterior do mês NÃO atualizado (${e.message}) — YoY do mês pode ficar assimétrico`); }
-  } else {
-    log(`AVISO: sem coleta do ano anterior (argv[4]) — YoY do mês corrente mantém o valor do último full (pode ficar assimétrico na virada)`);
-  }
+  // ⚠️ `anterior` (ano passado) = mês CHEIO (ano fechado) — NÃO mexer aqui no light; fica como o
+  // último full gravou. O que o light atualiza do ano anterior é o `anteriorParcial`: o mês corrente
+  // do ano passado até o MESMO dia de hoje (parcial SIMÉTRICO), usado SÓ no Δ% e no acumulado do mês
+  // em curso (senão comparar dez parcial de 2026 com dez CHEIO de 2025 daria % absurdo). A coluna/
+  // barra de 2025 mostra o mês cheio; o Δ%/acum do mês em curso usa este parcial. argv[4] = coleta
+  // do ano anterior (coleta_amgomes_lojas, mesmo intervalo de dias). Ver [[vendas_yoy_parcial_virada_mes]].
+  atualizarAnteriorParcial(fatMensal, process.argv[4], empToLoja);
 
   log(`light OK — mês ${mesAtual} atualizado: ` +
       LOJAS.map(l => `${l}=${atualMes[l]}`).join(" "));
@@ -126,15 +132,23 @@ if (modo === "light") {
   fatMensal.anterior = {};
   for (const loja of LOJAS) {
     fatMensal.atual[loja] = (A[loja] || Array(n).fill(0)).slice(0, n).map(v => Math.round(v));
-    // anterior truncado ao mesmo nº de meses de atual
+    // anterior = ano fechado → meses CHEIOS (mensal_ant coletado com o último dia do mês corrente)
     fatMensal.anterior[loja] = (B[loja] || []).slice(0, n).map(v => Math.round(v));
     while (fatMensal.anterior[loja].length < n) fatMensal.anterior[loja].push(0);
   }
-  log(`full OK — ${n} meses · atual=${A.ano} anterior=${B.ano}`);
+  // parcial simétrico do mês em curso (ano anterior, mesmos dias) → Δ%/acum do mês em curso
+  const empToLojaFull = { "1": "L1", "3": "L3", "4": "L4", "10": "L5", "12": "L6" };
+  atualizarAnteriorParcial(fatMensal, process.argv[5], empToLojaFull);
+  log(`full OK — ${n} meses · atual=${A.ano} anterior=${B.ano} (anterior CHEIO)`);
 }
 
 // ── Re-serializar fatMensal como JS legível ──
 const arr = a => "[" + a.join(", ") + "]";
+// anteriorParcial{Lx}: parcial simétrico do mês em curso (ano anterior, mesmos dias). Se faltar p/
+// alguma loja, cai no mês CHEIO do anterior (fallback — pior caso compara vs cheio, nunca zera).
+const _ap = fatMensal.anteriorParcial || {};
+const _nn = fatMensal.anterior.L1.length;
+const apVal = l => (_ap[l] != null ? Math.round(_ap[l]) : (fatMensal.anterior[l] ? fatMensal.anterior[l][_nn - 1] : 0));
 const novo = `${MARK_INI}
 const fatMensal = {
   mesesLabel: ${JSON.stringify(fatMensal.mesesLabel).replace(/","/g, "','").replace(/\["/, "['").replace(/"\]/, "']")},
@@ -154,7 +168,8 @@ const fatMensal = {
     L4: ${arr(fatMensal.anterior.L4)},
     L5: ${arr(fatMensal.anterior.L5)},
     L6: ${arr(fatMensal.anterior.L6)}
-  }
+  },
+  anteriorParcial: { L1: ${apVal('L1')}, L3: ${apVal('L3')}, L4: ${apVal('L4')}, L5: ${apVal('L5')}, L6: ${apVal('L6')} }
 };
 `;
 

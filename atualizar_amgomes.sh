@@ -88,10 +88,19 @@ else
   [ "$RC" = "3" ] && PRECISA_FULL=1 && log "virada de mês detectada → full"
 fi
 if [ "$PRECISA_FULL" = "1" ]; then
+  # atual = ano corrente, último mês PARCIAL (até HOJE)
   node coleta_amgomes_mensal.mjs "$AAAA"    "$MES" "$DIA" > /tmp/mensal_atual.json 2>/tmp/mensal_atual_err.txt; log "mensal_atual rc=$?"
-  node coleta_amgomes_mensal.mjs "$ANO_ANT" "$MES" "$DIA" > /tmp/mensal_ant.json   2>/tmp/mensal_ant_err.txt;   log "mensal_ant rc=$?"
+  # anterior = ano FECHADO → mês corrente do ano anterior CHEIO (ÚLTIMO dia do mês), não parcial.
+  # Senão dez/2025 (e qualquer mês do ano anterior) aparece como fatia de poucos dias em vez do total
+  # cheio (bug relatado 07/12/2026: "dezembro/25 deveria aparecer o total do mês").
+  ULTIMO_DIA=$(python3 -c "import calendar;print(calendar.monthrange($ANO_ANT,$MES)[1])" 2>/dev/null || echo 28)
+  node coleta_amgomes_mensal.mjs "$ANO_ANT" "$MES" "$ULTIMO_DIA" > /tmp/mensal_ant.json 2>/tmp/mensal_ant_err.txt; log "mensal_ant (CHEIO, dia $ULTIMO_DIA) rc=$?"
+  # parcial SIMÉTRICO do mês em curso (ano anterior, MESMOS dias do atual) → Δ% e acum do mês em curso
+  node coleta_amgomes_lojas.mjs "01/$MM/$ANO_ANT" "$DD/$MM/$ANO_ANT" > /tmp/lojas_ant_out.json 2>/tmp/lojas_ant_err.txt \
+    && [ -s /tmp/lojas_ant_out.json ] && log "parcial simétrico ano anterior ok" \
+    || { log "AVISO: parcial simétrico ano anterior falhou — anteriorParcial cai no mês cheio"; rm -f /tmp/lojas_ant_out.json; }
   if [ -s /tmp/mensal_atual.json ] && [ -s /tmp/mensal_ant.json ]; then
-    node atualiza_fatmensal.mjs full /tmp/mensal_atual.json /tmp/mensal_ant.json 2>>/tmp/fatmensal_err.txt; log "fatmensal full rc=$?"
+    node atualiza_fatmensal.mjs full /tmp/mensal_atual.json /tmp/mensal_ant.json /tmp/lojas_ant_out.json 2>>/tmp/fatmensal_err.txt; log "fatmensal full rc=$?"
   else
     log "AVISO: coleta mensal falhou — mantém fatMensal anterior (card YoY não atualizado)."
   fi
