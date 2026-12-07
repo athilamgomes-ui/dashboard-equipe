@@ -2834,6 +2834,43 @@ function getPool(em_pct, marcasA_pct) {
 // e NÃO são recalculados quando alguém é demitida/desativada. Só recálculo
 // manual explícito do admin reescreve. Ver [[premiacao-imutabilidade-semanas-fechadas]].
 const HISTORICO_PREMIOS = {
+  '2026-12': {
+    // S1 dez/2026 (01-05/12) congelada em 07/12 (recoleta final identica; Meta REAL; maior-resto excl. Outros/caixa)
+    L1: {
+      'Tatiane': {S1:78},
+      'Rayra': {S1:52},
+      'Sofia': {S1:52},
+      'Bárbara': {S1:48},
+      _em_pct: {S1:98.4},
+      _pool: {S1:230},
+    },
+    L3: {
+      'Ana Mira': {S1:42},
+      'Raimunda': {S1:43},
+      'Iris': {S1:50},
+      'Gisele': {S1:45},
+      _em_pct: {S1:93.7},
+      _pool: {S1:180},
+    },
+    L4: {
+      'Tanaia': {S1:0},
+      'Josilene': {S1:16},
+      'Bruna F.': {S1:29},
+      'Débora': {S1:13},
+      'Ronald': {S1:12},
+      'Helen': {S1:10},
+      _em_pct: {S1:76.5},
+      _pool: {S1:80},
+    },
+    L5: {
+      'Rayssa': {S1:0},
+      'Rosiene': {S1:0},
+      'Laiany': {S1:0},
+      'Mikaelly': {S1:0},
+      _em_pct: {S1:67.9},
+      _pool: {S1:0},
+    },
+  },
   '2026-11': {
     // S4 nov/2026 (23-28/11) congelada em 30/11, recoleta final 11:08
     // S3 nov/2026 congelada em 23/11 (coleta final)
