@@ -7,14 +7,14 @@
   // Gerente e caixa nunca folgam sábado. L5: sábado é o 1º dia da semana em faturamento, então ninguém folga.
   const LOJAS = {
     L1: { abre8: true, nome: "L1 · Casa da Beleza Altamira", gerenteVende: true, G: "Tatiane", C: "Marines", V: ["Rayra Luana", "Bárbara Sabrina", "Sofia de Oliveira"], gOff: 3, cOff: 1, vOff: [2, 0, 4], nSab: 1, almC: 13, sozC: 13, natalC: 12, natalL: 15, apoio: [["A", "Alessandra", "Gerente geral (apoio)"], ["K", "Kauan", "Reserva do caixa"]] },
-    L3: { abre8: true, almoco1h: true, nome: "L3 · Casa da Beleza Itaituba", gerenteVende: true, G: "Ana Mira", C: "Irislene", V: ["Gisele Pauleane", "Raimunda Erlita"], gOff: 0, cOff: 3, vOff: [2, 1], nSab: 1, onda: { C: 1, G: 3 }, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
+    L3: { abre8: true, almoco1h: true, caixaV: "V0", nome: "L3 · Casa da Beleza Itaituba", gerenteVende: true, G: "Ana Mira", C: "Irislene", V: ["Gisele Pauleane", "Raimunda Erlita"], gOff: 0, cOff: 3, vOff: [2, 1], nSab: 1, onda: { C: 1, G: 3 }, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
     // Alessandra = administrativo (não vende; cobre o caixa da Bia no almoço e na folga, junto com o Cauã). Bruna = melhor vendedora e líder de vendas.
     L4: { abre8: true, nome: "L4 · MissBeleza Altamira", gerenteVende: false, semVenda: true, natalFixo: "V0", G: "Alessandra", C: "Bia", V: ["Bruna Figueiró", "Debora Emily", "Josilene", "Ronald Lima", "Helen Paula", "Tanaia"], entra: { V5: "2027-01-04" }, sai: { V2: "2027-02-01", V3: "2027-02-01" }, sabV: [0, 1, 4],
       natalSeq: ["V2", "V3", "V1", "V4"], apoio: [["K", "Kauan", "Reserva do caixa"]], gOff: 1, gSabFolga: true, onda: { C: 3, G: 1 }, cOff: 2, vOff: [1, 0, 3, 4, 2, 3], nSab: 1, almC: 12, sozC: 11, natalC: 14, natalL: 12 },
-    L5: { abre8: false, abreNovo: true, almoco1h: true, sem42: true, nome: "L5 · MissBeleza Santarém", gerenteVende: true, G: "Rosiene Silva (Rose)", C: "Diego", V: ["Rayssa Elis", "Mikaelly Borges"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 0, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
+    L5: { abre8: false, abreNovo: true, almoco1h: true, caixaV: "V0", sem42: true, nome: "L5 · MissBeleza Santarém", gerenteVende: true, G: "Rosiene Silva (Rose)", C: "Diego", V: ["Rayssa Elis", "Mikaelly Borges"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 0, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
     // Miss Beleza Express (Santarém, emp 12): abre 8h–18h. Karina = gerente (vende e cobre o caixa). Caixa sem nome definido.
     // Gerente cobre o caixa (sem reserva compartilhada com a L5), então o almoço do caixa pode coincidir. Laiany é nova (entrou nov/26).
-    L6: { abre8: true, almoco1h: true, nome: "L6 · MissBeleza Express (Santarém)", gerenteVende: true, G: "Karina Paiva", C: "Caixa", V: ["Joyce Rafaela", "Laiany Ribeiro"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 1, onda: { C: 1, G: 3 }, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
+    L6: { abre8: true, almoco1h: true, caixaV: "V0", nome: "L6 · MissBeleza Express (Santarém)", gerenteVende: true, G: "Karina Paiva", C: "Caixa", V: ["Joyce Rafaela", "Laiany Ribeiro"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 1, onda: { C: 1, G: 3 }, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
   };
   // Folga de cada pessoa na semana de transição (dia 0=seg…5=sáb; 9 = não folga na semana: Rose compensa em janeiro).
   const FORCAR_TRANS = { L1: { G: 3, C: 4, V0: 3, V1: 2, V2: 5 }, L3: { G: 3, C: 4, V0: 2, V1: 5 }, L4: { G: 9, C: 3, V0: 2, V1: 2, V2: 3, V3: 4, V4: 5 }, L5: { G: 9, C: 4, V0: 2, V1: 3 }, L6: { G: 3, C: 4, V0: 2, V1: 5 } };
@@ -384,7 +384,8 @@
       if (bad || soft) motivo = soft ? "CAIXA SEM COBERTURA — pessoa a contratar (administrativo)" : semCx ? (sel === 0 ? "SEM CAIXA e SEM VENDEDOR" : "SEM CAIXA (ninguém autorizado no caixa; vendedora não pode ficar)") : "SEM VENDEDOR (só o caixa)";
       return { n, sel: seller, bad, soft, few: n < 3, extra, motivo, quem: quem.join(", ") || "ninguém — loja vazia" }; };
     const faixas = (ts) => { const r = []; ts.forEach((t) => { const l = r[r.length - 1]; if (l && Math.abs(l.e - t) < 1e-9) l.e = t + 0.5; else r.push({ s: t, e: t + 0.5 }); }); return r.map((x) => fh(x.s) + "–" + fh(x.e)).join(" e "); };
-    const pend = { A: Array(6).fill(null), K: Array(6).fill(null) }, CTX = {}, SAB = {}; let semNatalFer = true;
+    const pend = { A: Array(6).fill(null), K: Array(6).fill(null) }, CTX = {}, SAB = {}, softD = {}; let semNatalFer = true, softN = 0;
+    const temFer = datas.some((dt) => noPer("A", dt) || noPer("K", dt)) || ["L1", "L4"].some((S) => Object.keys(B[S].cel).some((id) => B[S].cel[id].includes("FÉRIAS")));
     for (let d = 0; d < 6; d++) {
       const dt = datas[d];
       if (b1.fechDia[d]) { ["A", "K"].forEach((id) => (out[id][d] = "FECHADO")); continue; }
@@ -405,23 +406,30 @@
       const P = [...new Set([...provs.L1, ...provs.L4].filter((p) => p === "A" || p === "K"))];
       const curtoS = (S) => !extraH && (B[S].cel.C[d] === "FOLGA" || B[S].cel.C[d] === "FÉRIAS" || B[S].cel.G[d] === "FOLGA");
       const lojaDe = (p) => (provs.L1.includes(p) ? "L1" : "L4"), DU = { A: 1.5, K: 1.5 }, dur = (p) => DU[p];
-      const starts = (p) => { const r = []; for (let a = 11; a + dur(p) <= 15; a += 0.5) r.push(a); return r; };
-      const combos = []; if (P.length === 2) { starts(P[0]).forEach((a) => starts(P[1]).forEach((k) => { if (a + dur(P[0]) <= k || k + dur(P[1]) <= a) combos.push({ [P[0]]: a, [P[1]]: k }); })); }
-      else if (P.length === 1) starts(P[0]).forEach((a) => combos.push({ [P[0]]: a })); else combos.push({});
+      const starts = (durs) => { const r = []; durs.forEach((du) => { for (let a = 11; a + du <= 15; a += 0.5) r.push([a, du]); }); return r; };
+      const montar = (durs) => { const combos = []; if (P.length === 2) { starts(durs).forEach(([a, da]) => starts(durs).forEach(([k, dk]) => { if (a + da <= k || k + dk <= a) combos.push({ L: { [P[0]]: a, [P[1]]: k }, D: { [P[0]]: da, [P[1]]: dk } }); })); }
+        else if (P.length === 1) starts(durs).forEach(([a, da]) => combos.push({ L: { [P[0]]: a }, D: { [P[0]]: da } })); else combos.push({ L: {}, D: {} }); return combos; };
       const kXL1 = provs.L1.length > 0 && !provs.L1.includes("K") && provs.L4.includes("K"); /* Kauan também cobre o almoço da Alessandra na L1 quando não está cobrindo a L4 nessa meia hora */
       const cobrir = (S, t, L, used) => { for (const p of (S === "L1" && kXL1 ? [...provs.L1, "K"] : (S === "L4" && aOK && provs.L1.includes("A") && !provs.L4.includes("A") ? [...provs.L4, "A"] : (S === "L4" && kOK && provs.L1.includes("K") && !provs.L4.includes("K") ? [...provs.L4, "K"] : provs[S])))) { if (used && used.has(p)) continue; if (p === "V5") { if (pres(b4.cel.V5[d], t)) { used && used.add(p); return "V5"; } } else if (!(L[p] <= t && t < L[p] + dur(p))) { used && used.add(p); return p; } } return null; };
-      const cobT = (t, L) => { const used = new Set(), r = {}; ["L1", "L4"].forEach((S) => { r[S] = pres(B[S].cel.C[d], t) ? null : cobrir(S, t, L, used); }); return r; };
+      const custoCb = (t, r) => ["L1", "L4"].reduce((s, S) => { const c = conf(S, d, t, r[S]); return s + (c.bad ? 1000 : (c.soft ? 40 : 0) + c.extra); }, 0);
+      const livre = (p, t, L) => (p === "V5" ? pres(b4.cel.V5[d], t) : !(L[p] <= t && t < L[p] + dur(p)));
+      const cobT = (t, L) => { const used = new Set(), r = {}; ["L1", "L4"].forEach((S) => { r[S] = pres(B[S].cel.C[d], t) ? null : cobrir(S, t, L, used); });
+        let c0 = custoCb(t, r); if (c0 < 40) return r; /* o guloso (L1 primeiro) deixou falha: tenta as outras combinações — ninguém nas duas lojas na mesma meia hora */
+        const op = (S) => (pres(B[S].cel.C[d], t) ? [null] : [null, ...[...new Set([...provs.L1, ...provs.L4, ...(aOK ? ["A"] : []), ...(kOK ? ["K"] : [])])].filter((p) => (p !== "V5" || S === "L4") && livre(p, t, L))]); let best = r;
+        op("L1").forEach((p1) => op("L4").forEach((p4) => { if (p1 && p1 === p4) return; const x = { L1: p1, L4: p4 }, c = custoCb(t, x); if (c < c0) { c0 = c; best = x; } })); return best; };
       const gx = parse(b1.cel.G[d]), cAus1 = b1.cel.C[d] === "FOLGA" || b1.cel.C[d] === "FÉRIAS";
-      const avalia = (L) => { let cost = 0; if (gx && gx.l !== null && cAus1 && L.A !== undefined && provs.L1.includes("A") && L.A < gx.le && gx.l < L.A + dur("A")) cost += 500; /* Tatiane cobre o almoço da Alessandra: nunca no mesmo horário */ slots.forEach((t) => { const cb = cobT(t, L); ["L1", "L4"].forEach((S) => { const c = conf(S, d, t, cb[S]); cost += c.bad ? 1000 : (c.soft ? 5 : 0) + (c.few ? 1 : 0) + c.extra; }); });
+      const avalia = (L) => { let cost = 0; if (gx && gx.l !== null && cAus1 && L.A !== undefined && provs.L1.includes("A") && L.A < gx.le && gx.l < L.A + dur("A")) cost += 500; /* Tatiane cobre o almoço da Alessandra: nunca no mesmo horário */ slots.forEach((t) => { const cb = cobT(t, L); ["L1", "L4"].forEach((S) => { const c = conf(S, d, t, cb[S]); cost += c.bad ? 1000 : (c.soft ? 40 : 0) + (c.few ? 1 : 0) + c.extra; }); });
         P.forEach((p) => { const pref = p === "K" ? 11 : 12.5; cost += 6 * Math.abs(L[p] - pref); }); return cost; };
-      let best = null; combos.forEach((L) => { const c = avalia(L); if (!best || c < best.cost) best = { cost: c, L }; });
-      const L = best.L, rec = { cobre: {} };
+      let best = null; const roda = (lst) => lst.forEach((cb) => { Object.assign(DU, cb.D); const c = avalia(cb.L) + P.reduce((s, p) => s + (cb.D[p] < 1.5 ? 3 : 0), 0); if (!best || c < best.cost) best = { cost: c, L: cb.L, D: cb.D }; });
+      roda(montar([1.5])); if (temFer && best.cost >= 40) roda(montar([1.5, 1]).filter((cb) => P.some((p) => cb.D[p] < 1.5))); /* mês de férias: se ainda sobra caixa sem cobertura, o almoço do administrativo pode ser de 1h (sai mais cedo no fim do dia) */
+      Object.assign(DU, best.D); const L = best.L, rec = { cobre: {} };
       // trechos em que cada pessoa do apoio de fato cobre o caixa
       slots.forEach((t) => { const cb = cobT(t, L); ["L1", "L4"].forEach((S) => { const p = cb[S]; if (!p) return; const r = rec.cobre[p] || (rec.cobre[p] = { S, runs: [] }), last = r.runs[r.runs.length - 1]; if (last && last.S === S && Math.abs(last.e - t) < 1e-9) last.e = t + 0.5; else r.runs.push({ s: t, e: t + 0.5, S }); }); });
-      const ctx = { dt, slots, L, DU, cobrir: (S, t) => cobrir(S, t, L), fim }; CTX[d] = ctx;
+      const ctx = { dt, slots, L, DU, cobrir: (S, t) => cobT(t, L)[S], fim }; CTX[d] = ctx;
       P.forEach((p) => { const r = rec.cobre[p], ult = r && r.runs.length ? Math.max(...r.runs.map((x) => x.e)) : 0; pend[p][d] = { fim, ult, ctx }; });
       const txt = (p, h) => { const r = rec.cobre[p]; if (!r || !r.runs.length) return "sem caixa para cobrir hoje (trabalho administrativo)"; const alldia = r.runs.reduce((s, x) => s + (x.e - x.s), 0) >= (fim - 8) - (p === "V5" ? 0 : 1.5) - 0.01;
-        return "cobre o caixa da " + r.S + " " + (alldia ? "o dia todo" : r.runs.map((x) => (new Set(r.runs.map((y) => y.S)).size > 1 ? x.S + " " : "") + fh(x.s) + "–" + fh(x.e)).join(" e ")) + (h ? " (hora extra)" : ""); };
+        const multi = new Set(r.runs.map((y) => y.S)).size > 1;
+        return (multi ? "cobre o caixa: " + r.runs.map((x) => x.S + " " + fh(x.s) + "–" + fh(x.e)).join(" e ") : "cobre o caixa da " + r.S + " " + (alldia ? "o dia todo" : r.runs.map((x) => fh(x.s) + "–" + fh(x.e)).join(" e "))) + (h ? " (hora extra)" : ""); };
       P.forEach((p) => (nota[p][d] = txt(p, extraH))); if (rec.cobre.V5) nota.V5[d] = txt("V5", false);
     }
     // conferência de um dia: o que falta (caixa ou vendedor) e quem está na loja
@@ -436,35 +444,37 @@
         for (const d of ordem) { const x = pend[p][d]; if (x.fim - 0.5 >= Math.max(17, x.ult, ls(d) + du(d))) { x.fim -= 0.5; feito = true; break; } } if (!feito) break; }
       // sem dia para encurtar: alonga o almoço em 30 min no dia/lado onde NÃO falta caixa + 1 vendedor
       if (semNatalFer && !fer) for (let g = 0; g < 6 && tot() > LIMITE_MIN; g++) { let melhor = null;
-        dias.forEach((d) => { const c = pend[p][d].ctx; [["fim", 0], ["ini", -0.5]].forEach(([tipo, dl]) => { const a0 = c.L[p], d0 = c.DU[p]; const ns = a0 + dl; if (ns < 11 || ns + d0 + 0.5 > 15 || (tipo === "fim" && a0 + d0 + 0.5 > 15)) return;
+        dias.forEach((d) => { const c = pend[p][d].ctx; [["fim", 0], ["ini", -0.5]].forEach(([tipo, dl]) => { const a0 = c.L[p], d0 = c.DU[p]; const ns = a0 + dl; if (d0 + 0.5 > 2) return; /* almoço nunca passa de 2h (CLT art. 71) */ if (ns < 11 || ns + d0 + 0.5 > 15 || (tipo === "fim" && a0 + d0 + 0.5 > 15)) return;
             const ov = c.L[outro] !== undefined && pend[outro][d] && !(ns + d0 + 0.5 <= c.L[outro] || c.L[outro] + c.DU[outro] <= ns); if (ov) return;
             c.L[p] = ns; c.DU[p] = d0 + 0.5; const sc = checar(d).nbad * 1000 + checar(d).nfew; c.L[p] = a0; c.DU[p] = d0; if (!melhor || sc < melhor.sc) melhor = { sc, d, ns, nd: d0 + 0.5 }; }); });
         if (!melhor) break; const c = pend[p][melhor.d].ctx; c.L[p] = melhor.ns; c.DU[p] = melhor.nd; }
       dias.forEach((d) => { const x = pend[p][d]; out[p][d] = "8–" + fm(x.fim * 60) + "h · " + fh(ls(d)) + "–" + fh(ls(d) + du(d)) + "h"; }); });
     const bad = {}; // dia -> loja -> meias-horas sem caixa+1 vendedor (usado no reparo de almoços)
-    for (let d = 0; d < 6; d++) { if (!CTX[d]) continue; const r = checar(d); bad[d] = {}; r.res.forEach(({ S, bad: bd, few, mot, soft }) => { bad[d][S] = bd; if (soft && soft.length) info.push(fmDia(CTX[d].dt) + ", " + faixas(soft) + ": caixa da " + S + " sem ninguém autorizado — pessoa a contratar (administrativo)"); viol += bd.length; poucos += few.length;
+    for (let d = 0; d < 6; d++) { if (!CTX[d]) continue; const r = checar(d); bad[d] = {}; r.res.forEach(({ S, bad: bd, few, mot, soft }) => { bad[d][S] = bd; if (soft && soft.length) { softN += soft.length; softD[d] = (softD[d] || 0) + soft.length; } if (soft && soft.length) info.push(fmDia(CTX[d].dt) + ", " + faixas(soft) + ": caixa da " + S + " sem ninguém autorizado — pessoa a contratar (administrativo)"); viol += bd.length; poucos += few.length;
         Object.keys(mot).forEach((k) => avisos.push(fmDia(CTX[d].dt) + ", " + faixas(mot[k]) + ": " + k.split(" — ")[0] + " na " + S + " (na loja: " + k.split(" — ")[1].replace("só ", "") + ")")); if (few.length) info.push(fmDia(CTX[d].dt) + ": menos de 3 pessoas na " + S + " (2 pessoas) às " + few.map(fh).join(", ")); }); }
     if (SAB.L1 || SAB.L4) bad[5] = { L1: SAB.L1 || [], L4: SAB.L4 || [] };
-    return { out, nota, avisos, info, viol, poucos, bad };
+    return { out, nota, avisos, info, viol, poucos, bad, soft: softN, softD };
   }
   const hh = (h) => (Number.isInteger(h) ? h : Math.floor(h) + ":30");
   const fmDia = (iso) => { const [y, m, dd] = iso.split("-"); return dd + "/" + m; };
   // Reparo (Athila, 09/12): se ainda falta caixa + 1 vendedor, mexe no almoço de quem não é fixo (Marines e Tanaia ficam): desloca a hora ou encurta 30–60 min
   // (e sai o mesmo tempo mais cedo no fim do dia, p/ manter as horas da semana). Só aceita se melhorar; nunca sai de 11h–15h.
   function reparar(isoSeg, b1, b4) {
-    let ap = alocarApoio(isoSeg, b1, b4); if (!ap.viol) return ap;
-    const B = { L1: b1, L4: b4 }, fixos = (S) => (S === "L1" ? ["C"] : ["V5"]), pontos = (a) => a.viol * 1000 + a.poucos * 0.2;
+    let ap = alocarApoio(isoSeg, b1, b4);
+    const B = { L1: b1, L4: b4 }, fixos = (S) => (S === "L1" ? ["C"] : ["V5"]), pontos = (a) => a.viol * 1000 + (a.soft || 0) * 20 + a.poucos * 0.2;
     // Semana com férias (alguém da loja ou do apoio): o motor PODE deslocar a hora do almoço de alguém só naquele dia, p/ nunca faltar caixa nem vendedor. Fora de férias só encurta (hora de sair nunca muda).
     const temFerias = b1.datas.some((dt) => noPer("A", dt) || noPer("K", dt)) || ["L1", "L4"].some((S) => Object.keys(B[S].cel).some((id) => B[S].cel[id].includes("FÉRIAS")));
+    const falta = (a) => a.viol > 0 || (temFerias && a.soft > 0); if (!falta(ap)) return ap;
     const cands = (d) => { const lst = []; ["L1", "L4"].forEach((S) => { const b = B[S]; Object.keys(b.cel).forEach((id) => { if (id === "A" || id === "K" || (S === "L4" && id === "G")) return; const fixo = fixos(S).includes(id); if (fixo && !temFerias) return; const x = parse(b.cel[id][d]); if (!x || x.l === null || x.e > 1080) return;
         const len = x.le - x.l, orig = b.cel[id][d], pen = (fixo ? 30 : 0) + (S === "L1" && id === "V0" ? 10 : 0);
         for (let nl = len; nl >= Math.max(1, len - 1); nl -= 0.5) for (let ns = (temFerias ? 11 : x.l); ns + nl <= 15 && (temFerias || ns === x.l); ns += 0.5) { if (ns === x.l && nl === len) continue; const cut = len - nl, fimNovo = x.e / 60 - cut; if (cut > 0 && fimNovo < 17) continue;
           b.cel[id][d] = cl(x.s, Math.round(fimNovo * 60), Math.round(ns * 60), Math.round(nl * 60)); const t = alocarApoio(isoSeg, b1, b4); const nv = b.cel[id][d]; b.cel[id][d] = orig; lst.push({ S, id, d, novo: nv, p: pontos(t), sc: pontos(t) + cut * 10 + Math.abs(ns - x.l) * 2 + pen }); } }); }); return lst; };
     const pulados = new Set();
-    for (let it = 0; it < 30 && ap.viol > 0; it++) {
-      const dias = Object.keys(ap.bad).map(Number).filter((d) => !pulados.has(d) && ["L1", "L4"].some((S) => ap.bad[d][S].length)); if (!dias.length) break; const d = dias[0], cur = pontos(ap);
+    for (let it = 0; it < 30 && falta(ap); it++) {
+      const dias = Object.keys(ap.bad).map(Number).filter((d) => !pulados.has(d) && (["L1", "L4"].some((S) => ap.bad[d][S].length) || (temFerias && ap.softD[d]))); if (!dias.length) break; const d = dias[0], cur = pontos(ap);
       const lst = cands(d).sort((a, b) => a.sc - b.sc), bom = lst.find((c) => c.p < cur - 0.5);
       if (bom) { B[bom.S].cel[bom.id][bom.d] = bom.novo; ap = alocarApoio(isoSeg, b1, b4); continue; }
+      if (!["L1", "L4"].some((S) => ap.bad[d][S].length)) { pulados.add(d); continue; } /* só falta "pessoa a contratar": tenta 1 ajuste por vez; pares e trios ficam para falha de verdade */
       // nenhum ajuste isolado resolve: tenta pares (encurta um e depois outro)
       let par = null; lst.sort((a, b) => a.p - b.p).slice(0, 8).forEach((c1) => { if (par) return; const orig = B[c1.S].cel[c1.id][c1.d]; B[c1.S].cel[c1.id][c1.d] = c1.novo; const l2 = cands(d).filter((c) => c.p < cur - 0.5).sort((a, b) => a.sc - b.sc); if (l2.length) par = { c1, c2: l2[0] }; B[c1.S].cel[c1.id][c1.d] = orig; });
       if (!par && temFerias) { /* mês de férias: 3 ajustes seguidos */
@@ -483,10 +493,10 @@
     const nome = (id) => (pessoasBase(cfg).find((q) => q[0] === id) || [0, id])[1].split(" ")[0];
     const meia = (d, t) => { const q = ids.filter((id) => pres(base.cel[id][d], t)), cx = q.includes("C"), g = q.includes("G"), nv = q.filter((id) => /^V/.test(id)).length;
       let seller = nv + (cx && g ? 1 : 0), cover = null;
-      if (!cx && !g) { if (nv >= 2) { seller = nv - 1; cover = "V"; } else seller = 0; } else if (!cx && g) seller = nv;
-      const bad = q.length < 2 || seller < 1; return { q, bad, cover, motivo: bad ? ((cx || g || cover) ? "SEM CAIXA + 1 VENDEDOR" : "SEM CAIXA (só vendedora na loja)") : "" }; };
+      let semTreino = false; if (!cx && !g) { if (q.includes(cfg.caixaV)) { seller = nv - 1; cover = cfg.caixaV; } else { seller = 0; semTreino = nv > 0; } } else if (!cx && g) seller = nv; /* sem gerente nem caixa: só a vendedora TREINADA (cfg.caixaV, recebe a mais) assume o caixa — e precisa sobrar outra vendedora vendendo */
+      const bad = q.length < 2 || seller < 1; return { q, bad, cover, motivo: bad ? (semTreino ? "SEM CAIXA (a vendedora treinada não está na loja)" : (cx || g || cover) ? "SEM CAIXA + 1 VENDEDOR" : "SEM CAIXA (só vendedora na loja)") : "" }; };
     const fim = (d) => base.fechaH[d] || 18, ab = cfg.abreNovo ? 9 : 8;
-    const ruins = (d) => { let n = 0; for (let t = ab; t < fim(d); t += 0.5) if (meia(d, t).bad) n++; return n; };
+    const ruins = (d) => { let n = 0; for (let t = ab; t < fim(d); t += 0.5) { const m = meia(d, t); if (m.bad) n += 100; else if (m.cover) n++; } return n; }; /* sair mais cedo nunca pode deixar a loja sem gerente e sem caixa (não aumenta o tempo da vendedora no caixa) */
     // teto de 42h: a loja pequena tem almoço de 1h, então quem passa de 42h sai mais cedo (nunca antes das 17h) em dia em que a loja continua coberta
     if (!cfg.sem42 && !base.fechDia.slice(0, 5).some(Boolean) && !base.fechaH.slice(0, 5).some((h) => h > 18)) ids.forEach((id) => { const vals = base.cel[id]; if (vals.some((c) => c === "FÉRIAS")) return; const res = { cel: { [id]: vals }, tipo: base.tipo };
       for (let g = 0; g < 12 && minutos(res, id) > LIMITE_MIN; g++) { let feito = false;
@@ -495,7 +505,7 @@
     for (let d = 0; d < 6; d++) { if (base.fechDia[d]) continue; const mot = {}, cob = [];
       for (let t = ab; t < fim(d); t += 0.5) { const m = meia(d, t); if (m.cover) cob.push(t); if (m.bad) { const kk = m.motivo + " — só " + (m.q.map(nome).join(", ") || "ninguém"); (mot[kk] = mot[kk] || []).push(t); } }
       const fx = (ts) => { const r = []; ts.forEach((t) => { const l = r[r.length - 1]; if (l && Math.abs(l.e - t) < 1e-9) l.e = t + 0.5; else r.push({ s: t, e: t + 0.5 }); }); return r.map((x) => fh(x.s) + "–" + fh(x.e)).join(" e "); };
-      if (cob.length) base.info.push(fmDia(base.datas[d]) + (d === 5 ? " (sáb)" : "") + ", " + fx(cob) + ": sem gerente nem caixa na loja — uma vendedora cobre o caixa (" + loja + ")");
+      if (cob.length) { base.info.push(fmDia(base.datas[d]) + (d === 5 ? " (sáb)" : "") + ", " + fx(cob) + ": " + nome(cfg.caixaV) + " (vendedora treinada) cobre o caixa da " + loja + " — sem gerente nem caixa na loja"); base.notas = base.notas || {}; (base.notas[cfg.caixaV] = base.notas[cfg.caixaV] || Array(6).fill(""))[d] = "cobre o caixa " + fx(cob) + " (recebe a mais)"; }
       Object.keys(mot).forEach((k) => { base.viol += mot[k].length; base.avisos.push(fmDia(base.datas[d]) + (d === 5 ? " (sáb)" : "") + ", " + fx(mot[k]) + ": " + k.split(" — ")[0] + " na " + loja + " (na loja: " + k.split(" — ")[1].replace("só ", "") + ")"); }); }
     return base; }
   function semana(loja, isoSeg, opts) {
