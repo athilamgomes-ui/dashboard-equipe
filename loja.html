@@ -5395,6 +5395,39 @@ function renderMetas() {
   else if (isPassada) statusBadge = `<span style="display:inline-block;background:rgba(255,255,255,.08);color:var(--muted);padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:.4px;margin-left:6px">FECHADA</span>`;
   else statusBadge = `<span style="display:inline-block;background:rgba(234,179,8,.15);color:var(--yellow);padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:.4px;margin-left:6px">AINDA NÃO COMEÇOU</span>`;
 
+  // Card COMPACTO do prêmio INDIVIDUAL do mês (08/12/2026, a pedido do Athila):
+  // espelha a aba Prêmio → "🏅 Meu prêmio do mês", mas resumido (sem a tabela
+  // grande 31k→55k, que fica só lá). Caixa não ganha individual → não mostra.
+  let cardPremioMes = '';
+  if (!(VENDEDORAS_META[currentUser]?.badges||[]).includes('caixa')) {
+    const me = ld.vendedoras[currentUser] || {};
+    const mesTotal = me.mes || 0;
+    const maMes = me.ma_mes || 0;
+    const maOk = maMes >= 30;
+    const lojaPctM = ld.meta_mensal > 0 ? ld.vendido_mes / ld.meta_mensal * 100 : 0;
+    const liberadoM = lojaPctM >= 90 || mesTotal > 40000;
+    let atualI = null, proxI = null;
+    for (const f of PRZ_FAIXAS_IND) { if (mesTotal >= f.v) atualI = f; else { proxI = f; break; } }
+    const premioAtualI = atualI ? (maOk ? atualI.bonus : atualI.base) : 0;
+    const premioProxI = proxI ? (maOk ? proxI.bonus : proxI.base) : null;
+    const faltaI = proxI ? Math.max(0, proxI.v - mesTotal) : 0;
+    cardPremioMes = `
+    <div class="card">
+      <h3>🏅 Seu prêmio individual do mês</h3>
+      <div class="big">${premioAtualI > 0 ? fR(premioAtualI) : '—'} <span style="font-size:13px;color:var(--muted);font-weight:500">${atualI ? (maOk ? '(com Marcas A)' : '') : 'ainda não atingiu faixa'}</span></div>
+      <div class="sub">você fez <b>${fR(mesTotal)}</b> no mês · Marcas A ${fP(maMes)}${maOk ? ' ✅' : ' (falta 30%)'}</div>
+      ${proxI
+        ? `<div class="falta-meta" style="margin-top:10px">Faltam <b>${fR(faltaI)}</b> pra ${atualI ? `subir de <b>${fR(premioAtualI)}</b> pra <b>${fR(premioProxI)}</b>` : `chegar no 1º prêmio (<b>${fR(premioProxI)}</b>)`}</div>`
+        : `<div class="falta-meta" style="margin-top:10px">Você já está na <b>faixa máxima</b>! 🎉</div>`}
+      <div style="margin-top:10px;padding:9px 12px;border-radius:8px;font-size:12px;line-height:1.5;background:${liberadoM ? 'rgba(34,197,94,.12)' : 'rgba(234,179,8,.10)'};border-left:3px solid ${liberadoM ? 'var(--green)' : 'var(--yellow)'}">
+        ${liberadoM
+          ? `✅ <b style="color:var(--green)">Prêmio liberado.</b> ${lojaPctM >= 90 ? `A loja está em ${fP(lojaPctM)} da meta do mês.` : `Você passou de R$ 40 mil sozinha.`}`
+          : `🔒 <b style="color:var(--yellow)">Ainda travado.</b> A loja está em ${fP(lojaPctM)} da meta (precisa 90%) — ou você passar de R$ 40 mil sozinha.`}
+      </div>
+      <div class="sub" style="margin-top:8px;font-size:11px;color:var(--muted)">Tabela completa em <b>💰 Prêmio → 🏅 Meu prêmio do mês</b></div>
+    </div>`;
+  }
+
   return `
     ${renderFrescorDados()}
 
@@ -5469,6 +5502,8 @@ function renderMetas() {
           : `<div class="sub" style="margin-top:8px;color:var(--green)">✅ Passou dos 90% (<b>${fR(alvo90)}</b>) — o prêmio individual do mês está liberado pra equipe.</div>`;
       })()}
     </div>
+
+    ${cardPremioMes}
   `;
 }
 
