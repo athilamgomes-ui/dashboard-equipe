@@ -11,7 +11,7 @@
     // Alessandra = administrativo (não vende; cobre o caixa da Bia no almoço e na folga, junto com o Cauã). Bruna = melhor vendedora e líder de vendas.
     L4: { abre8: true, nome: "L4 · MissBeleza Altamira", gerenteVende: false, semVenda: true, natalFixo: "V0", G: "Alessandra", C: "Bia", V: ["Bruna Figueiró", "Debora Emily", "Josilene", "Ronald Lima", "Helen Paula", "Tanaia"], entra: { V5: "2027-01-04" }, sai: { V2: "2027-02-01", V3: "2027-02-01" }, sabV: [0, 1, 4],
       natalSeq: ["V2", "V3", "V1", "V4"], apoio: [["K", "Kauan", "Reserva do caixa"]], gOff: 1, gSabFolga: true, onda: { C: 3, G: 1 }, cOff: 2, vOff: [1, 0, 3, 4, 2, 3], nSab: 1, almC: 12, sozC: 11, natalC: 14, natalL: 12 },
-    L5: { abre8: false, abreNovo: true, almoco1h: true, caixaV: "V0", sem42: true, nome: "L5 · MissBeleza Santarém", gerenteVende: true, G: "Rosiene Silva (Rose)", C: "Diego", V: ["Rayssa Elis", "Mikaelly Borges"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 0, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
+    L5: { abre8: true, almoco1h: true, caixaV: "V0", nome: "L5 · MissBeleza Santarém", gerenteVende: true, G: "Rosiene Silva (Rose)", C: "Diego", V: ["Rayssa Elis", "Mikaelly Borges"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 0, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
     // Miss Beleza Express (Santarém, emp 12): abre 8h–18h. Karina = gerente (vende e cobre o caixa). Caixa sem nome definido.
     // Gerente cobre o caixa (sem reserva compartilhada com a L5), então o almoço do caixa pode coincidir. Laiany é nova (entrou nov/26).
     L6: { abre8: true, almoco1h: true, caixaV: "V0", nome: "L6 · MissBeleza Express (Santarém)", gerenteVende: true, G: "Karina Paiva", C: "Caixa", V: ["Joyce Rafaela", "Laiany Ribeiro"], novas: { V1: "2027-02-28" }, novaLivre: true, gOff: 0, cOff: 3, vOff: [2, 1], nSab: 1, onda: { C: 1, G: 3 }, almC: 13, sozC: 13, natalC: 12, natalL: 15 },
@@ -351,7 +351,7 @@
         const d20 = AB === 480 ? 120 : dur, l20 = Math.min(prefDe(id), 900 - d20); /* 8h–20h: almoço de 2h para não passar de 10h trabalhadas no dia (Athila, 08/12) */
         if (id === "G" && loja !== "L4") cel[id][d] = cl(AB, 1200, l20, d20); // gerente: 8h às 20h
         else if (id === "C" && !Wv.includes("G") && loja !== "L1" && loja !== "L4") cel[id][d] = cl(AB, 1200, l20, d20); // gerente folga no Natal: o caixa fica até 20h (hora extra paga)
-        else if (fecha.has(id)) cel[id][d] = cl(600, 1200, prefDe(id), dur);
+        else if (fecha.has(id)) cel[id][d] = cl(600, 1200, Math.min(Math.max(prefDe(id), 780), 900 - dur), dur); /* quem entra às 10h almoça mais tarde: a partir das 13h (Athila, 08/12) */
         else cel[id][d] = cl(AB, 1080, prefDe(id), dur); }); }
     // Fecha 42h por pessoa (semana sem feriado/Natal): falta = fica até 18:30 em um dia; sobra = alonga o almoço (30 em 30 min)
     if (!natalSem && !fer && !cfg.sem42 && !cfg.almoco1h) ids.forEach((id) => { const vals = cel[id]; if (!vals.some((c) => c && parse(c)) || vals.some((c) => c === "FÉRIAS" || c === "NA L1")) return; if (cfg.semVenda && id === "G") return;
@@ -503,14 +503,15 @@
     const fim = (d) => base.fechaH[d] || 18, ab = cfg.abreNovo ? 9 : 8;
     const ruins = (d) => { let n = 0; for (let t = ab; t < fim(d); t += 0.5) { const m = meia(d, t); if (m.bad) n += 100; else if (m.cover) n++; } return n; }; /* sair mais cedo nunca pode deixar a loja sem gerente e sem caixa (não aumenta o tempo da vendedora no caixa) */
     // teto de 42h: a loja pequena tem almoço de 1h, então quem passa de 42h sai mais cedo (nunca antes das 17h) em dia em que a loja continua coberta
-    if (!cfg.sem42 && !base.fechDia.slice(0, 5).some(Boolean) && !base.fechaH.slice(0, 5).some((h) => h > 18)) ids.forEach((id) => { const vals = base.cel[id]; if (vals.some((c) => c === "FÉRIAS")) return; const res = { cel: { [id]: vals }, tipo: base.tipo };
+    if (!cfg.sem42 && !base.fechaH.slice(0, 5).some((h) => h > 18)) ids.forEach((id) => { const vals = base.cel[id]; if (vals.some((c) => c === "FÉRIAS")) return; const res = { cel: { [id]: vals }, tipo: base.tipo };
       for (let g = 0; g < 12 && minutos(res, id) > LIMITE_MIN; g++) { let feito = false;
         for (const d of [0, 1, 2, 3, 4, 5].sort((x, y) => ((x * 7 + id.length) % 6) - ((y * 7 + id.length) % 6))) { const x = parse(vals[d]); if (!x || x.e <= 990) continue; const orig = vals[d], antes = ruins(d); vals[d] = cl(x.s, x.e - 30, x.l !== null ? x.l * 60 : 0, x.l !== null ? (x.le - x.l) * 60 : 0); if (ruins(d) > antes) vals[d] = orig; else { feito = true; break; } }
         if (!feito) break; } });
+    // Natal (loja até 20h): escolhe a hora do almoço de 2h de quem faz 8–20h (11, 12 ou 13h) e do almoço de 1h das vendedoras (quem entra às 10h só a partir das 13h) para a loja nunca ficar descoberta
     for (let d = 0; d < 5; d++) { if (base.fechDia[d] || !(base.fechaH[d] > 18)) continue;
-      for (let g = 0; g < 3 && ruins(d) >= 100; g++) { let m = null; ids.filter((id) => /^V/.test(id)).forEach((id) => { const x = parse(base.cel[id][d]); if (!x || x.l === null) return; const orig = base.cel[id][d];
-          [11, 12, 13, 14].forEach((h) => { if (h === x.l) return; base.cel[id][d] = cl(x.s, x.e, h * 60, 60); const r = ruins(d) + Math.abs(h - x.l) * 0.1; if (!m || r < m.r) m = { r, id, v: base.cel[id][d] }; }); base.cel[id][d] = orig; });
-        if (!m || m.r >= ruins(d)) break; base.cel[m.id][d] = m.v; } }
+      const mov = ids.map((id) => { const x = parse(base.cel[id][d]); if (!x || x.l === null) return null; const du = (x.le - x.l) * 60; if (du === 120) return { id, x, du, ops: [11, 12, 13] }; if (/^V/.test(id)) return { id, x, du, ops: x.s >= 600 ? [13, 14] : [11, 12, 13, 14] }; return null; }).filter(Boolean);
+      let best = null; const rec = (k, custo) => { if (k === mov.length) { const r = ruins(d) * 10 + custo; if (!best || r < best.r) best = { r, v: mov.map((m) => base.cel[m.id][d]) }; return; } const m = mov[k]; m.ops.forEach((h) => { base.cel[m.id][d] = cl(m.x.s, m.x.e, h * 60, m.du); rec(k + 1, custo + Math.abs(h - m.x.l)); }); };
+      if (mov.length) { rec(0, 0); mov.forEach((m, k) => (base.cel[m.id][d] = best.v[k])); } }
     for (let d = 0; d < 6; d++) { if (base.fechDia[d]) continue; const mot = {}, cob = [];
       for (let t = ab; t < fim(d); t += 0.5) { const m = meia(d, t); if (m.cover) cob.push(t); if (m.bad) { const kk = m.motivo + " — só " + (m.q.map(nome).join(", ") || "ninguém"); (mot[kk] = mot[kk] || []).push(t); } }
       const fx = (ts) => { const r = []; ts.forEach((t) => { const l = r[r.length - 1]; if (l && Math.abs(l.e - t) < 1e-9) l.e = t + 0.5; else r.push({ s: t, e: t + 0.5 }); }); return r.map((x) => fh(x.s) + "–" + fh(x.e)).join(" e "); };
