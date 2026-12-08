@@ -18,6 +18,9 @@
   };
   // Folga de cada pessoa na semana de transição (dia 0=seg…5=sáb; 9 = não folga na semana: Rose compensa em janeiro).
   const FORCAR_TRANS = { L1: { G: 3, C: 4, V0: 3, V1: 2, V2: 5 }, L3: { G: 3, C: 4, V0: 2, V1: 5 }, L4: { G: 9, C: 3, V0: 2, V1: 2, V2: 3, V3: 4, V4: 5 }, L5: { G: 9, C: 4, V0: 2, V1: 3 }, L6: { G: 3, C: 4, V0: 2, V1: 5 } };
+  // Folga trocada só naquela semana (Athila, 08/12): ninguém-chave folga na véspera de Natal (24/12). Tatiane (L1) folga seg 21/12; caixa da L3 qua 23/12; caixa da L6 ter 22/12
+  // (dias em que as outras 3 pessoas da loja estão). Na L5 não há dia assim (sempre alguém de folga), então o caixa segue folgando na quinta.
+  const FORCAR_SEM = { "2026-12-21": { L1: { G: 0 }, L3: { C: 2 }, L6: { C: 1 } } };
   // Compensação em janeiro das horas extras do Natal (decisão 04/12/2026): h=5 → só trabalha 3h naquele dia (meio dia de folga); h=8 → dia inteiro de folga.
   const COMP = {"L1": [], "L3": [], "L4": [], "L5": [], "L6": []}; // 08/12: sem hora extra a compensar (caixa sai às 18h e semana com feriado tem folga: ficam abaixo de 42h) — dias escolhidos para não coincidir com folgas e cair em dia fraco (ver cartilha)
   const FECHADOS_PADRAO = ["2026-12-25", "2027-01-01"];
@@ -107,6 +110,7 @@
         folga[id] = cand[0]; cont[cand[0]]++; });
     }
     if (tipo === "trans" && FORCAR_TRANS[loja]) Object.assign(folga, FORCAR_TRANS[loja]); // folgas aprovadas da semana de 16/12 (Athila, 04/12)
+    if ((FORCAR_SEM[isoSeg] || {})[loja]) Object.assign(folga, FORCAR_SEM[isoSeg][loja]);
     if (tipo === "norm" || tipo === "trans" || tipo === "fer") (opts.trocas || []).forEach(({ a, b }) => {
       if (folga[a] !== undefined && folga[b] !== undefined) { const t = folga[a]; folga[a] = folga[b]; folga[b] = t; } });
     if (opts.forcar) Object.assign(folga, opts.forcar);
