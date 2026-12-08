@@ -377,9 +377,9 @@
       if (!cx && cobre) { if (cobre === "V5") seller--; else { n++; quem.push(cobre === "A" ? "Alessandra (caixa)" : "Kauan (caixa)"); } staffed = true; }
       // vendedora NÃO pode ficar no caixa (Athila, 09/12). Sem caixa/apoio/Tanaia no caixa, só a gerente da L1 (Tatiane) pode assumir.
       let extra = 0, motivo = "", semCx = false; if (!staffed) { const gId = S === "L1" && pres(b.cel.G[d], t); if (gId) { seller--; extra = 1; } else semCx = true; }
-      const bad = semCx || n < 2 || seller < 1;
-      if (bad) motivo = semCx ? (sel === 0 ? "SEM CAIXA e SEM VENDEDOR" : "SEM CAIXA (ninguém autorizado no caixa; vendedora não pode ficar)") : "SEM VENDEDOR (só o caixa)";
-      return { n, sel: seller, bad, few: n < 3, extra, motivo, quem: quem.join(", ") || "ninguém — loja vazia" }; };
+      const soft = semCx && n >= 2 && seller >= 1; /* só falta quem cubra o caixa (há loja e vendedora): "pessoa a contratar" */ const bad = (semCx && !soft) || n < 2 || seller < 1;
+      if (bad || soft) motivo = soft ? "CAIXA SEM COBERTURA — pessoa a contratar (administrativo)" : semCx ? (sel === 0 ? "SEM CAIXA e SEM VENDEDOR" : "SEM CAIXA (ninguém autorizado no caixa; vendedora não pode ficar)") : "SEM VENDEDOR (só o caixa)";
+      return { n, sel: seller, bad, soft, few: n < 3, extra, motivo, quem: quem.join(", ") || "ninguém — loja vazia" }; };
     const faixas = (ts) => { const r = []; ts.forEach((t) => { const l = r[r.length - 1]; if (l && Math.abs(l.e - t) < 1e-9) l.e = t + 0.5; else r.push({ s: t, e: t + 0.5 }); }); return r.map((x) => fh(x.s) + "–" + fh(x.e)).join(" e "); };
     const pend = { A: Array(6).fill(null), K: Array(6).fill(null) }, CTX = {}, SAB = {}; let semNatalFer = true;
     for (let d = 0; d < 6; d++) {
@@ -388,7 +388,7 @@
       const fim = d === 5 ? 16 : (b1.fechaH[d] > 18 ? 20 : 18), extraH = fim > 18; if (extraH) semNatalFer = false;
       const slots = []; for (let t = 8; t < fim; t += 0.5) slots.push(t);
       if (d === 5) { ["A", "K"].forEach((id) => (out[id][d] = "FOLGA"));
-        ["L1", "L4"].forEach((S) => { const bad = [], few = [], mot = {}, soft = []; slots.forEach((t) => { const tv = S === "L4" && B.L4.cel.V5 && pres(B.L4.cel.V5[5], t); const c = conf(S, d, t, tv ? "V5" : null); if (c.bad && /^SEM CAIXA \(/.test(c.motivo) && c.n >= 2 && c.sel >= 1 && /FÉRIAS|FOLGA/.test(B[S].cel.C[5] || "")) { soft.push(t); } else if (c.bad) { bad.push(t); (mot[c.motivo + " — só " + c.quem] = mot[c.motivo + " — só " + c.quem] || []).push(t); } else if (c.few) few.push(t); }); SAB[S] = bad; const w = bad.length ? bad : null; if (soft.length) info.push(fmDia(dt) + " (sáb): caixa fica sem ninguém " + faixas(soft) + " na " + S + " — é o almoço de quem cobre a caixa de férias (" + (S === "L1" ? "Tatiane" : "Tanaia") + "); loja com vendedoras, só o caixa fica descoberto");
+        ["L1", "L4"].forEach((S) => { const bad = [], few = [], mot = {}, soft = []; slots.forEach((t) => { const tv = S === "L4" && B.L4.cel.V5 && pres(B.L4.cel.V5[5], t); const c = conf(S, d, t, tv ? "V5" : null); if (c.soft) soft.push(t); if (c.bad) { bad.push(t); (mot[c.motivo + " — só " + c.quem] = mot[c.motivo + " — só " + c.quem] || []).push(t); } else if (c.few) few.push(t); }); SAB[S] = bad; const w = bad.length ? bad : null; if (soft.length) info.push(fmDia(dt) + " (sáb), " + faixas(soft) + ": caixa da " + S + " sem ninguém autorizado — pessoa a contratar (administrativo)");
           { const b = B[S], cx = b.cel.C[5]; const xc = parse(cx); if (xc && xc.l !== null) { const ts = slots.filter((t) => t >= xc.l && t < xc.le); // quem fica no caixa durante o almoço da caixa no sábado (Alessandra e Kauan folgam)
               const ordemC = (S === "L1" ? ["G"] : []).filter((id) => b.cel[id] && parse(b.cel[id][5]) && !(S === "L4" && id === "G"));
               const quem = ordemC.find((id) => ts.every((t) => pres(b.cel[id][5], t))); if (quem) { const k = S + ":" + quem; nota[k] = nota[k] || Array(6).fill(""); nota[k][5] = "cobre o caixa " + fh(xc.l) + "–" + fh(xc.le) + " (almoço da caixa)"; } else if (S === "L4" && b.cel.V5 && parse(b.cel.V5[5]) && ts.every((t) => pres(b.cel.V5[5], t))) { nota.V5 = nota.V5 || Array(6).fill(""); nota.V5[5] = "cobre o caixa " + fh(xc.l) + "–" + fh(xc.le) + " (almoço da caixa, a mais)"; } } }
@@ -409,7 +409,7 @@
       const cobrir = (S, t, L, used) => { for (const p of (S === "L1" && kXL1 ? [...provs.L1, "K"] : (S === "L4" && aOK && provs.L1.includes("A") && !provs.L4.includes("A") ? [...provs.L4, "A"] : (S === "L4" && kOK && provs.L1.includes("K") && !provs.L4.includes("K") ? [...provs.L4, "K"] : provs[S])))) { if (used && used.has(p)) continue; if (p === "V5") { if (pres(b4.cel.V5[d], t)) { used && used.add(p); return "V5"; } } else if (!(L[p] <= t && t < L[p] + dur(p))) { used && used.add(p); return p; } } return null; };
       const cobT = (t, L) => { const used = new Set(), r = {}; ["L1", "L4"].forEach((S) => { r[S] = pres(B[S].cel.C[d], t) ? null : cobrir(S, t, L, used); }); return r; };
       const gx = parse(b1.cel.G[d]), cAus1 = b1.cel.C[d] === "FOLGA" || b1.cel.C[d] === "FÉRIAS";
-      const avalia = (L) => { let cost = 0; if (gx && gx.l !== null && cAus1 && L.A !== undefined && provs.L1.includes("A") && L.A < gx.le && gx.l < L.A + dur("A")) cost += 500; /* Tatiane cobre o almoço da Alessandra: nunca no mesmo horário */ slots.forEach((t) => { const cb = cobT(t, L); ["L1", "L4"].forEach((S) => { const c = conf(S, d, t, cb[S]); cost += c.bad ? 1000 : (c.few ? 1 : 0) + c.extra; }); });
+      const avalia = (L) => { let cost = 0; if (gx && gx.l !== null && cAus1 && L.A !== undefined && provs.L1.includes("A") && L.A < gx.le && gx.l < L.A + dur("A")) cost += 500; /* Tatiane cobre o almoço da Alessandra: nunca no mesmo horário */ slots.forEach((t) => { const cb = cobT(t, L); ["L1", "L4"].forEach((S) => { const c = conf(S, d, t, cb[S]); cost += c.bad ? 1000 : (c.soft ? 5 : 0) + (c.few ? 1 : 0) + c.extra; }); });
         P.forEach((p) => { const pref = p === "K" ? 11 : 12.5; cost += 6 * Math.abs(L[p] - pref); }); return cost; };
       let best = null; combos.forEach((L) => { const c = avalia(L); if (!best || c < best.cost) best = { cost: c, L }; });
       const L = best.L, rec = { cobre: {} };
@@ -423,7 +423,7 @@
     }
     // conferência de um dia: o que falta (caixa ou vendedor) e quem está na loja
     const checar = (d) => { const x = CTX[d]; const res = []; let nbad = 0, nfew = 0; if (!x) return { res, nbad, nfew };
-      ["L1", "L4"].forEach((S) => { const bad = [], few = [], mot = {}; x.slots.forEach((t) => { const c = conf(S, d, t, x.cobrir(S, t)); if (c.bad) { bad.push(t); const k = c.motivo + " — só " + c.quem; (mot[k] = mot[k] || []).push(t); } else if (c.few) few.push(t); }); nbad += bad.length; nfew += few.length; res.push({ S, bad, few, mot }); });
+      ["L1", "L4"].forEach((S) => { const bad = [], few = [], mot = {}, soft = []; x.slots.forEach((t) => { const c = conf(S, d, t, x.cobrir(S, t)); if (c.soft) soft.push(t); if (c.bad) { bad.push(t); const k = c.motivo + " — só " + c.quem; (mot[k] = mot[k] || []).push(t); } else if (c.few) few.push(t); }); nbad += bad.length; nfew += few.length; res.push({ S, bad, few, mot, soft }); });
       return { res, nbad, nfew }; };
     // 42h: o administrativo encurta o fim do dia (nunca antes de terminar de cobrir o caixa) — semana normal, sem feriado/Natal
     const fer = b1.fechDia.slice(0, 5).some(Boolean);
@@ -439,7 +439,7 @@
         if (!melhor) break; const c = pend[p][melhor.d].ctx; c.L[p] = melhor.ns; c.DU[p] = melhor.nd; }
       dias.forEach((d) => { const x = pend[p][d]; out[p][d] = "8–" + fm(x.fim * 60) + "h · " + fh(ls(d)) + "–" + fh(ls(d) + du(d)) + "h"; }); });
     const bad = {}; // dia -> loja -> meias-horas sem caixa+1 vendedor (usado no reparo de almoços)
-    for (let d = 0; d < 6; d++) { if (!CTX[d]) continue; const r = checar(d); bad[d] = {}; r.res.forEach(({ S, bad: bd, few, mot }) => { bad[d][S] = bd; viol += bd.length; poucos += few.length;
+    for (let d = 0; d < 6; d++) { if (!CTX[d]) continue; const r = checar(d); bad[d] = {}; r.res.forEach(({ S, bad: bd, few, mot, soft }) => { bad[d][S] = bd; if (soft && soft.length) info.push(fmDia(CTX[d].dt) + ", " + faixas(soft) + ": caixa da " + S + " sem ninguém autorizado — pessoa a contratar (administrativo)"); viol += bd.length; poucos += few.length;
         Object.keys(mot).forEach((k) => avisos.push(fmDia(CTX[d].dt) + ", " + faixas(mot[k]) + ": " + k.split(" — ")[0] + " na " + S + " (na loja: " + k.split(" — ")[1].replace("só ", "") + ")")); if (few.length) info.push(fmDia(CTX[d].dt) + ": menos de 3 pessoas na " + S + " (2 pessoas) às " + few.map(fh).join(", ")); }); }
     if (SAB.L1 || SAB.L4) bad[5] = { L1: SAB.L1 || [], L4: SAB.L4 || [] };
     return { out, nota, avisos, info, viol, poucos, bad };
