@@ -4072,6 +4072,16 @@ function renderVendList() {
 
 function pickVend(v) {
   selectedVend = v;
+  // Modo dono (&dono=1): tocar num nome loga DIRETO, sem PIN. Antes havia uma corrida —
+  // o init renderiza o login na hora e só auto-loga depois das chamadas de rede; se o dono
+  // tocasse num nome nessa janela, caía no fluxo de PIN (relato Athila 08/12/2026). Aqui o
+  // tap do dono vira login imediato na vendedora escolhida (melhor: ele escolhe quem espiar).
+  if (sessionStorage.getItem('modo_dono') === '1') {
+    currentUser = v;
+    sessionStorage.setItem('loja_vend_' + LOJA_KEY, v);
+    enterApp();
+    return;
+  }
   document.querySelectorAll('.vend-btn').forEach(b => b.classList.toggle('selected', b.dataset.v === v));
   document.getElementById('pin-section').style.display = '';
   document.getElementById('pin-input').focus();
