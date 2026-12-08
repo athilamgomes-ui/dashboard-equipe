@@ -344,8 +344,9 @@
       const vend = Wv.filter((id) => /^V/.test(id)), nc = Math.min(vend.length, loja === "L4" ? 2 : (vend.length > 2 ? 1 : 1)), fecha = new Set();
       vend.slice().sort((x, y) => ((NAT[x] || 0) - (NAT[y] || 0)) || (((+x.slice(1) + d + nSem) % 7) - ((+y.slice(1) + d + nSem) % 7))).slice(0, nc).forEach((id) => { fecha.add(id); NAT[id] = (NAT[id] || 0) + 1; });
       Wv.forEach((id) => { const dur = durDe(id);
-        if (id === "G" && loja !== "L4") cel[id][d] = cl(AB, 1200, prefDe(id), dur); // gerente: 8h às 20h
-        else if (id === "C" && !Wv.includes("G") && loja !== "L1" && loja !== "L4") cel[id][d] = cl(AB, 1200, prefDe(id), dur); // gerente folga no Natal: o caixa fica até 20h (hora extra paga)
+        const d20 = AB === 480 ? 120 : dur, l20 = Math.min(prefDe(id), 900 - d20); /* 8h–20h: almoço de 2h para não passar de 10h trabalhadas no dia (Athila, 08/12) */
+        if (id === "G" && loja !== "L4") cel[id][d] = cl(AB, 1200, l20, d20); // gerente: 8h às 20h
+        else if (id === "C" && !Wv.includes("G") && loja !== "L1" && loja !== "L4") cel[id][d] = cl(AB, 1200, l20, d20); // gerente folga no Natal: o caixa fica até 20h (hora extra paga)
         else if (fecha.has(id)) cel[id][d] = cl(600, 1200, prefDe(id), dur);
         else cel[id][d] = cl(AB, 1080, prefDe(id), dur); }); }
     // Fecha 42h por pessoa (semana sem feriado/Natal): falta = fica até 18:30 em um dia; sobra = alonga o almoço (30 em 30 min)
@@ -405,7 +406,7 @@
       if ((aOK || kOK) && bia && !(b1.cel.C[d] === "FOLGA" || b1.cel.C[d] === "FÉRIAS") && parse(b1.cel.G[d])) { const principal = aOK ? "A" : "K", segundo = aOK && kOK ? "K" : (tan ? "V5" : null); provs.L4 = [principal, ...(segundo ? [segundo] : [])]; provs.L1 = []; } // caixa da L4 de folga: Alessandra (ou Kauan, se ela está de férias) fica no caixa da Miss Beleza o dia todo; o outro/Tanaia cobre o almoço; Tatiane cobre o da Marines
       const P = [...new Set([...provs.L1, ...provs.L4].filter((p) => p === "A" || p === "K"))];
       const curtoS = (S) => !extraH && (B[S].cel.C[d] === "FOLGA" || B[S].cel.C[d] === "FÉRIAS" || B[S].cel.G[d] === "FOLGA");
-      const lojaDe = (p) => (provs.L1.includes(p) ? "L1" : "L4"), DU = { A: 1.5, K: 1.5 }, dur = (p) => DU[p];
+      const lojaDe = (p) => (provs.L1.includes(p) ? "L1" : "L4"), dBase = extraH ? 2 : 1.5, DU = { A: dBase, K: dBase }, dur = (p) => DU[p]; /* Natal (8h–20h): almoço de 2h = 10h trabalhadas */
       const starts = (durs) => { const r = []; durs.forEach((du) => { for (let a = 11; a + du <= 15; a += 0.5) r.push([a, du]); }); return r; };
       const montar = (durs) => { const combos = []; if (P.length === 2) { starts(durs).forEach(([a, da]) => starts(durs).forEach(([k, dk]) => { if (a + da <= k || k + dk <= a) combos.push({ L: { [P[0]]: a, [P[1]]: k }, D: { [P[0]]: da, [P[1]]: dk } }); })); }
         else if (P.length === 1) starts(durs).forEach(([a, da]) => combos.push({ L: { [P[0]]: a }, D: { [P[0]]: da } })); else combos.push({ L: {}, D: {} }); return combos; };
@@ -421,7 +422,7 @@
       const avalia = (L) => { let cost = 0; if (gx && gx.l !== null && cAus1 && L.A !== undefined && provs.L1.includes("A") && L.A < gx.le && gx.l < L.A + dur("A")) cost += 500; /* Tatiane cobre o almoço da Alessandra: nunca no mesmo horário */ slots.forEach((t) => { const cb = cobT(t, L); ["L1", "L4"].forEach((S) => { const c = conf(S, d, t, cb[S]); cost += c.bad ? 1000 : (c.soft ? 40 : 0) + (c.few ? 1 : 0) + c.extra; }); });
         P.forEach((p) => { const pref = p === "K" ? 11 : 12.5; cost += 6 * Math.abs(L[p] - pref); }); return cost; };
       let best = null; const roda = (lst) => lst.forEach((cb) => { Object.assign(DU, cb.D); const c = avalia(cb.L) + P.reduce((s, p) => s + (cb.D[p] < 1.5 ? 3 : 0), 0); if (!best || c < best.cost) best = { cost: c, L: cb.L, D: cb.D }; });
-      roda(montar([1.5])); if (temFer && best.cost >= 40) roda(montar([1.5, 1]).filter((cb) => P.some((p) => cb.D[p] < 1.5))); /* mês de férias: se ainda sobra caixa sem cobertura, o almoço do administrativo pode ser de 1h (sai mais cedo no fim do dia) */
+      roda(montar([dBase])); if (temFer && !extraH && best.cost >= 40) roda(montar([1.5, 1]).filter((cb) => P.some((p) => cb.D[p] < 1.5))); /* mês de férias: se ainda sobra caixa sem cobertura, o almoço do administrativo pode ser de 1h (sai mais cedo no fim do dia) */
       Object.assign(DU, best.D); const L = best.L, rec = { cobre: {} };
       // trechos em que cada pessoa do apoio de fato cobre o caixa
       slots.forEach((t) => { const cb = cobT(t, L); ["L1", "L4"].forEach((S) => { const p = cb[S]; if (!p) return; const r = rec.cobre[p] || (rec.cobre[p] = { S, runs: [] }), last = r.runs[r.runs.length - 1]; if (last && last.S === S && Math.abs(last.e - t) < 1e-9) last.e = t + 0.5; else r.runs.push({ s: t, e: t + 0.5, S }); }); });
@@ -463,11 +464,11 @@
     let ap = alocarApoio(isoSeg, b1, b4);
     const B = { L1: b1, L4: b4 }, fixos = (S) => (S === "L1" ? ["C"] : ["V5"]), pontos = (a) => a.viol * 1000 + (a.soft || 0) * 20 + a.poucos * 0.2;
     // Semana com férias (alguém da loja ou do apoio): o motor PODE deslocar a hora do almoço de alguém só naquele dia, p/ nunca faltar caixa nem vendedor. Fora de férias só encurta (hora de sair nunca muda).
-    const temFerias = b1.datas.some((dt) => noPer("A", dt) || noPer("K", dt)) || ["L1", "L4"].some((S) => Object.keys(B[S].cel).some((id) => B[S].cel[id].includes("FÉRIAS")));
+    const natal = b1.fechaH.some((h) => h > 18), temFerias = natal || b1.datas.some((dt) => noPer("A", dt) || noPer("K", dt)) || ["L1", "L4"].some((S) => Object.keys(B[S].cel).some((id) => B[S].cel[id].includes("FÉRIAS")));
     const falta = (a) => a.viol > 0 || (temFerias && a.soft > 0); if (!falta(ap)) return ap;
-    const cands = (d) => { const lst = []; ["L1", "L4"].forEach((S) => { const b = B[S]; Object.keys(b.cel).forEach((id) => { if (id === "A" || id === "K" || (S === "L4" && id === "G")) return; const fixo = fixos(S).includes(id); if (fixo && !temFerias) return; const x = parse(b.cel[id][d]); if (!x || x.l === null || x.e > 1080) return;
+    const cands = (d) => { const lst = []; ["L1", "L4"].forEach((S) => { const b = B[S]; Object.keys(b.cel).forEach((id) => { if (id === "A" || id === "K" || (S === "L4" && id === "G")) return; const fixo = fixos(S).includes(id); if (fixo && !temFerias) return; const x = parse(b.cel[id][d]); if (!x || x.l === null) return; const longo = x.e > 1080; if (longo && !(natal && S === "L1" && id === "G")) return;
         const len = x.le - x.l, orig = b.cel[id][d], pen = (fixo ? 30 : 0) + (S === "L1" && id === "V0" ? 10 : 0);
-        for (let nl = len; nl >= Math.max(1, len - 1); nl -= 0.5) for (let ns = (temFerias ? 11 : x.l); ns + nl <= 15 && (temFerias || ns === x.l); ns += 0.5) { if (ns === x.l && nl === len) continue; const cut = len - nl, fimNovo = x.e / 60 - cut; if (cut > 0 && fimNovo < 17) continue;
+        for (let nl = len; nl >= (longo ? len : Math.max(1, len - 1)); nl -= 0.5) for (let ns = (temFerias ? 11 : x.l); ns + nl <= 15 && (temFerias || ns === x.l); ns += 0.5) { if (ns === x.l && nl === len) continue; const cut = len - nl, fimNovo = x.e / 60 - cut; if (cut > 0 && fimNovo < 17) continue;
           b.cel[id][d] = cl(x.s, Math.round(fimNovo * 60), Math.round(ns * 60), Math.round(nl * 60)); const t = alocarApoio(isoSeg, b1, b4); const nv = b.cel[id][d]; b.cel[id][d] = orig; lst.push({ S, id, d, novo: nv, p: pontos(t), sc: pontos(t) + cut * 10 + Math.abs(ns - x.l) * 2 + pen }); } }); }); return lst; };
     const pulados = new Set();
     for (let it = 0; it < 30 && falta(ap); it++) {
@@ -502,6 +503,10 @@
       for (let g = 0; g < 12 && minutos(res, id) > LIMITE_MIN; g++) { let feito = false;
         for (const d of [0, 1, 2, 3, 4, 5].sort((x, y) => ((x * 7 + id.length) % 6) - ((y * 7 + id.length) % 6))) { const x = parse(vals[d]); if (!x || x.e <= 990) continue; const orig = vals[d], antes = ruins(d); vals[d] = cl(x.s, x.e - 30, x.l !== null ? x.l * 60 : 0, x.l !== null ? (x.le - x.l) * 60 : 0); if (ruins(d) > antes) vals[d] = orig; else { feito = true; break; } }
         if (!feito) break; } });
+    for (let d = 0; d < 5; d++) { if (base.fechDia[d] || !(base.fechaH[d] > 18)) continue;
+      for (let g = 0; g < 3 && ruins(d) >= 100; g++) { let m = null; ids.filter((id) => /^V/.test(id)).forEach((id) => { const x = parse(base.cel[id][d]); if (!x || x.l === null) return; const orig = base.cel[id][d];
+          [11, 12, 13, 14].forEach((h) => { if (h === x.l) return; base.cel[id][d] = cl(x.s, x.e, h * 60, 60); const r = ruins(d) + Math.abs(h - x.l) * 0.1; if (!m || r < m.r) m = { r, id, v: base.cel[id][d] }; }); base.cel[id][d] = orig; });
+        if (!m || m.r >= ruins(d)) break; base.cel[m.id][d] = m.v; } }
     for (let d = 0; d < 6; d++) { if (base.fechDia[d]) continue; const mot = {}, cob = [];
       for (let t = ab; t < fim(d); t += 0.5) { const m = meia(d, t); if (m.cover) cob.push(t); if (m.bad) { const kk = m.motivo + " — só " + (m.q.map(nome).join(", ") || "ninguém"); (mot[kk] = mot[kk] || []).push(t); } }
       const fx = (ts) => { const r = []; ts.forEach((t) => { const l = r[r.length - 1]; if (l && Math.abs(l.e - t) < 1e-9) l.e = t + 0.5; else r.push({ s: t, e: t + 0.5 }); }); return r.map((x) => fh(x.s) + "–" + fh(x.e)).join(" e "); };
