@@ -105,7 +105,12 @@ async function coletaSaldoLoja(page, E) {
   await page.evaluate(({ E, d60, hoje, ini }) => {
     const fd = document;
     const set = (id, v) => { const e = fd.getElementById(id); if (e) { e.checked = v; if (e.onchange) try { e.onchange(); } catch (_) {} } };
-    [1, 3, 4, 9, 10, 11].forEach(i => set("empresas_" + i, false));
+    // Desmarca TODA empresa que a tela oferecer, em vez de uma lista fixa. A lista antiga
+    // ([1,3,4,9,10,11]) nasceu antes da emp 12 (MissBeleza Express) existir e não a desmarcava.
+    // Sondado em 10/12/2026: empresas_12 existe e vem DESMARCADA por padrão, então não houve
+    // contaminação — mas bastaria o ERP lembrar o estado para a L6 entrar no saldo das outras
+    // lojas em silêncio. Derivar do DOM fecha a classe de erro e já cobre a próxima loja.
+    fd.querySelectorAll('input[id^="empresas_"]').forEach(e => set(e.id, false));
     set("empresas_" + E, true);
 
     const sv = (id, v) => { const e = fd.getElementById(id); if (e) e.value = v; };
@@ -193,7 +198,12 @@ async function coletaSaldoParadoLoja(page, E) {
     const fd = document;
     const set = (id, v) => { const e = fd.getElementById(id); if (e) { e.checked = v; if (e.onchange) try { e.onchange(); } catch (_) {} } };
     const setName = (n, v) => { const e = fd.querySelector(`input[name=${n}]`); if (e) { e.checked = v; if (e.onchange) try { e.onchange(); } catch (_) {} } };
-    [1, 3, 4, 9, 10, 11].forEach(i => set("empresas_" + i, false));
+    // Desmarca TODA empresa que a tela oferecer, em vez de uma lista fixa. A lista antiga
+    // ([1,3,4,9,10,11]) nasceu antes da emp 12 (MissBeleza Express) existir e não a desmarcava.
+    // Sondado em 10/12/2026: empresas_12 existe e vem DESMARCADA por padrão, então não houve
+    // contaminação — mas bastaria o ERP lembrar o estado para a L6 entrar no saldo das outras
+    // lojas em silêncio. Derivar do DOM fecha a classe de erro e já cobre a próxima loja.
+    fd.querySelectorAll('input[id^="empresas_"]').forEach(e => set(e.id, false));
     set("empresas_" + E, true);                        // ⚠️ nunca empresas 9 nem 11
     const sv = (id, v) => { const e = fd.getElementById(id); if (e) e.value = v; };
     sv("data1", d60); sv("data2", hoje);
@@ -315,7 +325,12 @@ async function coletaNotas(page) {
 
   await page.evaluate(({ hoje, ini }) => {
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.checked = v; };
-    [1, 3, 4, 9, 10, 11].forEach(i => set("empresas_" + i, false));
+    // Desmarca TODA empresa que a tela oferecer, em vez de uma lista fixa. A lista antiga
+    // ([1,3,4,9,10,11]) nasceu antes da emp 12 (MissBeleza Express) existir e não a desmarcava.
+    // Sondado em 10/12/2026: empresas_12 existe e vem DESMARCADA por padrão, então não houve
+    // contaminação — mas bastaria o ERP lembrar o estado para a L6 entrar no saldo das outras
+    // lojas em silêncio. Derivar do DOM fecha a classe de erro e já cobre a próxima loja.
+    fd.querySelectorAll('input[id^="empresas_"]').forEach(e => set(e.id, false));
     [1, 3, 4, 10].forEach(i => set("empresas_" + i, true));
     document.getElementById("data1").value = ini;
     document.getElementById("data2").value = hoje;
