@@ -330,7 +330,7 @@ async function coletaNotas(page) {
     // Sondado em 10/12/2026: empresas_12 existe e vem DESMARCADA por padrão, então não houve
     // contaminação — mas bastaria o ERP lembrar o estado para a L6 entrar no saldo das outras
     // lojas em silêncio. Derivar do DOM fecha a classe de erro e já cobre a próxima loja.
-    fd.querySelectorAll('input[id^="empresas_"]').forEach(e => set(e.id, false));
+    document.querySelectorAll('input[id^="empresas_"]').forEach(e => set(e.id, false));
     [1, 3, 4, 10].forEach(i => set("empresas_" + i, true));
     document.getElementById("data1").value = ini;
     document.getElementById("data2").value = hoje;
