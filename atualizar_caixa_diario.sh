@@ -289,6 +289,13 @@ elif [ $AV -ne 0 ]; then
   exit 40
 fi
 
+# HEARTBEAT (10/12/2026): marca que o resumo REALMENTE saiu. O watchdog externo olha a idade
+# deste arquivo — sem ele, uma recusa da Meta deixava a entrega morta em silêncio (foi o que
+# aconteceu com o relatório de vendedores: 5 semanas sem chegar e nenhum alerta). Só é tocado
+# no caminho de sucesso; o enfileirado sem template (AV=3) NÃO toca, porque ali a entrega não
+# é garantida e marcar seria repetir a mentira que o próprio script evita acima.
+[ $AV -eq 0 ] && date "+%Y-%m-%d %H:%M $DIA" >> "$HOME/.claude/caixa_aviso_enviado.txt"
+
 CONCLUIU=1
 
 log "pronto."
