@@ -34,7 +34,26 @@ import { garantirSessao } from "./microvix_auth.mjs";
 
 const PROFILE_DIR = join(homedir(), ".claude", "microvix-profile");
 const URL = "https://linx.microvix.com.br/gestor_web/faturamento/relatorio_prod_vendidos.asp?ajusteMenu=S";
-const LOJAS = [{ key: "L1", emp: 1 }, { key: "L3", emp: 3 }, { key: "L4", emp: 4 }, { key: "L5", emp: 10 }];
+// `inicio` = 1º mês de OPERAÇÃO da loja ("AAAA-MM"), null = sempre existiu. Serve a dois fins:
+// (1) não gastar ~2min de ERP pedindo um mês em que a loja não existia; (2) deixar o merge
+// distinguir "mês legitimamente vazio" de "mês fechado que falta na base" — sem isso, somar a L6
+// faria o merge reprovar meses 1..10/2026 e cair em RECOLETA COMPLETA toda noite (12 meses × 5
+// lojas de relatório pesado), piorando justamente o que se queria melhorar. (10/12/2026)
+const LOJAS = [
+  { key: "L1", emp: 1,  inicio: null },
+  { key: "L3", emp: 3,  inicio: null },
+  { key: "L4", emp: 4,  inicio: null },
+  { key: "L5", emp: 10, inicio: null },
+  { key: "L6", emp: 12, inicio: "2026-11" },   // MissBeleza Express — inaugurada 16/11/2026
+];
+const pad2 = n => String(n).padStart(2, "0");
+// true se a loja ainda não existia nesse ano/mês
+const antesDaAbertura = (loja, ano, mes) => !!loja.inicio && `${ano}-${pad2(mes)}` < loja.inicio;
+// ONLY_LOJA=L6 (ou "L1,L6") coleta só essas lojas — para BACKFILL pontual sem gastar ~2min de ERP
+// por loja já fechada. A saída traz só as lojas pedidas; NÃO passe direto ao merge_margem_mensal
+// (ele exige a série completa) — use para gravar a loja que falta na base.
+const SO = (process.env.ONLY_LOJA || "").split(",").map(x => x.trim()).filter(Boolean);
+const ALVO = SO.length ? LOJAS.filter(l => SO.includes(l.key)) : LOJAS;
 const log = m => process.stderr.write(`[margem] ${m}\n`);
 
 const ANO = parseInt(process.argv[2] || "0", 10);
@@ -161,10 +180,15 @@ try {
 }
 
 const vazio = () => ({ fat: 0, custo: 0, custoRaw: 0, margem: 0, margemRaw: 0, anomalias: [] });
-const out = { ano: ANO, meses: periodos.map(p => p.mes), L1: [], L3: [], L4: [], L5: [] };
+const out = { ano: ANO, meses: periodos.map(p => p.mes) };
+for (const l of ALVO) out[l.key] = [];
 let okCount = 0;
 for (const { mes, di, df } of periodos) {
-  for (const { key, emp } of LOJAS) {
+  for (const loja of ALVO) {
+    const { key, emp } = loja;
+    // Loja que ainda não existia neste mês: célula vazia SEM gastar ~2min de ERP. A célula é
+    // gravada (não fica buraco) para o merge não confundir com mês fechado faltando.
+    if (antesDaAbertura(loja, ANO, mes)) { out[key].push(vazio()); continue; }
     let cell = vazio(), raw = null;
     for (let att = 0; att < 3; att++) {
       try {
