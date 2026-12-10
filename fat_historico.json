@@ -1,0 +1,96 @@
+{
+  "_descricao": "Arquivo PERMANENTE do faturamento mensal (Venda Liquida, liq. cliente 8) de cada ANO CIVIL FECHADO. Um ano entra aqui uma vez e NUNCA mais muda. E a memoria longa do dashboard de vendas: o fatMensal do HTML so guarda 2 anos (corrente + anterior) e TRUNCA o resto na virada, entao sem este arquivo o historico se perdia a cada 1o de janeiro. Escrito por arquiva_ano_fat.mjs e pela guarda do atualiza_fatmensal.mjs. Versionado no git de proposito.",
+  "_atualizado_em": "10/12/2026 13:30",
+  "anos": {
+    "2025": {
+      "ano": 2025,
+      "meses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "L1": [
+        93765,
+        90647,
+        110872,
+        105453,
+        124977,
+        105039,
+        115366,
+        122912,
+        108352,
+        139994,
+        143020,
+        217384
+      ],
+      "L3": [
+        44243,
+        41166,
+        53257,
+        62971,
+        58098,
+        54057,
+        57374,
+        49195,
+        51537,
+        45778,
+        45904,
+        80277
+      ],
+      "L4": [
+        104155,
+        104378,
+        125006,
+        128738,
+        173502,
+        141565,
+        158152,
+        152881,
+        158229,
+        135392,
+        122675,
+        219563
+      ],
+      "L5": [
+        100379,
+        92097,
+        108596,
+        102022,
+        99993,
+        95933,
+        100029,
+        106931,
+        95755,
+        100312,
+        105474,
+        125611
+      ],
+      "L6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "_fechado": true,
+      "_fonte": "coleta_amgomes_mensal.mjs 2025 12 (12 meses cheios, direto do ERP) em 24/07/2026 — o mesmo dado aparece IDENTICO em tres lugares independentes, conferido em 10/12/2026: fatMensal.anterior do dashboard_amgomes.html, financeiro/fat_2025_full.json e a constante fat2025Total. Promovido a autoritativo por essa tripla conferencia, sem nova recoleta.",
+      "_autoritativo": true
+    }
+  }
+}

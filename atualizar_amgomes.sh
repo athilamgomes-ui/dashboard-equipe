@@ -116,6 +116,29 @@ if [ "$PRECISA_FULL" = "1" ]; then
   fi
 fi
 
+# ── 2.5) FECHAMENTO DE ANO: arquiva o ano anterior INTEIRO, uma vez por ano ──────────────
+# O fatMensal só guarda 2 anos e a guarda do atualiza_fatmensal.mjs já salva o que está no HTML
+# em fat_historico.json — mas essa cópia é PROVISÓRIA: se o pipeline não rodou em 31/12 (Mac
+# desligado), o dezembro do HTML é PARCIAL e viraria o registro permanente do ano. Então em
+# JANEIRO recoletamos o ano fechado inteiro do ERP (12 meses cheios) e marcamos como autoritativo.
+# O script é no-op instantâneo (sem tocar o ERP) se o ano já está autoritativo, então pode ser
+# chamado todo dia de janeiro — self-healing se uma tentativa falhar. FORCA_ARQUIVO_ANO=1 força
+# fora de janeiro. Ver RUNBOOK_VENDAS "Virada de ano".
+JA_ARQUIVADO=$(node -e "
+try{const h=require('$REPO/fat_historico.json');process.stdout.write((h.anos&&h.anos['$ANO_ANT']&&h.anos['$ANO_ANT']._autoritativo)?'1':'0')}catch(e){process.stdout.write('0')}
+" 2>/dev/null || echo 0)
+if [ "$JA_ARQUIVADO" != "1" ] && { [ "$MES" = "1" ] || [ "${FORCA_ARQUIVO_ANO:-0}" = "1" ]; }; then
+  log "fechamento de ano: arquivando $ANO_ANT inteiro do ERP (uma vez por ano, ~2min)..."
+  if node arquiva_ano_fat.mjs "$ANO_ANT" 2>/tmp/arquiva_ano_err.txt; then
+    log "ano $ANO_ANT arquivado como autoritativo em fat_historico.json"
+  else
+    log "AVISO: arquivamento de $ANO_ANT falhou (rc=$?) — fat_historico.json mantém a cópia provisória da guarda; tenta de novo no próximo run"
+    tail -3 /tmp/arquiva_ano_err.txt
+  fi
+elif [ "$JA_ARQUIVADO" = "1" ]; then
+  log "fechamento de ano: $ANO_ANT já autoritativo em fat_historico.json — nada a fazer."
+fi
+
 # ── Gate de hora: as coletas pesadas (marcas 3-métricas + margem descontaminada) rodam só ≥17h ──
 HH=$(date +%H); HORA=$((10#$HH))
 

@@ -27,11 +27,65 @@ import { dirname, join } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const HTML = join(__dirname, "..", "dashboard_amgomes.html");
+const HIST = join(__dirname, "..", "fat_historico.json");
 const MARK_INI = "// ─── FATMENSAL_INICIO ───";
 const MARK_FIM = "// ─── FATMENSAL_FIM ───";
 
 const log = (...a) => console.error("[fatmensal]", ...a);
 const die = (msg, code = 1) => { log("ERRO:", msg); process.exit(code); };
+
+// ─── GUARDA DE RETENÇÃO ANUAL (10/12/2026) ──────────────────────────────────
+// O `fatMensal` do HTML só tem espaço para DOIS anos (atual + anterior). Na virada do ano o
+// modo `full` grava atual=ano novo e trunca `anterior` com .slice(0, n), onde n = meses já
+// decorridos do ano corrente. Em 01/janeiro isso reduz 12 meses a 1 e o ano mais antigo
+// DESAPARECE do painel — perda silenciosa (verificado por simulação em 10/12/2026: 2025 sumia
+// e 2026 virava só janeiro).
+// Correção: antes de QUALQUER reescrita, todo ano civil JÁ FECHADO que estiver no HTML é
+// copiado para fat_historico.json — append-only, imutável, versionado no git. Se a gravação
+// falhar, o script ABORTA em vez de truncar. Um ano já arquivado nunca é reescrito aqui (quem
+// faz a versão autoritativa, recoletada do ERP, é o arquiva_ano_fat.mjs).
+// ANO_CIVIL_FORCE existe só para TESTAR a virada de ano fora de 1º de janeiro (mesma convenção
+// dos HOJE=/DIA= dos outros pipelines). Em produção nunca é definido.
+const ANO_CIVIL = parseInt(process.env.ANO_CIVIL_FORCE || "", 10) || new Date().getFullYear();
+
+function lerHistorico() {
+  try { return JSON.parse(fs.readFileSync(HIST, "utf8")); }
+  catch { return { _descricao: "Arquivo PERMANENTE do faturamento mensal por ano civil fechado.", anos: {} }; }
+}
+
+// Arquiva `series` como o ano `ano`, se e somente se: ano < ano civil corrente (= fechado),
+// tem os 12 meses, e ainda não há no arquivo uma versão com 12 meses. Retorna true se gravou.
+function arquivarSeFechado(hist, ano, series, origem) {
+  if (!ano || ano >= ANO_CIVIL) return false;              // ano corrente nunca é "fechado"
+  const base = series && series.L1;
+  if (!Array.isArray(base) || base.length !== 12) return false;  // ano incompleto → não arquiva
+  const ja = hist.anos[String(ano)];
+  if (ja && Array.isArray(ja.meses) && ja.meses.length >= 12) return false;  // IMUTÁVEL
+  const reg = { ano, meses: Array.from({ length: 12 }, (_, i) => i + 1) };
+  for (const l of LOJAS) reg[l] = (series[l] || Array(12).fill(0)).slice(0, 12).map(v => Math.round(v || 0));
+  reg._fechado = true;
+  reg._fonte = `${origem} do dashboard_amgomes.html, arquivado automaticamente em ${new Date().toLocaleString("pt-BR")} pela guarda de retenção do atualiza_fatmensal.mjs`;
+  hist.anos[String(ano)] = reg;
+  return true;
+}
+
+// Chamada antes de reescrever o bloco. Aborta (exit 4) se precisava arquivar e não conseguiu —
+// truncar um ano fechado sem cópia é exatamente a perda que esta guarda existe para impedir.
+function guardarAnosFechados(fm) {
+  const hist = lerHistorico();
+  let gravou = 0;
+  if (arquivarSeFechado(hist, fm.anoAtual, fm.atual, "fatMensal.atual")) gravou++;
+  if (arquivarSeFechado(hist, fm.anoAnterior, fm.anterior, "fatMensal.anterior")) gravou++;
+  if (!gravou) return hist;
+  hist._atualizado_em = new Date().toLocaleString("pt-BR");
+  try {
+    fs.writeFileSync(HIST, JSON.stringify(hist, null, 2));
+    log(`GUARDA: ${gravou} ano(s) fechado(s) arquivado(s) em fat_historico.json → anos = [${Object.keys(hist.anos).sort().join(", ")}]`);
+  } catch (e) {
+    die(`GUARDA: não consegui gravar fat_historico.json (${e.message}) — ABORTANDO para não truncar ano fechado sem cópia`, 4);
+  }
+  return hist;
+}
 
 const modo = process.argv[2];
 if (!["light", "full"].includes(modo)) die("uso: atualiza_fatmensal.mjs light|full ...", 2);
@@ -77,6 +131,11 @@ function atualizarAnteriorParcial(fatMensal, arq, empToLoja) {
     log(`AVISO: anteriorParcial NÃO atualizado (${e.message}) — mantém valor anterior`);
   }
 }
+
+// ── GUARDA DE RETENÇÃO: roda ANTES de light/full, porque os dois SOBRESCREVEM
+// anoAtual/anoAnterior/atual/anterior. Chamada depois disso, a guarda via o ano novo já no
+// lugar do antigo e não arquivava nada (erro pego no teste de simulação, 10/12/2026).
+const histArq = guardarAnosFechados(fatMensal);
 
 if (modo === "light") {
   const arq = process.argv[3] || "/tmp/lojas_out.json";
@@ -171,6 +230,10 @@ const fatMensal = {
   },
   anteriorParcial: { L1: ${apVal('L1')}, L3: ${apVal('L3')}, L4: ${apVal('L4')}, L5: ${apVal('L5')}, L6: ${apVal('L6')} }
 };
+// FAT_HISTORICO — faturamento mensal de cada ANO CIVIL FECHADO, espelho de fat_historico.json
+// (fonte: arquiva_ano_fat.mjs + guarda de retenção). O fatMensal acima só guarda 2 anos; é daqui
+// que o painel monta o seletor "comparar com" e a visão de todos os anos. Não editar à mão.
+const FAT_HISTORICO = ${JSON.stringify(histArq.anos || {})};
 `;
 
 const htmlNovo = html.slice(0, iIni) + novo + html.slice(iFim);

@@ -343,7 +343,10 @@
       <span>📈</span> <span id="yoyTitle">Faturamento mês a mês — ano corrente vs ano anterior</span>
       <span id="yoyTotalBadge"></span>
     </div>
-    <div id="yoyFilters" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;"></div>
+    <div id="yoyFilters" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;"></div>
+    <!-- Seletor do ano de comparação + botão "ver todos os anos". Preenchido por renderYoY()
+         a partir do FAT_HISTORICO (arquivo permanente de anos fechados). -->
+    <div id="yoyAnoCtrl" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;"></div>
     <div class="yoy-layout" style="display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start;">
       <div style="position:relative;height:280px;"><canvas id="yoyChart"></canvas></div>
       <div style="overflow-x:auto;"><table id="yoyTable" style="width:100%;border-collapse:collapse;font-size:12px;"></table></div>
@@ -524,6 +527,10 @@ const fatMensal = {
   },
   anteriorParcial: { L1: 60022, L3: 21940, L4: 68920, L5: 25328, L6: 0 }
 };
+// FAT_HISTORICO — faturamento mensal de cada ANO CIVIL FECHADO, espelho de fat_historico.json
+// (fonte: arquiva_ano_fat.mjs + guarda de retenção). O fatMensal acima só guarda 2 anos; é daqui
+// que o painel monta o seletor "comparar com" e a visão de todos os anos. Não editar à mão.
+const FAT_HISTORICO = {"2025": {"ano": 2025, "meses": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "L1": [93765, 90647, 110872, 105453, 124977, 105039, 115366, 122912, 108352, 139994, 143020, 217384], "L3": [44243, 41166, 53257, 62971, 58098, 54057, 57374, 49195, 51537, 45778, 45904, 80277], "L4": [104155, 104378, 125006, 128738, 173502, 141565, 158152, 152881, 158229, 135392, 122675, 219563], "L5": [100379, 92097, 108596, 102022, 99993, 95933, 100029, 106931, 95755, 100312, 105474, 125611], "L6": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "_fechado": true, "_fonte": "coleta_amgomes_mensal.mjs 2025 12 (12 meses cheios, direto do ERP) em 24/07/2026 — o mesmo dado aparece IDENTICO em tres lugares independentes, conferido em 10/12/2026: fatMensal.anterior do dashboard_amgomes.html, financeiro/fat_2025_full.json e a constante fat2025Total. Promovido a autoritativo por essa tripla conferencia, sem nova recoleta.", "_autoritativo": true}};
 // ─── FATMENSAL_FIM ───
 const metas    = [135000, 220000, 250000, 96000, 200000];   // Meta Dez/2026
 // colors ordem [L5, L4, L1, L3, L6] — cor do rank de cada loja
@@ -854,18 +861,46 @@ const yoyEscopos = [
 let yoyScope = 'Grupo';
 let yoyChartInstance = null;
 
+// ─── MEMÓRIA LONGA: de onde vem o faturamento de cada ano ────────────────────
+// (10/12/2026, auditoria da virada de ano) O `fatMensal` só guarda DOIS anos — o corrente e o
+// anterior — e na virada o ano mais antigo era truncado e desaparecia do painel. Os anos civis
+// FECHADOS passaram a viver em fat_historico.json (permanente, versionado), espelhado aqui no
+// const FAT_HISTORICO. Daqui saem o seletor "comparar com" e a visão de todos os anos; ninguém
+// mais precisa mexer no código quando 2028, 2029… chegarem.
+const FAT_HIST = (typeof FAT_HISTORICO !== 'undefined' && FAT_HISTORICO) ? FAT_HISTORICO : {};
+
+// Séries {L1..L6} de um ano. Ano corrente e anterior vêm do fatMensal (dado do dia, inclui o mês
+// em curso); anos mais antigos vêm do arquivo permanente. null = ano que não temos.
+function fatDoAno(ano) {
+  if (ano === fatMensal.anoAtual) return fatMensal.atual;
+  if (ano === fatMensal.anoAnterior) return fatMensal.anterior;
+  return FAT_HIST[String(ano)] || null;
+}
+
+// Soma as lojas do escopo selecionado (Grupo = as 5) e devolve a série mensal.
 function yoySerie(dados, scope) {
   const n = dados.L1.length;
   if (scope === 'Grupo') {
     return Array.from({ length: n }, (_, i) => dados.L1[i] + dados.L3[i] + dados.L4[i] + dados.L5[i] + (dados.L6 ? dados.L6[i] : 0));
   }
-  return dados[scope].slice();
+  return (dados[scope] || Array(n).fill(0)).slice();
 }
 
-function renderYoY() {
-  const titleEl = document.getElementById('yoyTitle');
-  if (titleEl) titleEl.textContent = `Faturamento mês a mês — ${fatMensal.anoAtual} vs ${fatMensal.anoAnterior} (V. Líquida)`;
+// Anos disponíveis para comparar (mais recente primeiro), sem o ano corrente.
+function yoyAnosComparaveis() {
+  const s = new Set();
+  if (fatMensal.anoAnterior) s.add(Number(fatMensal.anoAnterior));
+  Object.keys(FAT_HIST).forEach(a => s.add(Number(a)));
+  s.delete(Number(fatMensal.anoAtual));
+  return [...s].filter(a => fatDoAno(a)).sort((a, b) => b - a);
+}
 
+// Ano escolhido no seletor: começa no anterior (comportamento histórico do painel).
+let yoyAnoComp = Number(fatMensal.anoAnterior);
+// Modo "ver todos os anos": uma barra por ano em cada mês, em vez de duas.
+let yoyTodosAnos = false;
+
+function renderYoY() {
   const fR  = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
   const fRk = v => 'R$' + (v / 1000).toFixed(0) + 'k';
   const fPct = p => (p >= 0 ? '+' : '') + p.toFixed(1).replace('.', ',') + '%';
@@ -874,10 +909,34 @@ function renderYoY() {
   const corAtual = escopoAtual.cor;
   const n = fatMensal.atual.L1.length;
   const labels = fatMensal.mesesLabel.slice(0, n);
-  const serieAtual = yoySerie(fatMensal.atual, yoyScope);
-  const serieAnt   = yoySerie(fatMensal.anterior, yoyScope);
+  const anosComp = yoyAnosComparaveis();
 
-  // ── Botões de filtro ──
+  // o ano escolhido pode ter saído da lista (1º run de um ano novo) → cai no mais recente
+  if (!anosComp.includes(yoyAnoComp)) yoyAnoComp = anosComp.length ? anosComp[0] : null;
+
+  // Série de um ano recortada nos `n` meses do ano corrente. Anos fechados têm 12 meses; o
+  // corrente tem só os decorridos — o recorte alinha os dois no gráfico e na tabela.
+  const serieDe = (ano) => {
+    const d = fatDoAno(ano);
+    if (!d) return null;
+    const s = yoySerie(d, yoyScope);
+    const out = s.slice(0, n);
+    while (out.length < n) out.push(0);
+    return out;
+  };
+
+  const serieAtual = serieDe(fatMensal.anoAtual);
+  const serieComp  = yoyAnoComp ? serieDe(yoyAnoComp) : null;
+
+  // ── Título ──
+  const titleEl = document.getElementById('yoyTitle');
+  if (titleEl) {
+    titleEl.textContent = yoyTodosAnos
+      ? `Faturamento mês a mês — ${[...anosComp].reverse().concat(fatMensal.anoAtual).join(' · ')} (V. Líquida)`
+      : `Faturamento mês a mês — ${fatMensal.anoAtual} vs ${yoyAnoComp ?? '—'} (V. Líquida)`;
+  }
+
+  // ── Botões de filtro de loja ──
   const filtros = document.getElementById('yoyFilters');
   if (filtros) {
     filtros.innerHTML = yoyEscopos.map(e => {
@@ -893,7 +952,50 @@ function renderYoY() {
     });
   }
 
-  // ── Gráfico de barras agrupadas (2 anos) ──
+  // ── Seletor de ano + botão "ver todos os anos" ──
+  // Só aparece quando há mais de um ano para comparar (antes disso não há escolha a fazer).
+  const ctrl = document.getElementById('yoyAnoCtrl');
+  if (ctrl) {
+    if (anosComp.length <= 1) {
+      ctrl.innerHTML = '';
+    } else {
+      ctrl.innerHTML = `
+        <label style="font-size:11px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px;">
+          comparar ${fatMensal.anoAtual} com:
+          <select id="yoySelAno" ${yoyTodosAnos ? 'disabled' : ''} style="
+            font-family:inherit;font-size:11px;font-weight:700;color:var(--text2);
+            border:1px solid var(--border);border-radius:6px;padding:4px 8px;background:#fff;
+            cursor:${yoyTodosAnos ? 'not-allowed' : 'pointer'};opacity:${yoyTodosAnos ? .45 : 1};">
+            ${anosComp.map(a => `<option value="${a}" ${a === yoyAnoComp ? 'selected' : ''}>${a}</option>`).join('')}
+          </select>
+        </label>
+        <button id="yoyBtnTodos" style="
+          cursor:pointer;border:1px solid ${yoyTodosAnos ? corAtual : 'var(--border)'};
+          background:${yoyTodosAnos ? corAtual : '#fff'};color:${yoyTodosAnos ? '#fff' : 'var(--text2)'};
+          padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;font-family:inherit;
+          transition:all .15s;">${yoyTodosAnos ? '✓ vendo os ' + (anosComp.length + 1) + ' anos' : 'ver os ' + (anosComp.length + 1) + ' anos'}</button>`;
+      const sel = document.getElementById('yoySelAno');
+      if (sel) sel.onchange = () => { yoyAnoComp = Number(sel.value); renderYoY(); };
+      const btn = document.getElementById('yoyBtnTodos');
+      if (btn) btn.onclick = () => { yoyTodosAnos = !yoyTodosAnos; renderYoY(); };
+    }
+  }
+
+  // Anos desenhados: no modo "todos", do mais antigo ao corrente; senão só o comparado + corrente.
+  const anosPlot = yoyTodosAnos
+    ? [...anosComp].reverse().concat([Number(fatMensal.anoAtual)])
+    : (yoyAnoComp ? [yoyAnoComp, Number(fatMensal.anoAtual)] : [Number(fatMensal.anoAtual)]);
+
+  // Cinzas progressivos para os anos antigos (o mais antigo é o mais claro); o corrente usa a cor
+  // da loja selecionada, para continuar sendo o que salta aos olhos.
+  const CINZAS = ['#eef2f6', '#dde4ec', '#cbd5e1', '#b3c0d1', '#9aa9bd'];
+  const corDoAno = (ano, i, total) => {
+    if (ano === Number(fatMensal.anoAtual)) return corAtual;
+    const idx = Math.max(0, CINZAS.length - (total - 1) + i);
+    return CINZAS[Math.min(CINZAS.length - 1, idx)];
+  };
+
+  // ── Gráfico de barras agrupadas (N anos) ──
   const canvas = document.getElementById('yoyChart');
   if (canvas && window.Chart) {
     if (yoyChartInstance) yoyChartInstance.destroy();
@@ -901,12 +1003,14 @@ function renderYoY() {
       type: 'bar',
       data: {
         labels,
-        datasets: [
-          { label: String(fatMensal.anoAnterior), data: serieAnt,
-            backgroundColor: '#cbd5e1', borderRadius: 5, barPercentage: 0.9, categoryPercentage: 0.7 },
-          { label: String(fatMensal.anoAtual), data: serieAtual,
-            backgroundColor: corAtual, borderRadius: 5, barPercentage: 0.9, categoryPercentage: 0.7 }
-        ]
+        datasets: anosPlot.map((ano, i) => ({
+          label: String(ano),
+          data: serieDe(ano) || Array(n).fill(0),
+          backgroundColor: corDoAno(ano, i, anosPlot.length),
+          borderRadius: 5,
+          barPercentage: 0.9,
+          categoryPercentage: anosPlot.length >= 4 ? 0.82 : 0.7
+        }))
       },
       options: {
         responsive: true, maintainAspectRatio: false,
@@ -922,55 +1026,110 @@ function renderYoY() {
     });
   }
 
-  // ── Tabela mês a mês com Δ% ──
+  // ── Tabela mês a mês ──
   const tbl = document.getElementById('yoyTable');
-  if (tbl) {
-    let html = `<thead><tr style="border-bottom:2px solid var(--border);">
-      <th style="text-align:left;padding:6px 4px;color:var(--muted);font-size:10px;text-transform:uppercase;">Mês</th>
-      <th style="text-align:right;padding:6px 4px;color:var(--muted);font-size:10px;">${fatMensal.anoAnterior}</th>
-      <th style="text-align:right;padding:6px 4px;color:var(--muted);font-size:10px;">${fatMensal.anoAtual}</th>
-      <th style="text-align:right;padding:6px 4px;color:var(--muted);font-size:10px;">Δ%</th>
-    </tr></thead><tbody>`;
-    // anteriorParcial por escopo: parcial SIMÉTRICO do mês em curso (mesmos dias nos 2 anos).
-    // A coluna/gráfico de 2025 mostra o mês CHEIO (serieAnt, ano fechado); o Δ% e o acumulado do mês
-    // EM CURSO usam este parcial — senão comparariam o parcial de 2026 com o mês cheio de 2025 (% irreal).
-    const apObj = fatMensal.anteriorParcial || {};
-    const antParcial = (yoyScope === 'Grupo')
-      ? ((apObj.L1||0)+(apObj.L3||0)+(apObj.L4||0)+(apObj.L5||0)+(apObj.L6||0))
-      : (apObj[yoyScope] || 0);
-    let totA = 0, totB = 0, temParcial = false;
-    labels.forEach((lbl, i) => {
-      const parcial = (i + 1) === fatMensal.mesParcial;
-      if (parcial) temParcial = true;
-      const a = serieAtual[i];
-      const bDisplay = serieAnt[i];                         // 2025 CHEIO (coluna + gráfico)
-      const bComp = parcial ? antParcial : serieAnt[i];     // base do Δ%/acum (simétrico no mês em curso)
-      totA += a; totB += bComp;
-      const pct = bComp > 0 ? ((a - bComp) / bComp) * 100 : 0;
-      const cor = pct >= 0 ? 'var(--green)' : 'var(--red)';
-      html += `<tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:5px 4px;font-weight:600;">${lbl}${parcial ? ' <span style="font-size:9px;color:var(--muted);font-weight:400;">(parcial)</span>' : ''}</td>
-        <td style="text-align:right;padding:5px 4px;color:var(--muted);">${fR(bDisplay)}</td>
-        <td style="text-align:right;padding:5px 4px;font-weight:600;color:${corAtual};">${fR(a)}</td>
-        <td style="text-align:right;padding:5px 4px;font-weight:700;color:${parcial ? 'var(--muted)' : cor};"${parcial ? ' title="mês em curso: 2025 é o mês CHEIO (referência); não comparável ao parcial de 2026. O acumulado compara os mesmos dias."' : ''}>${parcial ? '—' : (pct >= 0 ? '▲' : '▼') + ' ' + fPct(pct)}</td>
-      </tr>`;
-    });
-    const totPct = totB > 0 ? ((totA - totB) / totB) * 100 : 0;
-    const totCor = totPct >= 0 ? 'var(--green)' : 'var(--red)';
-    html += `</tbody><tfoot><tr style="border-top:2px solid var(--border);background:#f8fafc;">
-      <td style="padding:7px 4px;font-weight:800;">Acum.</td>
-      <td style="text-align:right;padding:7px 4px;font-weight:800;color:var(--text2);">${fR(totB)}</td>
-      <td style="text-align:right;padding:7px 4px;font-weight:800;color:${corAtual};">${fR(totA)}</td>
-      <td style="text-align:right;padding:7px 4px;font-weight:800;color:${totCor};">${totPct >= 0 ? '▲' : '▼'} ${fPct(totPct)}</td>
-    </tr>${temParcial ? `<tr><td colspan="4" style="padding:6px 4px;font-size:9px;color:var(--muted);font-weight:400;line-height:1.4;text-align:left;">Mês em curso: a coluna de ${fatMensal.anoAnterior} mostra o mês CHEIO (ano fechado — referência). O Δ% fica "—" (não dá pra comparar com o parcial de ${fatMensal.anoAtual}); o acumulado compara os MESMOS dias dos dois anos.</td></tr>` : ''}</tfoot>`;
-    tbl.innerHTML = html;
+  if (!tbl) return;
 
-    // Badge no cabeçalho do card
-    const badge = document.getElementById('yoyTotalBadge');
-    if (badge) {
-      badge.innerHTML = `${escopoAtual.label}: <strong style="color:${totCor};">${totPct >= 0 ? '▲ ' : '▼ '}${fPct(totPct)}</strong> &nbsp;·&nbsp; acum. ${fatMensal.anoAtual} ${fR(totA)} vs ${fR(totB)}`;
-      badge.style.cssText = 'margin-left:auto;font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600;';
+  // anteriorParcial: parcial SIMÉTRICO do mês em curso (mesmos dias nos dois anos). Existe SÓ para
+  // o ano imediatamente anterior — é o único que o pipeline recoleta todo dia. Comparando com um
+  // ano mais antigo não há parcial simétrico, então o mês em curso fica fora do Δ% e do acumulado
+  // (dos DOIS lados) em vez de comparar parcial contra mês cheio, que daria % irreal.
+  const apObj = fatMensal.anteriorParcial || {};
+  const antParcial = (yoyScope === 'Grupo')
+    ? ((apObj.L1||0)+(apObj.L3||0)+(apObj.L4||0)+(apObj.L5||0)+(apObj.L6||0))
+    : (apObj[yoyScope] || 0);
+  const compEhAnoAnterior = yoyAnoComp === Number(fatMensal.anoAnterior);
+
+  const thNum = (txt, cor) => `<th style="text-align:right;padding:6px 4px;color:${cor || 'var(--muted)'};font-size:10px;">${txt}</th>`;
+  let html = `<thead><tr style="border-bottom:2px solid var(--border);">
+    <th style="text-align:left;padding:6px 4px;color:var(--muted);font-size:10px;text-transform:uppercase;">Mês</th>
+    ${anosPlot.map(a => thNum(a, a === Number(fatMensal.anoAtual) ? corAtual : null)).join('')}
+    ${yoyAnoComp ? thNum(yoyTodosAnos ? `Δ% vs ${yoyAnoComp}` : 'Δ%') : ''}
+  </tr></thead><tbody>`;
+
+  // acumulado: só soma meses comparáveis (exclui o mês em curso quando não há base simétrica)
+  let totA = 0, totB = 0, temParcial = false, parcialFora = false;
+  const totPorAno = {}; anosPlot.forEach(a => totPorAno[a] = 0);
+
+  labels.forEach((lbl, i) => {
+    const parcial = (i + 1) === fatMensal.mesParcial;
+    if (parcial) temParcial = true;
+    const a = serieAtual ? serieAtual[i] : 0;
+    const bCheio = serieComp ? serieComp[i] : null;
+    // base do Δ%/acumulado no mês em curso: parcial simétrico só existe vs o ano anterior
+    const bComp = parcial ? (compEhAnoAnterior ? antParcial : null) : bCheio;
+
+    anosPlot.forEach(ano => { const s = serieDe(ano); if (s) totPorAno[ano] += s[i]; });
+
+    if (yoyAnoComp) {
+      if (bComp == null) { if (parcial) parcialFora = true; }
+      else { totA += a; totB += bComp; }
     }
+
+    // Δ% do MÊS EM CURSO é sempre "—" (comportamento original do painel, preservado). A coluna do
+    // ano de comparação mostra o mês CHEIO; exibir aqui um % calculado contra o parcial simétrico
+    // — número que NÃO está na linha — faria o leitor conferir 193.690 vs 642.835 e não bater.
+    // O parcial simétrico entra só no ACUMULADO, onde a nota de pé explica o critério.
+    const pct = (!parcial && bComp != null && bComp > 0) ? ((a - bComp) / bComp) * 100 : null;
+    const cor = (pct != null && pct >= 0) ? 'var(--green)' : 'var(--red)';
+    const tituloParcial = parcial
+      ? (compEhAnoAnterior
+          ? ` title="mês em curso: a coluna de ${yoyAnoComp} mostra o mês CHEIO (referência); o acumulado compara os MESMOS dias dos dois anos."`
+          : ` title="mês em curso: não existe parcial do mesmo período de ${yoyAnoComp} — este mês fica fora do Δ% e do acumulado."`)
+      : '';
+
+    html += `<tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:5px 4px;font-weight:600;">${lbl}${parcial ? ' <span style="font-size:9px;color:var(--muted);font-weight:400;">(parcial)</span>' : ''}</td>
+      ${anosPlot.map(ano => {
+        const s = serieDe(ano);
+        const ehAtual = ano === Number(fatMensal.anoAtual);
+        return `<td style="text-align:right;padding:5px 4px;${ehAtual ? `font-weight:600;color:${corAtual};` : 'color:var(--muted);'}">${s ? fR(s[i]) : '—'}</td>`;
+      }).join('')}
+      ${yoyAnoComp ? `<td style="text-align:right;padding:5px 4px;font-weight:700;color:${pct == null ? 'var(--muted)' : cor};"${tituloParcial}>${pct == null ? '—' : (pct >= 0 ? '▲' : '▼') + ' ' + fPct(pct)}</td>` : ''}
+    </tr>`;
+  });
+
+  const totPct = totB > 0 ? ((totA - totB) / totB) * 100 : 0;
+  const totCor = totPct >= 0 ? 'var(--green)' : 'var(--red)';
+  const nCols = 1 + anosPlot.length + (yoyAnoComp ? 1 : 0);
+
+  html += `</tbody><tfoot><tr style="border-top:2px solid var(--border);background:#f8fafc;">
+    <td style="padding:7px 4px;font-weight:800;">Acum.</td>
+    ${anosPlot.map(ano => {
+      const ehAtual = ano === Number(fatMensal.anoAtual);
+      const ehComp  = ano === yoyAnoComp;
+      // A ÚNICA conta que o leitor confere nesta linha é: coluna do ano comparado × coluna do ano
+      // corrente = o Δ% ao lado. Então essas DUAS células mostram o total COMPARÁVEL (totB/totA),
+      // que é o que entra no Δ% — com o mês em curso no parcial simétrico, ou fora dos dois lados
+      // quando não há simétrico. Colunas de anos extras (modo "ver todos") são informativas e
+      // mostram o total cheio da própria coluna: nenhum Δ% é afirmado entre elas.
+      // (Preservar isto é o que mantém 4.385.808 ÷ 4.612.381 − 1 = −4,9% batendo na tela.)
+      const val = ehAtual ? totA : (ehComp ? totB : totPorAno[ano]);
+      return `<td style="text-align:right;padding:7px 4px;font-weight:800;color:${ehAtual ? corAtual : 'var(--text2)'};">${fR(val)}</td>`;
+    }).join('')}
+    ${yoyAnoComp ? `<td style="text-align:right;padding:7px 4px;font-weight:800;color:${totCor};">${totPct >= 0 ? '▲' : '▼'} ${fPct(totPct)}</td>` : ''}
+  </tr>`;
+
+  // Nota de pé: explica exatamente o que o Δ% está comparando (e o que ficou de fora)
+  if (temParcial && yoyAnoComp) {
+    const nota = compEhAnoAnterior
+      ? `Mês em curso: a coluna de ${yoyAnoComp} mostra o mês CHEIO (ano fechado — referência). O Δ% do mês fica "—" (não dá pra comparar com o parcial de ${fatMensal.anoAtual}); o Δ% do acumulado compara os MESMOS dias dos dois anos.`
+      : `Mês em curso: ${yoyAnoComp} não é o ano imediatamente anterior, então não existe coleta do mesmo período para comparar. O mês em curso fica FORA do Δ% e do acumulado comparável (dos dois lados) — a linha "Acum." mostra o total de cada coluna, e o Δ% só os meses fechados.`;
+    html += `<tr><td colspan="${nCols}" style="padding:6px 4px;font-size:9px;color:var(--muted);font-weight:400;line-height:1.4;text-align:left;">${nota}</td></tr>`;
+  }
+  if (yoyTodosAnos) {
+    html += `<tr><td colspan="${nCols}" style="padding:6px 4px;font-size:9px;color:var(--muted);font-weight:400;line-height:1.4;text-align:left;">Anos fechados vêm de <b>fat_historico.json</b> (arquivo permanente — um ano entra uma vez e não muda mais). O Δ% é sempre ${fatMensal.anoAtual} vs ${yoyAnoComp}.</td></tr>`;
+  }
+  html += `</tfoot>`;
+  tbl.innerHTML = html;
+
+  // Badge no cabeçalho do card
+  const badge = document.getElementById('yoyTotalBadge');
+  if (badge) {
+    badge.innerHTML = yoyAnoComp
+      ? `${escopoAtual.label}: <strong style="color:${totCor};">${totPct >= 0 ? '▲ ' : '▼ '}${fPct(totPct)}</strong> &nbsp;·&nbsp; acum. ${fatMensal.anoAtual} ${fR(totA)} vs ${yoyAnoComp} ${fR(totB)}${parcialFora ? ' <span style="font-weight:400;">(só meses fechados)</span>' : ''}`
+      : `${escopoAtual.label}: acum. ${fatMensal.anoAtual} ${fR(totPorAno[Number(fatMensal.anoAtual)] || 0)}`;
+    badge.style.cssText = 'margin-left:auto;font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600;';
   }
 }
 renderYoY();
