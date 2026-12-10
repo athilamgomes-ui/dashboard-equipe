@@ -58,3 +58,65 @@ Lógica nas skills (Etapa 1): `DOW=1?full : light→exit3?full`. **HTML:** objet
 **Card "Margem descontaminada" (Seção 1, criado 20/08/2026, pedido do usuário "descontaminar o número da tela").** A margem dos KPIs (do "Vendas por Lojas", custo de HOJE) é poluída por produtos com custo médio cadastrado errado — perto de ZERO (< R$0,10 → margem ~100%, infla) ou ≥ preço de venda (deprime). O card mostra, por loja, a **margem crua (riscada) → margem limpa** + quanto do faturamento foi excluído (% e R$) + nº de produtos de custo inválido. Fonte: `coleta_margem_limpa.mjs` → `/tmp/margem_limpa.json`. Ele (a) recoleta faturamento+qtd por produto do mês via `coleta_prod_vendidos.mjs` (modo época — é o que parseia os 1200+ produtos confiável; só usa fat/qtd), (b) pega o **custo de HOJE por produto do snapshot de estoque** (`dados_estoque/snapshot.json`, campo `cus`) e o preço (`pre`), (c) marca contaminado quem tem `cus<0,10` OU `cus≥preço unit`, (d) recalcula a margem limpa. ⚠️ **Roda SÓ no run ≥17h** (gate `HORA -ge 17` no `.sh`; forçar com `MARGEM_LIMPA=1`) porque é coleta nova por loja no ERP (~1min/loja). `build_amgomes.mjs` injeta `const margemLimpaData` entre `/* MARGEMLIMPA_INICIO/FIM */` (PRESERVA se o JSON faltar); a função `renderMargemLimpa()` + `#margemLimpaGrid` são render estático FORA dos marcadores do build (persistem no pipeline, como o `renderFatDia`). Ago/2026: L5 52,7→63,2% (5,2% excl.) · L1 55,4→66,3% · L3 55→64,7% · L4 56,2→65,9%.
 
 **Relatório "Produtos Vendidos" por produto/marca em R$ (`coleta_prod_vendidos.mjs`, criado 20/08/2026).** Fonte única de faturamento+custo+margem POR PRODUTO (analítico) e POR MARCA em R$ (sintético, `codigo_marca`). Uso: `node coleta_prod_vendidos.mjs <emp> <DI> <DF> [N|S] [nenhum|codigo_marca] [medio_epoca|medio]`. **4 pegadinhas** (detalhe em memória `relatorio_prod_vendidos_quirks`): (1) ZERAR a visão salva (senão conta só ~19 marcas) e clicar **"Prosseguir >"** (não "OK"); (2) preços são UNITÁRIOS → faturamento da linha = col×qtd; (3) `tipo_custo` escolhe medio_epoca (dia da venda, = "Performance") vs medio (hoje, = "Vendas por Lojas"); (4) streaming (esperar Totais estabilizar). Substitui rankings de marca em unidade (que favorecem item barato). ⚠️ com `custo=medio` o layout de colunas por-produto muda e o parser pega poucas linhas — por isso a margem-limpa usa o custo do snapshot, não do relatório em medio.
+
+---
+
+## Virada de ano — o que acontece sozinho e o que é seu (criado 10/12/2026)
+
+**Por que existe esta seção.** O `fatMensal` do HTML só tem espaço para DOIS anos (corrente e
+anterior). No 1º run de um ano novo o modo `full` grava atual=ano novo e trunca o anterior com
+`.slice(0, n)`, onde `n` = meses decorridos. Em 1º de janeiro isso reduz 12 meses a 1 e o ano mais
+antigo SOME do painel. Verificado por simulação em 10/12/2026. Em cascata, o
+`extrai_fat_vendas.mjs` do financeiro sobrescrevia `fat_<ano anterior>.json` (12 meses → 1), e
+esses JSONs estão no `.gitignore` — era a única cópia que existia.
+
+### Roda sozinho (não precisa fazer nada)
+
+| Quando | O quê |
+|---|---|
+| Todo run | `atualiza_fatmensal.mjs` arquiva em `fat_historico.json` qualquer ano JÁ FECHADO que esteja no HTML, **antes** de reescrever. Se não conseguir gravar, ABORTA (exit 4) em vez de truncar. |
+| Todo run | O mesmo script publica `const FAT_HISTORICO` no HTML — é dele que o painel monta o seletor "comparar com" e o botão "ver os N anos". |
+| 1º run de janeiro | Etapa 2.5 do `atualizar_amgomes.sh` roda `arquiva_ano_fat.mjs <ano anterior>`: recoleta o ano fechado INTEIRO do ERP (12 meses cheios) e marca `_autoritativo`. Serve para um dezembro PARCIAL (Mac desligado em 31/12) nunca virar o registro permanente. No-op instantâneo depois que o ano já está autoritativo; tenta de novo no run seguinte se falhar. |
+| 1º run do financeiro no ano novo | `extrai_fat_vendas.mjs` lê o ano fechado do `FAT_HISTORICO` (12 meses) em vez do bloco truncado, e gera `fat_<ano>_full.json` sozinho (sazonalidade do Q4). |
+
+### `fat_historico.json` — regra de ouro
+
+Append-only. **Um ano entra uma vez e nunca mais muda.** Mexer à mão só se o ERP for recorrigido;
+nesse caso use `node scripts/arquiva_ano_fat.mjs <ANO> --force`. Está versionado no git de
+propósito: é a memória longa do painel.
+
+### Conferir depois da virada (10 min, 1ª semana de janeiro)
+
+```bash
+# 1) o ano que fechou está arquivado e autoritativo?
+node -e "const h=require('/Users/elkgomes/Desktop/claude/dashboard-equipe/fat_historico.json');
+for(const [a,v] of Object.entries(h.anos)) console.log(a, v.meses.length+'m', v._autoritativo?'AUTORITATIVO':'provisorio')"
+```
+
+- Todo ano fechado deve aparecer com **12m** e **AUTORITATIVO**. Se algum estiver `provisorio`,
+  rode `bash scripts/com_lock_erp.sh node scripts/arquiva_ano_fat.mjs <ANO>`.
+- Abra o painel e confira que o seletor "comparar \<ano\> com:" lista todos os anos e que o botão
+  "ver os N anos" desenha uma barra por ano.
+- Forçar fora de janeiro (teste): `FORCA_ARQUIVO_ANO=1 bash atualizar_amgomes.sh`.
+
+### Testar a virada sem esperar 1º de janeiro
+
+`ANO_CIVIL_FORCE=<ano>` em `atualiza_fatmensal.mjs`, `arquiva_ano_fat.mjs` e
+`build_financeiro.mjs` finge que o ano civil é outro. Só para teste — em produção nunca é definido.
+Rode sempre sobre uma CÓPIA do HTML, nunca no arquivo real.
+
+### Comparando com um ano NÃO adjacente
+
+O `anteriorParcial` (parcial simétrico do mês em curso) só existe para o ano imediatamente
+anterior — é o único que o pipeline recoleta todo dia. Comparando 2027 com 2025, o mês em curso
+fica FORA do Δ% e do acumulado **dos dois lados**, e a nota de pé da tabela diz isso. Não é
+limitação a corrigir: é a única comparação honesta sem recoletar o parcial de todo ano antigo.
+
+### O que NÃO está coberto
+
+- **Compras** (`compras/`) coleta notas com janela `01/01/<ano corrente>`: em 1º de janeiro o
+  painel nasce com 1 dia de histórico e `compras_mensais_rs` zera. É por desenho (visão YTD) e o
+  `dados.json` É versionado, então 2026 fica no git — mas o painel fica raso nas primeiras semanas.
+  Atenção: `compras_mensais_rs` usa chave de mês SEM ano (`"2"`, `"8"`), então nunca tente guardar
+  dois anos ali sem mudar a chave.
+- **Premiação**: metas do mês novo e estrutura de semanas continuam agênticas (ver o SKILL).
