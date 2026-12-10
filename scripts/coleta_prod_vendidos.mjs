@@ -22,6 +22,11 @@
  *     agrup: nenhum | codigo_marca | codigo_setor | cod_vendedor | ...
  *     custo: medio_epoca (dia da venda) | medio (hoje) | padrao | liquido | compra
  *
+ * ⚠️ CONSERTO 10/12/2026: colunas lidas pelo CABEÇALHO (o parser antigo pulava "CMV%" e gravava
+ *   Pr.Tabela como faturamento, ~5% a mais) e devolução abatida (qtd e preço vêm negativos).
+ *   `faturamento` agora fecha com a "Venda Líquida" do Vendas por Lojas ANTES de tirar o cliente 8
+ *   (este relatório NÃO exclui venda entre lojas; para isso agrupar por codigo_cliente).
+ *
  * STDOUT JSON:
  *   { emp, loja, di, df, sintetico, agrup, custo,
  *     totais: { qtd, custoEpoca, cmvTotal, prTabela, faturamento, markup, margem },
@@ -37,7 +42,7 @@ import { garantirSessao } from "./microvix_auth.mjs";
 
 const PROFILE_DIR = join(homedir(), ".claude", "microvix-profile");
 const URL = "https://linx.microvix.com.br/gestor_web/faturamento/relatorio_prod_vendidos.asp?ajusteMenu=S";
-const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
+const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };
 const log = m => process.stderr.write(`[prodvend] ${m}\n`);
 
 const EMP = parseInt(process.argv[2], 10);
@@ -46,7 +51,7 @@ const SINT = (process.argv[5] || "N").toUpperCase();          // N analítico | 
 const AGRUP = process.argv[6] || "nenhum";                    // nenhum|codigo_marca|...
 const CUSTO = process.argv[7] || "medio_epoca";              // medio_epoca|medio|...
 
-if (![1, 3, 4, 10].includes(EMP) || !/^\d{2}\/\d{2}\/\d{4}$/.test(DI || "") || !/^\d{2}\/\d{2}\/\d{4}$/.test(DF || "")) {
+if (![1, 3, 4, 10, 12].includes(EMP) || !/^\d{2}\/\d{2}\/\d{4}$/.test(DI || "") || !/^\d{2}\/\d{2}\/\d{4}$/.test(DF || "")) {
   log("uso: node coleta_prod_vendidos.mjs <emp 1|3|4|10> <DD/MM/AAAA> <DD/MM/AAAA> [N|S] [agrup] [custo]");
   process.exit(3);
 }
@@ -144,6 +149,18 @@ async function extrair(page) {
     const dbg = { totalTr: rows.length, lenHist: {}, skipped12notNum: [], matched: 0, marcaHdr: (bodyTxt.match(/Marca:[^\n]*/) || [""])[0].slice(0, 120), setorHdr: (bodyTxt.match(/Setor:[^\n]*/) || [""])[0].slice(0, 60) };
     let totais = null;
     let grupoAtual = null;
+    // ⚠️ COLUNAS PELO CABEÇALHO, NUNCA POR POSIÇÃO FIXA (conserto 10/12/2026).
+    // O layout é: Código|Descrição|Ref.|UN|Empresa|(qtd)|Custo Médio Época|CMV Total|CMV%|Pr.Tabela|Pr.Venda (Líq.)|Markup…
+    // O parser antigo ignorava a coluna "CMV%" e lia Pr.Tabela como se fosse a venda líquida
+    // (faturamento ~5% inflado) e CMV% como Pr.Tabela. Opções como "Código de Barras" também
+    // inserem colunas — por isso o índice sai do header.
+    let col = null;
+    const achaCol = (hdr) => {
+      const i = re => hdr.findIndex(h => re.test(h));
+      const c = { emp: i(/^Empresa$/i), custo: i(/^Custo/i), cmv: i(/^CMV Total$/i), tab: i(/^Pr\.?\s*Tabela/i), liq: i(/^Pr\.?\s*Venda/i) };
+      c.qtd = c.emp + 1;
+      return (c.emp < 0 || c.custo < 0 || c.cmv < 0 || c.tab < 0 || c.liq < 0) ? null : c;
+    };
     for (const tr of rows) {
       const cells = [...tr.querySelectorAll("td")].map(c => norm(c.textContent));
       dbg.lenHist[cells.length] = (dbg.lenHist[cells.length] || 0) + 1;
@@ -154,6 +171,8 @@ async function extrair(page) {
         if (m) grupoAtual = m[1].trim();
         continue;
       }
+      // cabeçalho da tabela → mapa de colunas
+      if (!col && cells[0] === "Código" && cells.some(c => /^Pr\.?\s*Venda/i.test(c))) { col = achaCol(cells); dbg.header = cells; dbg.col = col; continue; }
       // linha Totais gerais
       if (cells.includes("Totais")) { totais = cells; continue; }
       // subtotal de grupo (sintético): normalmente "Total Grupo" ou vem logo após header sem linhas de produto
@@ -166,25 +185,27 @@ async function extrair(page) {
       // linha de produto analítico: 12 células, [0] numérico
       // ⚠️ COLUNAS DE PREÇO SÃO UNITÁRIAS (Custo Época[6], Pr.Tabela[8], Pr.Venda Líq[9]);
       //    só CMV Total[7] já vem multiplicado. Faturamento/custo da LINHA = unitário × qtd[5].
-      if (cells.length >= 12 && /^\d+$/.test(cells[0])) {
+      if (col && cells.length > col.liq && /^\d+$/.test(cells[0])) {
         const cod = cells[0];
         const br = t => { const v = parseFloat(String(t ?? "0").replace(/\./g, "").replace(",", ".").replace(/[^\d.\-]/g, "")); return isNaN(v) ? 0 : v; };
-        const qtd = br(cells[5]);
-        const fatLine = br(cells[9]) * qtd;         // Pr.Venda Líq (unit) × qtd
-        const custoEpLine = br(cells[6]) * qtd;     // Custo Época (unit) × qtd  → base da margem do ERP
-        const cmvLine = br(cells[7]);               // CMV Total (já total)
-        const prTabLine = br(cells[8]) * qtd;       // Pr.Tabela (unit) × qtd
-        if (!prod[cod]) prod[cod] = { cod, desc: cells[1], ref: cells[2], un: cells[3], marca: grupoAtual || "", qtd: 0, custoEpoca: 0, cmv: 0, fat: 0, prTabela: 0, custoUnitLast: cells[6] };
+        const qtd = br(cells[col.qtd]);
+        // ⚠️ DEVOLUÇÃO vem com qtd NEGATIVA **e** preço líquido NEGATIVO: qtd×preço daria positivo
+        // e a devolução SOMARIA em vez de abater. O sinal vem só da quantidade.
+        const fatLine = Math.abs(br(cells[col.liq])) * qtd;   // Pr.Venda Líq (unit) × qtd
+        const custoEpLine = br(cells[col.custo]) * qtd;       // Custo Época (unit) × qtd  → base da margem do ERP
+        const cmvLine = br(cells[col.cmv]);                   // CMV Total (já total, com sinal)
+        const prTabLine = Math.abs(br(cells[col.tab])) * qtd; // Pr.Tabela (unit) × qtd
+        if (!prod[cod]) prod[cod] = { cod, desc: cells[1], ref: cells[2], un: cells[3], marca: grupoAtual || "", qtd: 0, custoEpoca: 0, cmv: 0, fat: 0, prTabela: 0, custoUnitLast: cells[col.custo] };
         prod[cod].qtd += qtd;
         prod[cod].custoEpoca += custoEpLine;
         prod[cod].cmv += cmvLine;
         prod[cod].fat += fatLine;
         prod[cod].prTabela += prTabLine;
-        prod[cod].custoUnitLast = cells[6];
+        prod[cod].custoUnitLast = cells[col.custo];
         dbg.matched++;
       }
     }
-    return { prodArr: Object.values(prod), grupos, totais, dbg };
+    return { prodArr: Object.values(prod), grupos, totais, dbg, col };
   });
 }
 
@@ -206,12 +227,18 @@ async function main() {
   await ctx.close().catch(() => {});
   if (!raw) { log("coleta falhou 3x"); process.exit(1); }
 
+  if (!raw.col) { log("cabeçalho do relatório não reconhecido — layout mudou; não vou chutar coluna"); process.exit(1); }
   const t = raw.totais || [];
-  // Totais (10 cols): [3]=qtd [4]=custoEpoca [5]=cmvTotal [6]=prTabela [7]=faturamento [8]=markup [9]=margem
+  // A linha Totais segue a MESMA ordem do cabeçalho a partir da quantidade, começando logo após a
+  // célula "Totais": qtd · custoEpoca · cmvTotal · CMV% · prTabela · faturamento(venda líq) · markup…
+  const t0 = t.indexOf("Totais") + 1, c = raw.col;
+  const tv = k => parseBR(t[t0 + (c[k] - c.qtd)]);
   const totais = {
-    qtd: parseBR(t[3]), custoEpoca: parseBR(t[4]), cmvTotal: parseBR(t[5]),
-    prTabela: parseBR(t[6]), faturamento: parseBR(t[7]), markup: parseBR(t[8]), margem: parseBR(t[9]),
+    qtd: tv("qtd"), custoEpoca: tv("custo"), cmvTotal: tv("cmv"),
+    prTabela: tv("tab"), faturamento: tv("liq"), markup: parseBR(t[t0 + (c.liq - c.qtd) + 1]),
   };
+  // margem bruta sobre a venda líquida (mesma conta das linhas); o ERP não traz esse % no Totais
+  totais.margem = totais.faturamento > 0 ? Math.round((totais.faturamento - totais.custoEpoca) / totais.faturamento * 10000) / 100 : 0;
 
   const out = { emp: EMP, loja: EMP_TO_LOJA[EMP], di: DI, df: DF, sintetico: SINT, agrup: AGRUP, custo: CUSTO, totais, _dbg: raw.dbg };
 
@@ -229,13 +256,20 @@ async function main() {
     }));
     const somaFat = out.rows.reduce((s, r) => s + r.faturamento, 0);
     log(`analítico: ${out.rows.length} produtos · somaFat R$${somaFat.toFixed(2)} vs totais R$${totais.faturamento.toFixed(2)} · margem ${totais.margem}%`);
+    // Guarda: a soma das linhas tem que fechar com o Totais do ERP (tolerância = arredondamento do
+    // preço unitário). Se não fecha, o layout mudou de novo — falhar alto em vez de publicar errado.
+    if (totais.faturamento > 0 && Math.abs(somaFat - totais.faturamento) / totais.faturamento > 0.01) {
+      log(`FALHA: soma das linhas diverge ${((somaFat / totais.faturamento - 1) * 100).toFixed(2)}% do Totais do ERP`); process.exit(1);
+    }
   } else {
-    // subtotal por grupo (9 cells): [2]qtd [3]custo [4]cmv [5]prTabela [6]faturamento [7]markup [8]margem
+    // subtotal por grupo: mesma ordem do cabeçalho a partir da qtd, logo após a célula "Total Grupo"
+    const K = raw.col;
     out.marcas = raw.grupos.map(g => {
-      const c = g.cells;
-      const fat = parseBR(c[6]), cmv = parseBR(c[4]), custo = parseBR(c[3]);
+      const c = g.cells, g0 = c.findIndex(x => /^Total\s*Grupo$/i.test(x)) + 1;
+      const gv = k => parseBR(c[g0 + (K[k] - K.qtd)]);
+      const fat = gv("liq"), cmv = gv("cmv"), custo = gv("custo");
       return {
-        marca: g.grupo, qtd: parseBR(c[2]), custo, cmv,
+        marca: g.grupo, qtd: gv("qtd"), custo, cmv,
         faturamento: fat,
         margem: fat > 0 ? Math.round((fat - custo) / fat * 1000) / 10 : 0,
       };
