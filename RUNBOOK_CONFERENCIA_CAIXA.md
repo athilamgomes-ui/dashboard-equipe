@@ -821,3 +821,50 @@ transação com status "Recusada" foi ignorada pelo painel (só entra aprovada/a
 **Fechado (04/09/2026):** o portal tem "Trocar estabelecimento", mas o Athila confirmou que **só a
 L4 usa Azulzinha** — L1, L3 e L5 são InfinitePay e nada mais. Não há movimento de cartão sem
 conferência. Não reabrir isso sem ele dizer que abriu maquininha nova.
+
+## Canal de WhatsApp refeito do zero (13/12/2026)
+
+A Meta recolheu o número de teste e a conta antiga junto; o canal ficou mudo desde ~novembro.
+Reconstruído com um chip dedicado, no portfólio pessoal — o único dos dois que tem usuário de
+sistema. **Todos os IDs (número, conta, app) vivem em `~/.claude/caixa-aviso.json`, fora do repo**,
+e o token no Keychain `whatsapp-amgomes` / conta `token`, sem expiração. Este arquivo é público:
+nunca escrever IDs, número ou token aqui.
+
+### ⚠️ A armadilha que custou meia hora: asset_id ≠ ID da conta da Cloud API
+
+A tela **Configurações → Contas do WhatsApp** do Business Suite traz na URL
+`selected_asset_id=…&selected_asset_type=whatsapp-business-account`. Esse número **NÃO é a conta da
+Cloud API** — é o invólucro do portfólio. Usá-lo devolve
+`error_subcode 2388339 "This API is not supported for this WhatsApp Business Account"` em
+`/message_templates`, e `code 100 / subcode 33 "does not exist"` no nó da conta. Os dois erros
+parecem token errado e mandam depurar o lado errado.
+
+**O ID certo sai do Gerenciador do WhatsApp**, não das Configurações:
+`business.facebook.com/wa/manage/message-templates/?business_id=…` → a URL já resolvida traz o
+`asset_id` verdadeiro. Confere com `GET /<conta>?fields=id,name,account_review_status` (200) e
+`/phone_numbers`, que tem que listar o número.
+
+### Ordem obrigatória de montagem (cada etapa destrava a seguinte)
+
+1. **Dados cadastrais do portfólio** (razão social, endereço, telefone, site) — sem isso a criação
+   morre com `#2655102 … não cumpriu os requisitos da política do WhatsApp`.
+2. Criar a conta do WhatsApp + verificar o número por SMS.
+3. **Um app dentro do portfólio.** App de fora não entra ("Como esse app não é seu"); criar um novo.
+   Sem app no portfólio, o botão "Gerar token" fica cinza.
+4. Atribuir ao usuário de sistema **os dois ativos**: o app E a conta do WhatsApp, controle total.
+   Só a conta não basta — sem o app, o passo de permissões diz "Nenhuma permissão disponível".
+5. Gerar o token **pelo Business Suite** (Usuários do sistema → Gerar token). O botão equivalente
+   dentro do painel de apps exige confirmação por SMS **e e-mail**, e o e-mail pode não chegar.
+
+### Como conferir que o token gravado é o novo (sem expor o valor)
+
+`GET /v21.0/debug_token?input_token=<tok>&access_token=<tok>` devolve `application` e `issued_at`.
+Em 13/12 o Keychain ainda tinha o token do app antigo, emitido 130 dias antes: a gravação com
+`$(pbpaste)` havia falhado em silêncio e tudo parecia erro de permissão da Meta.
+**Sempre conferir `application` + `issued_at` depois de regravar**, em vez de supor que gravou.
+
+### Texto livre só chega dentro da janela de 24h
+
+Fora dela a Meta aceita a chamada, devolve id de mensagem e descarta em silêncio — "aceito" não é
+"entregue". A janela só abre quando o Athila escreve para o número. É por isso que a rotina diária
+depende de template aprovado, e não de texto livre.
