@@ -76,9 +76,9 @@ const SUPABASE_URL = "https://valhewbvjwdkkvuejrxa.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhbGhld2J2andka2t2dWVqcnhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MzEwMTgsImV4cCI6MjA5NzMwNzAxOH0.DhQaFpQ1Ca-W8Od6jl3KatGai_shXOoc14Fqk7P3lK4";
 
 const log = m => process.stderr.write(`[precos] ${m}\n`);
-const EMPRESAS = [1, 3, 4, 10];
-const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
-const LOJA_TO_GROUP = { L1: "ALTAMIRA", L4: "ALTAMIRA", L3: "ITAITUBA", L5: "SANTAREM" };
+const EMPRESAS = [1, 3, 4, 10, 12];
+const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };
+const LOJA_TO_GROUP = { L1: "ALTAMIRA", L4: "ALTAMIRA", L3: "ITAITUBA", L5: "SANTAREM", L6: "ALTAMIRA" };
 const MARCA_ALIAS = { GAMA: ["BRASITECH"] }; // pedido marca → marcas de NF equivalentes (fornecedor fatura com outro nome)
 const URL_NFE = "https://linx.microvix.com.br/gestor_web/produtos/entrada_nfe/index.html";
 const HOJE = new Date();
@@ -508,7 +508,7 @@ async function gotoRetry(page, url, { tentativas = 3, timeout = 45000 } = {}) {
     };
 
     const cutoff = new Date(HOJE.getTime() - CUTOFF_DIAS * 86400000);
-    const lojas = { L1: [], L3: [], L4: [], L5: [] };
+    const lojas = { L1: [], L3: [], L4: [], L5: [], L6: [] };
     let totItens = 0;
     for (const E of EMPRESAS) {
       const loja = EMP_TO_LOJA[E];
