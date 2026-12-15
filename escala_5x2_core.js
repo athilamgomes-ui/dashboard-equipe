@@ -80,6 +80,15 @@
    *  opts: { fechados:Set<iso>, trocas:[{a,b}] }  → {tipo, folga:{id:dia}, cel:{id:[6 células]}, presentes:[6], fechaH:[6]} */
   /* sábado de folga da caixa: "ult" = último sábado do mês (Marines), "pen" = penúltimo (Bia). Dezembro fica de fora (mês de maior movimento); vale a partir de janeiro/2027. */
   const sabMes = (sat) => { if (sat < "2027-01-01" || sat.slice(5, 7) === "12") return null; const m = sat.slice(5, 7); return addDias(sat, 7).slice(5, 7) !== m ? "ult" : addDias(sat, 14).slice(5, 7) !== m ? "pen" : null; };
+  // 15/12/2026 (Athila): de janeiro/2027 em diante a folga de sábado é por FORÇA — a vendedora mais forte folga no sábado mais fraco do mês, contado do FIM do mês (1 = último). Base: painel de premiação, mai–nov/2026 (venda por dia de cada semana).
+  // L1: último Rayra, penúltimo Bárbara, antepenúltimo Tatiane (nunca com a folga de uma caixa), 4º de trás p/ frente Sofia (fev em diante, Ronald). L4: penúltimo Bruna, último Debora, antepenúltimo Helen. Cada uma folga 1 sábado por mês; nos primeiros sábados (os mais fortes) ninguém folga.
+  const SAB_FORCA = { L1: { 1: "V0", 2: "V1", 3: "G", 4: "V2" }, L4: { 1: "V1", 2: "V0", 3: "V4" } };
+  // Novembro é o contrário (2026: a 2ª metade vendeu mais): contado do COMEÇO do mês. Evidência de um ano só — rever com nov/2027.
+  const SAB_FORCA_NOV = { L1: { 1: "G", 2: "V0", 3: "V1", 4: "V2" }, L4: { 1: "V0", 2: "V1", 4: "V4" } };
+  const SAB_FORCA_SEM = { "2027-01-04": { L1: "V0" /* Ronald (cobre a Rayra em janeiro): é novo, folga num sábado forte; a Sofia já folgou em 02/01 */ }, "2027-01-11": { L4: null /* a Helen já folgou em 02/01 */ }, "2027-01-25": { L1: null /* vez da Rayra, que está de férias */ } };
+  const sabForca = (loja, isoSeg) => { if (!SAB_FORCA[loja] || isoSeg < "2027-01-04") return undefined; const sat = addDias(isoSeg, 5), m = sat.slice(5, 7); if (m === "12") return undefined; /* dezembro é de movimento crescente: segue o rodízio comum até ser revisto */
+    const ex = SAB_FORCA_SEM[isoSeg]; if (ex && ex[loja] !== undefined) return ex[loja]; const nov = m === "11"; let k = 1; while (addDias(sat, (nov ? -7 : 7) * k).slice(5, 7) === m) k++; const id = (nov ? SAB_FORCA_NOV : SAB_FORCA)[loja][k] || null, fer = (x) => (FERIAS[loja] || []).some((f) => f.id === x && sat >= f.de && sat <= f.ate);
+    return id && (fer(id) || (loja === "L1" && id === "G" && fer("C"))) ? null : id; };
   function semanaAntiga(loja, isoSeg, opts) { // vendedora que ainda não entrou (cfg.entra) fica fora do motor antigo; as linhas dela saem vazias (null)
     const r = semanaAntiga0(loja, isoSeg, opts); ordemBase(LOJAS[loja]).forEach((id) => { if (!r.cel[id]) r.cel[id] = Array(6).fill(null); }); return r; }
   function semanaAntiga0(loja, isoSeg, opts) {
@@ -102,7 +111,8 @@
       folga.C = cfg.cOff;
       if (cfg.cSabMes && (tipo === "norm" || tipo === "fer") && sabMes(addDias(isoSeg, 5)) === cfg.cSabMes && !(FERIAS[loja] || []).some((f) => f.id === "G" && addDias(isoSeg, 5) >= f.de && addDias(isoSeg, 5) <= f.ate)) folga.C = 5; /* 14/12 (Athila): uma vez por mês a caixa folga o sábado (semana de menos movimento) e trabalha o dia fixo dela */
       const sab = new Set(), sv = (cfg.sabV || cfg.V.map((_, i) => i)).map((i) => "V" + i), lista = (cfg.gSabRod ? ["G"] : []).concat(sv); if (tipo === "norm" || tipo === "fer") for (let j = 0; j < cfg.nSab; j++) sab.add(lista[(((nSem * cfg.nSab + j) % lista.length) + lista.length) % lista.length]);
-      if (cfg.gSabRod && sab.size === 1) { /* Tatiane nunca folga o sábado em que uma caixa folga (penúltimo e último do mês): troca a vez com a semana vizinha */ const pk = (n) => lista[((n % lista.length) + lista.length) % lista.length], blk = (n) => !!sabMes(addDias(CICLO0, 7 * n + 5)), par = (n) => (blk(n + 1) ? n - 1 : n + 1); let p = pk(nSem);
+      const sf = sabForca(loja, isoSeg); if (sf !== undefined && (tipo === "norm" || tipo === "fer")) { sab.clear(); if (sf) sab.add(sf); }
+      if (sf === undefined && cfg.gSabRod && sab.size === 1) { /* Tatiane nunca folga o sábado em que uma caixa folga (penúltimo e último do mês): troca a vez com a semana vizinha */ const pk = (n) => lista[((n % lista.length) + lista.length) % lista.length], blk = (n) => !!sabMes(addDias(CICLO0, 7 * n + 5)), par = (n) => (blk(n + 1) ? n - 1 : n + 1); let p = pk(nSem);
         if (blk(nSem) && p === "G") p = pk(par(nSem)); else if ([nSem - 1, nSem + 1].some((m) => blk(m) && pk(m) === "G" && par(m) === nSem)) p = "G"; sab.clear(); sab.add(p); }
       folga.G = sab.has("G") ? 5 : cfg.gOff;
       cfg.V.forEach((_, i) => { const id = "V" + i; let f = (cfg.vOffDe && isoSeg >= cfg.vOffDe.de ? cfg.vOffDe.v : cfg.vOff)[i];
