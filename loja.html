@@ -1076,7 +1076,7 @@ function isDesligada(nome) { return (VENDEDORAS_META[nome]?.status) === 'desliga
 // do cron (formato 'DD/MM/AAAA HH:MM'). O JS só LÊ esse valor pra exibir e
 // calcular "dado velho" — NUNCA sobrescrever com new Date() (bug do timestamp
 // mentiroso: a hora exibida tem que ser a da coleta real, não a do page-load).
-const DADOS_COLETADO_EM = '15/12/2026 12:08';
+const DADOS_COLETADO_EM = '15/12/2026 12:17';
 
 // MOCK DATA — substituir depois pelo carregamento de dados_premiacao.json gerado pelo agente
 // Atualizado pra Jun/2026 S1 em 01/06/2026 (dados parciais 01/06 — segunda; ontem=sáb 30/05)
@@ -1191,15 +1191,15 @@ const DADOS_LOJA = {
     nome_loja: 'MissBeleza Santarém',
     meta_mensal: 135000,
     meta_semana: 36142,
-    vendido_semana: 2699,
-    vendido_mes: 33870,
+    vendido_semana: 2825,
+    vendido_mes: 33996,
     posicao_loja: 4, // 1-4
     ma_pct_loja_sem: 9.1,
     ma_pct_loja_mes: 16.6,
     semana_atual: 'S3',
     semana_label: 'Semana 14 a 19/12',
     vendedoras: {
-      'Rayssa':   {sem:385, mes:14424, ma_sem:0, ma_mes:14.5, melhorias:[
+      'Rayssa':   {sem:511, mes:14550, ma_sem:0, ma_mes:14.5, melhorias:[
         'Você lidera Santarém com R$14.021 acumulados - merecido. Foco agora: manter o ritmo. Tenta vender pelo menos R$1.500 por semana - assim você não cai do topo.',
         'Você converte bem e fecha bem. Quando Joyce ou Karina (que está aprendendo) perguntarem como você aborda o cliente, conte. Quando todo mundo da loja vende bem, o prêmio sobe pra todas (loja em 30% Marcas A leva bônus extra).'
       ]},
@@ -1674,13 +1674,13 @@ const VENDAS_HIST = {
     vendas: {
       S1:{Rayssa:6507,Rosiene:1905,Mikaelly:4636},
       S2:{Rayssa:7532,Rosiene:4193,Mikaelly:6398},
-      S3:{Rosiene:1176,Mikaelly:1138,Rayssa:385},
+      S3:{Rosiene:1176,Mikaelly:1138,Rayssa:511},
       S4:{Outros:4554,Rayssa:4513,Rosiene:3206},
       S5:{Outros:544,Rosiene:119},
     },
     marcasA_loja: {S1:15.3,S2:18.7,S3:9.1,S4:15.4,S5:0},
     ontem: {data:'14/12/2026', dia_semana:'segunda', vendas:{Rosiene:1116,Mikaelly:948}},
-    hoje: {data:'15/12/2026', dia_semana:'terça', vendas:{Rosiene:60,Mikaelly:190,Rayssa:385}},
+    hoje: {data:'15/12/2026', dia_semana:'terça', vendas:{Rosiene:60,Mikaelly:190,Rayssa:511}},
   },
   L6: {
     semanas: [{id:'S1', meta:0},{id:'S2', meta:0},{id:'S3', meta:25380},{id:'S4', meta:23740},{id:'S5', meta:13081}],
