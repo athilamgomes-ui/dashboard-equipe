@@ -1,4 +1,27 @@
 {
   "_leiame": "NFs FIXADAS no dashboard de precificação para revisão (ex. reajuste de margem de marca cuja última compra é antiga). O coletor força estas NFs na tela ignorando o gatilho de entrada recente, e abre a janela de busca p/ alcançá-las. REVERSÍVEL: esvazie \"pins\" (ou apague o arquivo) p/ voltar ao normal. Chave OU loja+numero identificam a NF. Ver RUNBOOK_PRECIFICACAO + mecanismo em coleta_precificacao.mjs (const PINS).",
-  "pins": []
+  "pins": [
+    {
+      "loja": "L1",
+      "numero": 53,
+      "chave": "32261134167246000174550010000000531473306423",
+      "_nota": "Palloma Broquini (CNPJ 34167246000174, forn ERP 4318 — Natum+Hair Extrattus) / L1 Altamira, emissao 05/11/2026, CFOP 6101, 92 itens. Pinada 11/12/2026 a pedido do Athila p/ reprecificar. Remover quando aplicar os precos."
+    },
+    {
+      "loja": "L4",
+      "numero": 58,
+      "chave": "32261134167246000174550010000000581124220341",
+      "_nota": "Palloma Broquini (CNPJ 34167246000174, forn ERP 4318 — Natum+Hair Extrattus) / L4 Altamira, emissao 06/11/2026, CFOP 6101, 117 itens. Pinada 11/12/2026 a pedido do Athila p/ reprecificar. Remover quando aplicar os precos."
+    },
+    {
+      "loja": "L5",
+      "numero": 15321,
+      "_nota": "LM Joao Pessoa (Vizzela) / L5 Santarem, emissao 29/09/2026, lancada. Pinada 15/12/2026 a pedido do Athila p/ precificar Vizzela de Santarem (fora da janela de 3 dias). Remover quando aplicar os precos."
+    },
+    {
+      "loja": "L5",
+      "numero": 15322,
+      "_nota": "LM Joao Pessoa (Vizzela) / L5 Santarem, emissao 29/09/2026, lancada. Pinada 15/12/2026 a pedido do Athila p/ precificar Vizzela de Santarem. Remover quando aplicar os precos."
+    }
+  ]
 }
