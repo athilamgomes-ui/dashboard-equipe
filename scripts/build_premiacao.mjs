@@ -57,7 +57,7 @@ const AVAL_JSON = join(REPO, "avaliacoes_premiacao.json");
 const RESUMO_FILE = "/tmp/premiacao_build_resumo.txt";
 const WARNS_FILE = "/tmp/premiacao_build_warns.txt";
 
-const LOJAS = ["L1", "L3", "L4", "L5"];
+const LOJAS = ["L1", "L3", "L4", "L5", "L6"];
 const log = (...a) => console.error("[build-premiacao]", ...a);
 const die = (msg, code = 1) => { log("ERRO:", msg); process.exit(code); };
 

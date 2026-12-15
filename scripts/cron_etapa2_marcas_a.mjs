@@ -32,8 +32,8 @@ const PROFILE_DIR = join(homedir(), ".claude", "microvix-profile");
 const URL_RELATORIO =
   "https://linx.microvix.com.br/gestor_web/faturamento/relatorio_prod_vendidos.asp?ajusteMenu=S";
 
-const EMPRESAS = [1, 3, 4, 10];
-const LOJA_POR_EMPRESA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
+const EMPRESAS = [1, 3, 4, 10, 12];
+const LOJA_POR_EMPRESA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };
 
 function logErr(msg) {
   process.stderr.write(`[cron_etapa2] ${msg}\n`);

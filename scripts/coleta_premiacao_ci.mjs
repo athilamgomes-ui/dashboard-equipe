@@ -91,7 +91,7 @@ function main() {
     const c8raw = execFileSync("node", [join(__dirname, "coleta_cliente8.mjs"), JSON.stringify(semanas), "8"],
       { encoding: "utf8", maxBuffer: 50 * 1024 * 1024, stdio: ["ignore", "pipe", "inherit"] });
     const c8 = JSON.parse(c8raw);
-    for (const L of ["L1", "L3", "L4", "L5"]) {
+    for (const L of ["L1", "L3", "L4", "L5", "L6"]) {
       for (const s of semanas) {
         const v = c8[L]?.[s.id]?.valor || 0;
         if (!v) continue;
@@ -114,7 +114,7 @@ function main() {
 
   // ── Etapa 2: % Marcas A da semana corrente (totais da Etapa 1) ──
   const totais = {};
-  for (const L of ["L1","L3","L4","L5"]) {
+  for (const L of ["L1","L3","L4","L5","L6"]) {
     totais[L] = {};
     totais[L][semAtual] = Math.round(Object.values(e1[L][semAtual]||{}).reduce((a,v)=>a+(v||0),0));
   }
@@ -139,8 +139,8 @@ function main() {
   };
 
   // Sanity: cada loja precisa ter pelo menos algum dado na semana corrente
-  const vazias = ["L1","L3","L4","L5"].filter(L => !Object.keys(e1[L][semAtual]||{}).length);
-  if (vazias.length === 4) {
+  const vazias = ["L1","L3","L4","L5","L6"].filter(L => !Object.keys(e1[L][semAtual]||{}).length);
+  if (vazias.length === 5) {
     log("TODAS as lojas vazias — coleta provavelmente falhou. NÃO sobrescreve o JSON.");
     process.exit(1);
   }

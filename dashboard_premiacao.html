@@ -248,7 +248,9 @@ const LOJAS_BASE = {
   L4: { nome:'MissBeleza Altamira', cor:'#7c5cfc',
         vendedoras:['Tanaia','Josilene','Bruna F.','Débora','Ronald','Helen'] },
   L5: { nome:'MissBeleza Santarém', cor:'#ef4444',
-        vendedoras:['Rayssa','Rosiene','Laiany','Mikaelly'] },
+        vendedoras:['Rayssa','Rosiene','Mikaelly'] },
+  L6: { nome:'MissBeleza Express', cor:'#38bdf8',
+        vendedoras:['Joyce','Karina','Laiany','Davi'] },
 };
 
 // ─── DADOS ──────────────────────────────────────────────────────────────────
@@ -913,7 +915,7 @@ const DADOS = {
       vendas: {
         S1:{Tatiane:14888,Rayra:9979,Sofia:9923,Bárbara:9225},
         S2:{Tatiane:20244,Rayra:14558,Sofia:7395,Bárbara:13791},
-        S3:{Tatiane:3253,Rayra:2831,Sofia:1978,Bárbara:175},
+        S3:{Tatiane:3253,Rayra:2889,Sofia:1978,Bárbara:175},
       }, marcasA_loja: {S1:32.7,S2:32.4,S3:37.7}, marcasA_indiv: {Tatiane:39.4,Rayra:31.9,Sofia:29.5,Bárbara:26.2}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
     },
     L3: {
@@ -924,7 +926,7 @@ const DADOS = {
       vendas: {
         S1:{'Ana Mira':3811,Raimunda:3924,Iris:4566,Gisele:4072},
         S2:{Iris:6118,'Ana Mira':6345,Raimunda:5851,Gisele:8540},
-        S3:{'Ana Mira':2802,Raimunda:1150,Iris:792,Gisele:832},
+        S3:{'Ana Mira':2802,Raimunda:1150,Iris:1040,Gisele:832},
       }, marcasA_loja: {S1:18.2,S2:13.6,S3:7.9}, marcasA_indiv: {'Ana Mira':17.5,Raimunda:11.8,Iris:12.4,Gisele:15.7}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
     },
     L4: {
@@ -935,7 +937,7 @@ const DADOS = {
       vendas: {
         S1:{Josilene:6497,'Bruna F.':11934,Débora:5554,Ronald:4771,Helen:4281},
         S2:{Outros:40,'Bruna F.':16597,Josilene:8698,Débora:7617,Ronald:7857,Helen:7123},
-        S3:{Outros:7,Josilene:2165,'Bruna F.':3617,Ronald:1284,Helen:1667,Débora:499},
+        S3:{Outros:7,Josilene:2191,'Bruna F.':3726,Ronald:1284,Helen:1667,Débora:499},
       }, marcasA_loja: {S1:25.7,S2:23.4,S3:44.3}, marcasA_indiv: {Josilene:27.1,'Bruna F.':25.1,Débora:22.9,Ronald:31.9,Helen:26.4}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
     },
     L5: {
@@ -948,6 +950,17 @@ const DADOS = {
         S2:{Rayssa:7532,Rosiene:4193,Mikaelly:6398},
         S3:{Rosiene:1176,Mikaelly:1138,Rayssa:385},
       }, marcasA_loja: {S1:15.3,S2:18.7,S3:9.1}, marcasA_indiv: {Rayssa:14.5,Rosiene:24.9,Mikaelly:14.2}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
+    },
+    L6: {
+      meta_mensal: 80000,
+      semanas: [
+        {id:'S1', label:'Semana 1', periodo:'01/12–05/12', meta:0, base:0},{id:'S2', label:'Semana 2', periodo:'07/12–12/12', meta:0, base:0},{id:'S3', label:'Semana 3', periodo:'14/12–19/12', meta:25380, base:25380},{id:'S4', label:'Semana 4', periodo:'21/12–26/12', meta:23740, base:23740},{id:'S5', label:'Semana 5', periodo:'28/12–31/12', meta:13081, base:13081},
+      ],
+      vendas: {
+        S1:{Joyce:2206,Karina:1921,Laiany:3162},
+        S2:{Joyce:4411,Karina:1199,Laiany:4900},
+        S3:{Outros:41,Joyce:829,Karina:561,Laiany:941},
+      }, marcasA_loja: {S1:0,S2:0,S3:0}, marcasA_indiv: {}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
     },
   },
 };
@@ -977,10 +990,11 @@ const VENDEDORAS_META = {
   'Helen':    {loja:'L4', badges:['nova']},  // entrou nov/2026 (cód 174), sem meta individual este mês
   'Rayssa':   {loja:'L5', badges:[]},
   'Rosiene':  {loja:'L5', badges:['gerente']},
-  'Laiany':   {loja:'L5', badges:['nova']},  // entrou L5 nov/2026 (Miss Beleza Santarém)
+  'Laiany':   {loja:'L6', badges:['nova']},  // L5→L6 Express em 15/12/2026
   'Mikaelly': {loja:'L5', badges:['nova']},  // entrou L5 nov/2026 (Miss Beleza Santarém)
-  'Joyce':    {loja:'L5', badges:[], status:'desligada', desde:'2026-12-01'},  // → Miss Beleza Express
-  'Karina':   {loja:'L5', badges:[], status:'desligada', desde:'2026-12-01'},  // → Miss Beleza Express
+  'Joyce':    {loja:'L6', badges:[]},  // L5→Express 01/12/2026, entrou na premiação 15/12
+  'Karina':   {loja:'L6', badges:['gerente']},  // L5→Express 01/12/2026; gerente da L6
+  'Davi':     {loja:'L6', badges:['caixa']},  // caixa da Express — conta no total, fora do pool, sem prêmio
   // Desligada: fora do roster ativo (LOJAS_BASE), mas preservada aqui pra
   // integridade do histórico — prêmios congelados em HISTORICO_PREMIOS.
   'Elianna':  {loja:'L4', badges:[], status:'desligada', desde:'2026-06-23'},

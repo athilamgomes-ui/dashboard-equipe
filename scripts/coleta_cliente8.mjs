@@ -26,7 +26,7 @@ import { garantirSessao } from "./microvix_auth.mjs";
 
 const PROFILE_DIR = join(homedir(), ".claude", "microvix-profile");
 const URL = "https://linx.microvix.com.br/gestor_web/faturamento/relatorio_ranking.asp";
-const EMP_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
+const EMP_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };
 const log = (m) => process.stderr.write(`[cliente8] ${m}\n`);
 
 const semanas = JSON.parse(process.argv[2] || "[]");
@@ -71,7 +71,7 @@ async function rankingCliente(emp, di, df) {
 }
 
 const out = { _cliente: COD };
-for (const emp of [1, 3, 4, 10]) {
+for (const emp of [1, 3, 4, 10, 12]) {
   const loja = EMP_LOJA[emp];
   out[loja] = {};
   for (const s of semanas) {

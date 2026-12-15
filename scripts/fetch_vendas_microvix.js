@@ -18,8 +18,8 @@
  * Estrutura idêntica ao `DADOS['<YYYY-MM>'].Lx.vendas[Sx]` esperado pelo painel.
  */
 
-const LOJA_POR_EMPRESA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
-const EMPRESAS = [1, 3, 4, 10];
+const LOJA_POR_EMPRESA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };
+const EMPRESAS = [1, 3, 4, 10, 12];
 
 // Vendedoras válidas por loja (filtra vendedores fantasma como VENDEDOR EXTERNO/PADRAO).
 // Comparação é case-insensitive e por substring do primeiro nome.
@@ -32,7 +32,10 @@ const VENDEDORAS = {
   L1: ["Tatiane", "Rayra", "Alcione", "Sofia", "Bárbara"],
   L3: ["Ana Mira", "Raimunda", "Brunna", "Naila", "Iris", "Gisele"],
   L4: ["Tanaia", "Josilene", "Bruna F.", "Rosana", "Débora", "Ronald", "Helen"],
-  L5: ["Rayssa", "Rosiene", "Laiany", "Mikaelly"],
+  L5: ["Rayssa", "Rosiene", "Mikaelly"],
+  // L6 MissBeleza Express (emp 12), entrou na premiação 15/12/2026. Laiany veio da L5;
+  // Joyce+Karina vieram da L5 (saíram de lá em 01/12); Davi é o caixa (fora do pool).
+  L6: ["Joyce", "Karina", "Laiany", "Davi"],
 };
 
 // Remove acentos pra comparação (o ERP às vezes grava nomes sem acento:
@@ -133,8 +136,8 @@ function tokenExpiradoErro() {
  * @returns {Object} { L1: {S1:{nome:R$}, ...}, L3:{...}, L4:{...}, L5:{...} }
  */
 async function fetchVendasMicrovix(semanas) {
-  const out = { L1: {}, L3: {}, L4: {}, L5: {} };
-  for (const loja of ["L1", "L3", "L4", "L5"]) {
+  const out = { L1: {}, L3: {}, L4: {}, L5: {}, L6: {} };
+  for (const loja of ["L1", "L3", "L4", "L5", "L6"]) {
     for (const s of semanas) {
       out[loja][s.id] = {};
       // Campos paralelos com métricas extras (retrocompatibilidade preservada):
