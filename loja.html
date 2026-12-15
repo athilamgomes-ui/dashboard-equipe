@@ -10,7 +10,7 @@
 <script>
 (function(){
   var l = (new URLSearchParams(location.search).get('l') || 'L1').toUpperCase();
-  var validas = ['L1','L3','L4','L5'];
+  var validas = ['L1','L3','L4','L5','L6'];
   if (!validas.includes(l)) l = 'L1';
   // Marca por loja: L1=casa-beleza, demais=miss-beleza
   var brand = l === 'L1' ? 'casa-beleza' : 'miss-beleza';
@@ -33,7 +33,7 @@
   linkIcon.href = 'icons/' + brand + '-192.png';
   document.head.appendChild(linkIcon);
   // Titulo apple
-  var nomes = {L1:'CB Altamira', L3:'MB Itaituba', L4:'MB Altamira', L5:'MB Santarém'};
+  var nomes = {L1:'CB Altamira', L3:'MB Itaituba', L4:'MB Altamira', L5:'MB Santarém', L6:'MB Express'};
   var meta = document.createElement('meta');
   meta.name = 'apple-mobile-web-app-title';
   meta.content = nomes[l] || 'Premiação';
@@ -54,7 +54,7 @@
   --bg:#0f172a; --bg2:#1e293b; --bg3:#334155;
   --text:#f1f5f9; --muted:#94a3b8; --border:#334155;
   --green:#22c55e; --yellow:#eab308; --red:#ef4444; --blue:#3b82f6; --orange:#f97316;
-  --L1:#ffb347; --L3:#00d4aa; --L4:#7c5cfc; --L5:#ef4444;
+  --L1:#ffb347; --L3:#00d4aa; --L4:#7c5cfc; --L5:#ef4444; --L6:#38bdf8;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;min-height:100vh}
@@ -1034,6 +1034,7 @@ const LOJAS_INFO = {
   L3: {nome:'Miss Beleza Itaituba', cor:'#00d4aa', tema:'#00d4aa'},
   L4: {nome:'MissBeleza Altamira', cor:'#7c5cfc', tema:'#7c5cfc'},
   L5: {nome:'MissBeleza Santarém', cor:'#ef4444', tema:'#ef4444'},
+  L6: {nome:'MissBeleza Express', cor:'#38bdf8', tema:'#38bdf8'},
 };
 
 const VENDEDORAS_META = {
