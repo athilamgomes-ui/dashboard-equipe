@@ -915,7 +915,7 @@ const DADOS = {
       vendas: {
         S1:{Tatiane:14888,Rayra:9979,Sofia:9923,Bárbara:9225},
         S2:{Tatiane:20244,Rayra:14558,Sofia:7395,Bárbara:13791},
-        S3:{Tatiane:3253,Rayra:2889,Sofia:1978,Bárbara:175},
+        S3:{Tatiane:3253,Rayra:2889,Sofia:2105,Bárbara:175},
       }, marcasA_loja: {S1:32.7,S2:32.4,S3:37.7}, marcasA_indiv: {Tatiane:39.4,Rayra:31.9,Sofia:29.5,Bárbara:26.2}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
     },
     L3: {
@@ -926,7 +926,7 @@ const DADOS = {
       vendas: {
         S1:{'Ana Mira':3811,Raimunda:3924,Iris:4566,Gisele:4072},
         S2:{Iris:6118,'Ana Mira':6345,Raimunda:5851,Gisele:8540},
-        S3:{'Ana Mira':2802,Raimunda:1150,Iris:1040,Gisele:832},
+        S3:{'Ana Mira':2842,Raimunda:1150,Iris:1040,Gisele:832},
       }, marcasA_loja: {S1:18.2,S2:13.6,S3:7.9}, marcasA_indiv: {'Ana Mira':17.5,Raimunda:11.8,Iris:12.4,Gisele:15.7}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
     },
     L4: {
@@ -937,7 +937,7 @@ const DADOS = {
       vendas: {
         S1:{Josilene:6497,'Bruna F.':11934,Débora:5554,Ronald:4771,Helen:4281},
         S2:{Outros:40,'Bruna F.':16597,Josilene:8698,Débora:7617,Ronald:7857,Helen:7123},
-        S3:{Outros:7,Josilene:2191,'Bruna F.':3726,Ronald:1284,Helen:1667,Débora:499},
+        S3:{Outros:7,Josilene:2281,'Bruna F.':3726,Ronald:1284,Helen:1667,Débora:499},
       }, marcasA_loja: {S1:25.7,S2:23.4,S3:44.3}, marcasA_indiv: {Josilene:27.1,'Bruna F.':25.1,Débora:22.9,Ronald:31.9,Helen:26.4}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
     },
     L5: {
@@ -3406,7 +3406,7 @@ function renderSemCard(mesKey, lojaKey, ld, semId, semAtual) {
     <div class="sem-per">${sem.periodo}${sem.parcial?` · <em style="color:var(--blue);font-style:normal">${sem.parcial}</em>`:''}${isFuture?' · sem dados':''}</div>
     <div class="sem-nums">
       <div class="num-blk">
-        <label>Meta loja${metaFoiAjustada?` <span title="Meta ajustada por você em ${(decisao.em||'').slice(0,10)} (${decisao.tipo==='custom'?'manual':'distribuição sugerida'}). Pra resetar e voltar pra meta original, clique no botão abaixo." style="background:rgba(99,102,241,.2);color:#9d8aff;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:600;margin-left:4px;cursor:help">✏️ ajustada</span>`:''}</label>
+        <label>Meta loja${metaFoiAjustada?` <span title="Meta ajustada por você em ${(decisao?.em||'').slice(0,10)} (${decisao?.tipo==='custom'?'manual':'distribuição sugerida'}). Pra resetar e voltar pra meta original, clique no botão abaixo." style="background:rgba(99,102,241,.2);color:#9d8aff;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:600;margin-left:4px;cursor:help">✏️ ajustada</span>`:''}</label>
         <div class="v">${fR(sem.meta)}</div>
       </div>
       <div class="num-blk"><label>Real${isCurrent?' (parcial)':''}</label>

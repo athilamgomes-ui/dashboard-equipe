@@ -1076,7 +1076,7 @@ function isDesligada(nome) { return (VENDEDORAS_META[nome]?.status) === 'desliga
 // do cron (formato 'DD/MM/AAAA HH:MM'). O JS só LÊ esse valor pra exibir e
 // calcular "dado velho" — NUNCA sobrescrever com new Date() (bug do timestamp
 // mentiroso: a hora exibida tem que ser a da coleta real, não a do page-load).
-const DADOS_COLETADO_EM = '15/12/2026 12:01';
+const DADOS_COLETADO_EM = '15/12/2026 12:08';
 
 // MOCK DATA — substituir depois pelo carregamento de dados_premiacao.json gerado pelo agente
 // Atualizado pra Jun/2026 S1 em 01/06/2026 (dados parciais 01/06 — segunda; ontem=sáb 30/05)
@@ -1085,8 +1085,8 @@ const DADOS_LOJA = {
     nome_loja: 'Casa da Beleza Altamira',
     meta_mensal: 250000,
     meta_semana: 57729,
-    vendido_semana: 8295,
-    vendido_mes: 108298,
+    vendido_semana: 8422,
+    vendido_mes: 108425,
     posicao_loja: 1, // 1-4
     ma_pct_loja_sem: 37.7,
     ma_pct_loja_mes: 32.9,
@@ -1105,7 +1105,7 @@ const DADOS_LOJA = {
         'Bem-vinda à equipe! Como você está chegando agora, foque essa primeira semana em aprender as Marcas A da loja (Truss, Marco Boni, Itallian). Saber o que cada uma faz vai te dar confiança pra oferecer pro cliente.',
         'Pareie com a Tatiane (gerente) ou a Rayra (top de vendas) por 2 dias - observe como elas abordam o cliente e quais frases usam pra oferecer marca A. Depois aplique nas suas próprias vendas.'
       ]},
-      'Sofia':    {sem:1978, mes:19296, ma_sem:36.7, ma_mes:29.5, melhorias:[
+      'Sofia':    {sem:2105, mes:19423, ma_sem:36.7, ma_mes:29.5, melhorias:[
         'Você é nova e está aprendendo - cresceu 24% na semana passada, parabéns! Próximo passo: quando o cliente estiver olhando um produto, não espere ele decidir sozinho. Diga: "Esse aqui está fazendo sucesso, quer levar?" ou "Se quiser, eu já separo aqui pra você". Frases assim ajudam a fechar a venda.',
         'Seu foco dessa semana: aprender bem as 3 marcas A da loja - Truss, Marco Boni e Itallian. Saber o que cada uma faz e ter pelo menos 1 frase pronta pra oferecer ela. Quando você dominar uma marca, sua confiança sobe e você vende mais.'
       ]},
@@ -1115,15 +1115,15 @@ const DADOS_LOJA = {
     nome_loja: 'Miss Beleza Itaituba',
     meta_mensal: 96000,
     meta_semana: 20213,
-    vendido_semana: 5824,
-    vendido_mes: 49051,
+    vendido_semana: 5864,
+    vendido_mes: 49091,
     posicao_loja: 3, // 1-4
     ma_pct_loja_sem: 7.9,
     ma_pct_loja_mes: 14.5,
     semana_atual: 'S3',
     semana_label: 'Semana 14 a 19/12',
     vendedoras: {
-      'Ana Mira': {sem:2802, mes:12958, ma_sem:6.1, ma_mes:17.5, melhorias:[
+      'Ana Mira': {sem:2842, mes:12998, ma_sem:6.1, ma_mes:17.5, melhorias:[
         'A loja vendeu 39% menos na semana 2 do que na semana 1. Precisamos retomar o ritmo. Olhe os números: o que mudou entre uma semana e outra? Faltou alguma marca importante? Algum dia ficou com pouca gente atendendo?',
         'Como gerente, sua maior ferramenta é a equipe. Conversa rápida individual com cada uma no início da semana: o que ela vai focar? Quanto ela quer vender? Quando cada uma tem uma meta clara, todo mundo bate mais.'
       ]},
@@ -1153,8 +1153,8 @@ const DADOS_LOJA = {
     nome_loja: 'MissBeleza Altamira',
     meta_mensal: 220000,
     meta_semana: 56729,
-    vendido_semana: 9374,
-    vendido_mes: 90343,
+    vendido_semana: 9464,
+    vendido_mes: 90433,
     posicao_loja: 2, // 1-4
     ma_pct_loja_sem: 44.3,
     ma_pct_loja_mes: 26.4,
@@ -1165,7 +1165,7 @@ const DADOS_LOJA = {
         'Foco essa semana é liderar e delegar. Sua equipe vende muito quando você dá clareza do que cada uma precisa fazer. Reserve 10 minutos no início do dia pra alinhar com elas o foco do dia.',
         'Como gerente, dê suporte especial à Rosana (vendedora nova). Pareie ela com Bruna F. (sua top em Marcas A) por 2 dias dessa semana - vai ver Rosana atendendo junto com Bruna, anotando frases que funcionam, depois aplicando sozinha.'
       ]},
-      'Josilene': {sem:2191, mes:17386, ma_sem:44.4, ma_mes:27.1, melhorias:[
+      'Josilene': {sem:2281, mes:17476, ma_sem:44.4, ma_mes:27.1, melhorias:[
         'Você cresceu na semana passada, parabéns! Tem espaço pra subir ainda: você está em 24% de Marcas A. Pra chegar em 30% e destravar o bônus extra de R$50 no prêmio da loja, faça assim: oferece marca A pra cada cliente novo, primeiro.',
         'Estratégia que aumenta tanto vendas quanto Marcas A: combo. Pra cada cliente, ofereça shampoo + condicionador + máscara da mesma marca A. O cliente sai com 3 produtos em vez de 1, e seu ticket sobe.'
       ]},
@@ -1635,39 +1635,39 @@ const VENDAS_HIST = {
     vendas: {
       S1:{Tatiane:14888,Rayra:9979,Sofia:9923,Bárbara:9225},
       S2:{Tatiane:20244,Rayra:14558,Sofia:7395,Bárbara:13791},
-      S3:{Tatiane:3253,Rayra:2889,Sofia:1978,Bárbara:175},
+      S3:{Tatiane:3253,Rayra:2889,Sofia:2105,Bárbara:175},
       S4:{Tatiane:12445,Rayra:12622,Sofia:6292,Bárbara:4491},
       S5:{Tatiane:1062,Sofia:278,Bárbara:354},
     },
     marcasA_loja: {S1:32.7,S2:32.4,S3:37.7,S4:28.8,S5:15.8},
     ontem: {data:'14/12/2026', dia_semana:'segunda', vendas:{Tatiane:3051,Rayra:2328,Sofia:1406}},
-    hoje: {data:'15/12/2026', dia_semana:'terça', vendas:{Tatiane:202,Rayra:561,Sofia:572,Bárbara:175}},
+    hoje: {data:'15/12/2026', dia_semana:'terça', vendas:{Tatiane:202,Rayra:561,Sofia:699,Bárbara:175}},
   },
   L3: {
     semanas: [{id:'S1', meta:17468},{id:'S2', meta:17430},{id:'S3', meta:20213},{id:'S4', meta:18840},{id:'S5', meta:13720}],
     vendas: {
       S1:{'Ana Mira':3811,Raimunda:3924,Iris:4566,Gisele:4072},
       S2:{Iris:6118,'Ana Mira':6345,Raimunda:5851,Gisele:8540},
-      S3:{'Ana Mira':2802,Raimunda:1150,Iris:1040,Gisele:832},
+      S3:{'Ana Mira':2842,Raimunda:1150,Iris:1040,Gisele:832},
       S4:{'Ana Mira':5826,Raimunda:4513,Iris:4186,Gisele:6467},
       S5:{'Ana Mira':112,Raimunda:442,Iris:159,Gisele:188},
     },
     marcasA_loja: {S1:18.2,S2:13.6,S3:7.9,S4:25.2,S5:0},
     ontem: {data:'14/12/2026', dia_semana:'segunda', vendas:{'Ana Mira':1115,Raimunda:1150,Iris:454,Gisele:832}},
-    hoje: {data:'15/12/2026', dia_semana:'terça', vendas:{'Ana Mira':1687,Iris:586}},
+    hoje: {data:'15/12/2026', dia_semana:'terça', vendas:{'Ana Mira':1726,Iris:586}},
   },
   L4: {
     semanas: [{id:'S1', meta:43175},{id:'S2', meta:52708},{id:'S3', meta:56729},{id:'S4', meta:53064},{id:'S5', meta:29238}],
     vendas: {
       S1:{Josilene:6497,'Bruna F.':11934,Débora:5554,Ronald:4771,Helen:4281},
       S2:{Outros:40,'Bruna F.':16597,Josilene:8698,Débora:7617,Ronald:7857,Helen:7123},
-      S3:{Outros:7,Josilene:2191,'Bruna F.':3726,Ronald:1284,Helen:1667,Débora:499},
+      S3:{Outros:7,Josilene:2281,'Bruna F.':3726,Ronald:1284,Helen:1667,Débora:499},
       S4:{Outros:80,Josilene:7916,'Bruna F.':11076,Débora:5482,Ronald:4767,Helen:4003},
       S5:{'Bruna F.':85,Débora:650,Ronald:463,Helen:35},
     },
     marcasA_loja: {S1:25.7,S2:23.4,S3:44.3,S4:25.7,S5:19.4},
     ontem: {data:'14/12/2026', dia_semana:'segunda', vendas:{Josilene:1685,'Bruna F.':2716,Ronald:1222,Helen:1667}},
-    hoje: {data:'15/12/2026', dia_semana:'terça', vendas:{Josilene:505,'Bruna F.':1010,Ronald:63,Débora:499}},
+    hoje: {data:'15/12/2026', dia_semana:'terça', vendas:{Josilene:595,'Bruna F.':1010,Ronald:63,Débora:499}},
   },
   L5: {
     semanas: [{id:'S1', meta:19218},{id:'S2', meta:20328},{id:'S3', meta:36142},{id:'S4', meta:43514},{id:'S5', meta:24173}],
@@ -4873,7 +4873,7 @@ function renderHoje() {
     </div>
 
     <div class="card">
-      <h3>Loja entre as 4</h3>
+      <h3>Loja entre as 5</h3>
       <div class="big" style="color:${ld.posicao_loja===1?'#fbbf24':ld.posicao_loja===2?'#cbd5e1':ld.posicao_loja===3?'#cd7f32':'#94a3b8'}">${ld.posicao_loja}º lugar</div>
       <div class="sub">posição da loja em vendas dessa semana</div>
     </div>
