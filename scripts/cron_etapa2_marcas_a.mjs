@@ -189,11 +189,11 @@ async function main(semanas, totaisLoja) {
     process.exit(1);
   }
 
-  const out = { L1: {}, L3: {}, L4: {}, L5: {} };
+  const out = { L1: {}, L3: {}, L4: {}, L5: {}, L6: {} };
   // R$ em marcas A POR VENDEDOR (nome cru do ERP, ex 'TATIANE', 'RAYRA LUANA
   // SOUZA DOS SANTOS'). O consumidor cruza com as vendas da Etapa 1 (match por
   // primeiro nome, insensível a acento) pra calcular o % individual.
-  out._indivRS = { L1: {}, L3: {}, L4: {}, L5: {} };
+  out._indivRS = { L1: {}, L3: {}, L4: {}, L5: {}, L6: {} };
   const falhas = [];
 
   for (const empresaId of EMPRESAS) {
