@@ -9,7 +9,7 @@
   --bg:#0f172a; --bg2:#1e293b; --bg3:#334155;
   --text:#f1f5f9; --muted:#94a3b8; --border:#334155;
   --green:#22c55e; --yellow:#eab308; --red:#ef4444; --blue:#3b82f6; --orange:#f97316;
-  --L1:#ffb347; --L3:#00d4aa; --L4:#7c5cfc; --L5:#ef4444;
+  --L1:#ffb347; --L3:#00d4aa; --L4:#7c5cfc; --L5:#ef4444; --L6:#38bdf8;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px}
@@ -26,6 +26,7 @@ select.mes-sel:focus{outline:none;border-color:var(--blue)}
 .tab[data-k="L3"].on{background:rgba(0,212,170,.15);color:var(--L3);border-color:var(--L3)}
 .tab[data-k="L4"].on{background:rgba(124,92,252,.15);color:var(--L4);border-color:var(--L4)}
 .tab[data-k="L5"].on{background:rgba(239,68,68,.15);color:var(--L5);border-color:var(--L5)}
+.tab[data-k="L6"].on{background:rgba(56,189,248,.15);color:var(--L6);border-color:var(--L6)}
 .tab[data-k="anual"].on{background:rgba(59,130,246,.15);color:var(--blue);border-color:var(--blue)}
 /* ── content ── */
 .content{padding:0 24px 40px}
@@ -230,6 +231,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   <div class="tab" data-k="L3" onclick="setTab('L3')">L3 · MB Itaituba</div>
   <div class="tab" data-k="L4" onclick="setTab('L4')">L4 · MB Altamira</div>
   <div class="tab" data-k="L5" onclick="setTab('L5')">L5 · MB Santarém</div>
+  <div class="tab" data-k="L6" onclick="setTab('L6')">L6 · MB Express</div>
   <div class="tab" data-k="anual" onclick="setTab('anual')">Visão Anual</div>
   <div class="tab" data-k="sugestoes" onclick="setTab('sugestoes')">💡 Sugestões e feedbacks</div>
   <div class="tab" data-k="analise" onclick="setTab('analise')">📊 Análise</div>
