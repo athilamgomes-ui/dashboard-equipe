@@ -1729,13 +1729,13 @@ const HIST_MENSAL_VENDAS = {
     L1: {'Tatiane':47236,'Rayra':43676,'Sofia':18080,'Bárbara':25700},
     L3: {'Ana Mira':19716,'Raimunda':15549},
     L4: {'Josilene':28293,'Bruna F.':55735,'Débora':30777},
-    L5: {'Rayssa':17075,'Joyce':15568,'Rosiene':17825,'Karina':19519},
+    L5: {'Rayssa':17547,'Joyce':15914,'Rosiene':18219,'Karina':19889}, // realinhado ao ERP 16/12 (base estava ~2% defasada; R Maura fica em VENDEDOR PADRÃO, fora daqui)
   },
   '2026-10': {
     L1: {'Tatiane':51749,'Sofia':28249,'Bárbara':45698,'Rayra':47147}, // Tatiane +2039 (12/10)
     L3: {'Ana Mira':19046,'Raimunda':15427,'Iris':8947,'Gisele':17268}, // Ana Mira +447, Iris +315 (12/10)
     L4: {'Josilene':31358,'Bruna F.':52658,'Débora':37481}, // Débora +1232 (12/10)
-    L5: {'Rayssa':25406,'Karina':27394,'Rosiene':25507,'Joyce':1432},
+    L5: {'Rayssa':25409,'Karina':27394,'Rosiene':25670,'Joyce':1432}, // Rosiene realinhada ao ERP 16/12
   },
   '2026-11': {
     L1: {'Tatiane':37963,'Rayra':32349,'Bárbara':23263,'Sofia':21480},
@@ -5082,7 +5082,7 @@ function renderGraficoMensalVendedora() {
 
   // Coleta meses anteriores em ordem ASC
   const mesesAnt = Object.keys(HIST_MENSAL_VENDAS).filter(m => m < mesCorrenteKey).sort();
-  const pontos = mesesAnt.map(mk => {
+  let pontos = mesesAnt.map(mk => {
     // Histórico SEGUE A VENDEDORA, não a loja: quem mudou de loja (ex. Joyce/Karina/Laiany L5→L6)
     // mantém os meses anteriores. O nome é chave global única no app, então somar entre as lojas
     // do mês = o total real dela naquele mês (ela só vendeu em uma loja por mês).
@@ -5093,6 +5093,11 @@ function renderGraficoMensalVendedora() {
     const afast = Object.values(AFASTAMENTOS[mk] || {}).some(arr => (arr || []).includes(currentUser));
     return {mes: nomesMes[parseInt(mn,10)-1], ano: ano.slice(2), valor: v, parcial:false, afastada: afast};
   });
+  // Começa no 1º mês em que a vendedora REALMENTE vendeu — não mostra os zeros de antes
+  // de ela entrar (ex. Laiany, que só vendeu a partir de nov). Zeros/afastamentos DEPOIS
+  // da 1ª venda continuam aparecendo (fazem parte da trajetória dela).
+  const primeiraVenda = pontos.findIndex(p => p.valor > 0);
+  pontos = primeiraVenda === -1 ? [] : pontos.slice(primeiraVenda);
   // Mês corrente (parcial)
   pontos.push({
     mes: nomesMes[hoje.getMonth()],
