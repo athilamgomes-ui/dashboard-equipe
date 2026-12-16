@@ -5082,9 +5082,14 @@ function renderGraficoMensalVendedora() {
   // Coleta meses anteriores em ordem ASC
   const mesesAnt = Object.keys(HIST_MENSAL_VENDAS).filter(m => m < mesCorrenteKey).sort();
   const pontos = mesesAnt.map(mk => {
-    const v = (HIST_MENSAL_VENDAS[mk]?.[LOJA_KEY] || {})[currentUser] || 0;
+    // Histórico SEGUE A VENDEDORA, não a loja: quem mudou de loja (ex. Joyce/Karina/Laiany L5→L6)
+    // mantém os meses anteriores. O nome é chave global única no app, então somar entre as lojas
+    // do mês = o total real dela naquele mês (ela só vendeu em uma loja por mês).
+    const mesData = HIST_MENSAL_VENDAS[mk] || {};
+    let v = 0;
+    for (const L in mesData) { const x = mesData[L] ? mesData[L][currentUser] : null; if (x != null) v += x; }
     const [ano, mn] = mk.split('-');
-    const afast = (AFASTAMENTOS[mk]?.[LOJA_KEY] || []).includes(currentUser);
+    const afast = Object.values(AFASTAMENTOS[mk] || {}).some(arr => (arr || []).includes(currentUser));
     return {mes: nomesMes[parseInt(mn,10)-1], ano: ano.slice(2), valor: v, parcial:false, afastada: afast};
   });
   // Mês corrente (parcial)
