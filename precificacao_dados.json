@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-17T12:24:49.030Z",
+  "gerado_em": "2026-12-17T12:39:52.599Z",
   "cutoff_dias": 220,
   "dias_entrada": 3,
   "lojas": {
@@ -15,12 +15,6 @@
         "valor": 5503.3,
         "lancada": true,
         "natureza": "VENDA NORMAL",
-        "marca_candidatas": [
-          "Loreal",
-          "Itallian",
-          "Vizzela",
-          "Medicube"
-        ],
         "itens": [
           {
             "cprod": "0097640",
@@ -28,7 +22,7 @@
             "descricao": "CELIMAX RETINAL SHOT BOOSTER 15ML",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "FOCO DISTRIBUICAO E LOGISTICA LTDA",
+            "marca": "Medicube",
             "valor_bruto": 851.28,
             "desconto": 0,
             "frete": 0,
@@ -42,14 +36,17 @@
             "cst": "200",
             "icms_pct": 4,
             "credito_icms_pct": 0.039998590358049056,
-            "preco_atual": 297.9,
+            "preco_atual": 257.9,
             "cod_erp": "205241",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": null,
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 142.63,
+            "marca_detectada": true,
+            "marca_fonte": "erp"
           },
           {
             "cprod": "0097837",
@@ -57,7 +54,7 @@
             "descricao": "MDCB COLLAGEN TRIPLE CREAM 50ML",
             "qtd": 4,
             "cfop": "6102",
-            "marca": "FOCO DISTRIBUICAO E LOGISTICA LTDA",
+            "marca": "Medicube",
             "valor_bruto": 865.88,
             "desconto": 0,
             "frete": 0,
@@ -71,14 +68,17 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.04000554349332471,
-            "preco_atual": 351.9,
+            "preco_atual": 391.9,
             "cod_erp": "205242",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 216.47,
+            "marca_detectada": true,
+            "marca_fonte": "erp"
           },
           {
             "cprod": "0097322",
@@ -86,7 +86,7 @@
             "descricao": "MDCB DEEP VITA C 70 PADS 150GR",
             "qtd": 4,
             "cfop": "6102",
-            "marca": "FOCO DISTRIBUICAO E LOGISTICA LTDA",
+            "marca": "Medicube",
             "valor_bruto": 936.32,
             "desconto": 0,
             "frete": 0,
@@ -100,14 +100,17 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.03999700956937799,
-            "preco_atual": 380.9,
+            "preco_atual": 423.9,
             "cod_erp": "205243",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "48182000",
             "cest": "2001400",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 234.08,
+            "marca_detectada": true,
+            "marca_fonte": "erp"
           },
           {
             "cprod": "0097403",
@@ -115,7 +118,7 @@
             "descricao": "MDCB KOJIC ACID TUR BRI GEL MASK 4X 28GR",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "FOCO DISTRIBUICAO E LOGISTICA LTDA",
+            "marca": "Medicube",
             "valor_bruto": 925.98,
             "desconto": 0,
             "frete": 0,
@@ -129,14 +132,17 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.04000086394954534,
-            "preco_atual": 264.9,
+            "preco_atual": 279.9,
             "cod_erp": "205244",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "34011110",
             "cest": "2002100",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 154.33,
+            "marca_detectada": true,
+            "marca_fonte": "erp"
           },
           {
             "cprod": "0097330",
@@ -144,7 +150,7 @@
             "descricao": "MDCB KOJIC ACID TUR NIACINAM SERUM 30ML",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "FOCO DISTRIBUICAO E LOGISTICA LTDA",
+            "marca": "Medicube",
             "valor_bruto": 993.36,
             "desconto": 0,
             "frete": 0,
@@ -158,14 +164,17 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.03999557058870903,
-            "preco_atual": 283.9,
+            "preco_atual": 299.9,
             "cod_erp": "205245",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 165.56,
+            "marca_detectada": true,
+            "marca_fonte": "erp"
           },
           {
             "cprod": "0097390",
@@ -173,7 +182,7 @@
             "descricao": "MDCB PDRN PINK COLLGEN GEL MSK 4X 28GR",
             "qtd": 6,
             "cfop": "6102",
-            "marca": "FOCO DISTRIBUICAO E LOGISTICA LTDA",
+            "marca": "Medicube",
             "valor_bruto": 925.98,
             "desconto": 0,
             "frete": 0,
@@ -187,14 +196,17 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.04000086394954534,
-            "preco_atual": 264.9,
+            "preco_atual": 279.9,
             "cod_erp": "205246",
-            "match_tipo": "balanco",
+            "match_tipo": "ean",
             "preco_manual": null,
             "ncm": "33049990",
             "cest": "2001500",
             "st": false,
-            "st_motivo": null
+            "st_motivo": null,
+            "custo_erp": 154.33,
+            "marca_detectada": true,
+            "marca_fonte": "erp"
           }
         ],
         "uf": "TO"
@@ -5686,15 +5698,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.040008449514152944,
-            "preco_atual": 416.9,
+            "preco_atual": 360,
             "cod_erp": "60699",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": "2110300",
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 94.68
+            "st_motivo": null
           },
           {
             "cprod": "2.09.02.001.03",
@@ -5745,15 +5756,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.03999600182773589,
-            "preco_atual": 359.9,
+            "preco_atual": 326.9,
             "cod_erp": "51911",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 210.1
+            "st_motivo": null
           },
           {
             "cprod": "1.09.07.011.03",
@@ -5804,15 +5814,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.039992710189535076,
-            "preco_atual": 600.9,
+            "preco_atual": 592.6,
             "cod_erp": "80156",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 296.3
+            "st_motivo": null
           },
           {
             "cprod": "2.09.06.001.03",
@@ -5834,15 +5843,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.03998926462694579,
-            "preco_atual": 229.9,
+            "preco_atual": 220.94,
             "cod_erp": "204184",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 85.85
+            "st_motivo": null
           },
           {
             "cprod": "1.01.05.011.03",
@@ -5864,15 +5872,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.04000371264154445,
-            "preco_atual": 526.9,
+            "preco_atual": 473.9,
             "cod_erp": "59644",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 258.58
+            "st_motivo": null
           },
           {
             "cprod": "2.03.01.001.03",
@@ -5896,13 +5903,12 @@
             "credito_icms_pct": 0.03999554367201426,
             "preco_atual": 209.9,
             "cod_erp": "204183",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 107.71
+            "st_motivo": null
           },
           {
             "cprod": "2.01.10.010.03",
@@ -5924,15 +5930,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.04000234211983137,
-            "preco_atual": 643.9,
+            "preco_atual": 631.9,
             "cod_erp": "41411",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 281.8
+            "st_motivo": null
           },
           {
             "cprod": "2.01.10.001.03",
@@ -5954,15 +5959,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.039999777253085046,
-            "preco_atual": 640.9,
+            "preco_atual": 438.9,
             "cod_erp": "76901",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 269.36
+            "st_motivo": null
           },
           {
             "cprod": "1.01.10.010.03",
@@ -5984,15 +5988,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.0400037618412503,
-            "preco_atual": 487.9,
+            "preco_atual": 522.56,
             "cod_erp": "80170",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163200",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 233.93
+            "st_motivo": null
           },
           {
             "cprod": "2.02.10.010.01",
@@ -6016,13 +6019,12 @@
             "credito_icms_pct": 0.04000550444287175,
             "preco_atual": 649.9,
             "cod_erp": "204182",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163100",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 305.21
+            "st_motivo": null
           },
           {
             "cprod": "2.02.10.001.01",
@@ -6044,15 +6046,14 @@
             "cst": "100",
             "icms_pct": 4,
             "credito_icms_pct": 0.03999404660656574,
-            "preco_atual": 587.9,
+            "preco_atual": 564.38,
             "cod_erp": "78107",
-            "match_tipo": "ean",
+            "match_tipo": "balanco",
             "preco_manual": null,
             "ncm": "85163100",
             "cest": null,
             "st": false,
-            "st_motivo": null,
-            "custo_erp": 282.19
+            "st_motivo": null
           }
         ],
         "uf": "SC"
@@ -43198,51 +43199,6 @@
           }
         ],
         "uf": "GO"
-      },
-      {
-        "id": 5181,
-        "chave_nfe": "35261119518725000102550010001156301549749553",
-        "numero": "115630",
-        "serie": "1",
-        "fornecedor": "EL BEAUTY COSMETICOS COMERCIO IMPORTACAO E EXPORTACAO LTDA",
-        "cnpj": "19518725000102",
-        "data_emissao": "2026-11-23",
-        "valor": 299.7,
-        "lancada": true,
-        "natureza": "VENDA DE MERCADORIA ADQUIRIDA OU RECEBIDA DE TERCE",
-        "itens": [
-          {
-            "cprod": "FP0306",
-            "ean": "7898639791214",
-            "descricao": "FELPS QUIABO XBTX MASCARA REDUTORA DE VOLUME EM MASSA 300G",
-            "qtd": 9,
-            "cfop": "6102",
-            "marca": "Felps",
-            "valor_bruto": 299.7,
-            "desconto": 0,
-            "frete": 0,
-            "seguro": 0,
-            "outras": 0,
-            "ipi": 0,
-            "icms_st": 0,
-            "fcp_st": 0,
-            "custo_cheio_total": 299.7,
-            "custo_unit_cheio": 33.3,
-            "cst": "000",
-            "icms_pct": 7,
-            "credito_icms_pct": 0,
-            "preco_atual": 69.9,
-            "cod_erp": "56700",
-            "match_tipo": "ean",
-            "preco_manual": null,
-            "ncm": "33059000",
-            "cest": "2002000",
-            "st": true,
-            "st_motivo": "ncm",
-            "custo_erp": 33.3
-          }
-        ],
-        "uf": "SP"
       },
       {
         "id": 5182,
