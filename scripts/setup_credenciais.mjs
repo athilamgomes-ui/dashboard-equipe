@@ -17,7 +17,6 @@
  */
 import { execSync, spawnSync } from "node:child_process";
 import readline from "node:readline";
-import { Writable } from "node:stream";
 import { chromium } from "playwright";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -30,41 +29,82 @@ const PROFILE_DIR = join(homedir(), ".claude", "microvix-profile");
 const URL_HOME = "https://linx.microvix.com.br/v4/home/index.asp";
 const URL_LOGIN = "https://erp.microvix.com.br/";
 
-function ask(question, { mask = false } = {}) {
+// Prompt simples (usuário): o texto vai como argumento de rl.question, então o
+// readline é dono da linha e não a apaga no refresh (bug do Node 26 que escrevia
+// o prompt no stdout ANTES de question("") e sumia com ele).
+function askPlain(question) {
   return new Promise((resolve) => {
-    const muted = new Writable({
-      write(chunk, enc, cb) {
-        if (!mask || muted.muteAfter <= 0) {
-          // Node passa 'buffer' como enc — converte pra default (utf8)
-          if (enc === "buffer" || Buffer.isBuffer(chunk)) {
-            process.stdout.write(chunk);
-          } else {
-            process.stdout.write(chunk, enc);
-          }
-        } else {
-          // Echo asterisks for typed characters
-          const s = Buffer.isBuffer(chunk) ? chunk.toString("utf8") : String(chunk);
-          for (const ch of s) {
-            if (ch === "\n" || ch === "\r") process.stdout.write(ch);
-            else process.stdout.write("*");
-          }
-        }
-        cb();
-      },
-    });
-    muted.muteAfter = 0;
     const rl = readline.createInterface({
       input: process.stdin,
-      output: muted,
+      output: process.stdout,
       terminal: true,
     });
-    process.stdout.write(question);
-    muted.muteAfter = mask ? 1 : 0;
-    rl.question("", (answer) => {
+    rl.question(question, (answer) => {
       rl.close();
       resolve(answer);
     });
   });
+}
+
+// Prompt mascarado (senha): raw-mode char-a-char, ecoando "*". Trata backspace
+// (apaga um "*") e paste com newline (encerra na primeira quebra de linha).
+function askMasked(question) {
+  return new Promise((resolve) => {
+    const stdin = process.stdin;
+    const stdout = process.stdout;
+    stdout.write(question);
+
+    let buf = "";
+    const wasRaw = Boolean(stdin.isRaw);
+    if (stdin.isTTY) stdin.setRawMode(true);
+    stdin.resume();
+    stdin.setEncoding("utf8");
+
+    const cleanup = () => {
+      stdin.removeListener("data", onData);
+      if (stdin.isTTY) stdin.setRawMode(wasRaw);
+      stdin.pause();
+    };
+
+    const onData = (chunk) => {
+      for (const ch of chunk) {
+        if (ch === "\r" || ch === "\n") {
+          cleanup();
+          stdout.write("\n");
+          resolve(buf);
+          return;
+        }
+        if (ch === "\x03") {
+          // Ctrl-C
+          cleanup();
+          stdout.write("\n");
+          process.exit(1);
+        }
+        if (ch === "\x7f" || ch === "\b") {
+          // Backspace / Delete
+          if (buf.length > 0) {
+            buf = buf.slice(0, -1);
+            stdout.write("\b \b");
+          }
+          continue;
+        }
+        if (ch === "\x1b") {
+          // Sequência de escape (setas etc.) — ignora o resto deste chunk
+          break;
+        }
+        if (ch >= " ") {
+          buf += ch;
+          stdout.write("*");
+        }
+      }
+    };
+
+    stdin.on("data", onData);
+  });
+}
+
+function ask(question, { mask = false } = {}) {
+  return mask ? askMasked(question) : askPlain(question);
 }
 
 function saveKeychain(service, value) {
