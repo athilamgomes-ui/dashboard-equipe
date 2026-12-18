@@ -333,7 +333,7 @@
   const FIXOS_ALMOCO = {};
   const ALT = { L1: true, L4: true };
   const R824 = "2026-12-21"; /* 18/12 (Athila; STF de 16/12 + convenção de Altamira): ninguém passa de 8h24 no dia e a semana fecha 42h = 5 dias de 8h24. L1 e L4: dia útil 8h–18h24 com 2h de almoço; sábado 8h–17h24 com 1h. Só os dias de Natal (loja até 20h) ficam 8h–18h / 10h–20h com 1h36 */
-  const R824_L3 = "2026-12-28"; /* Itaituba entra no mesmo modelo de Santarém (8h–18h24, 2h de almoço, sábado 8h–17h24) depois da semana do Natal, que já estava em 8h24 */
+  const R824_L3 = "2026-12-21"; /* Itaituba entra no mesmo modelo de Santarém (8h–18h24, 2h de almoço, sábado 8h–17h24) depois da semana do Natal, que já estava em 8h24 */
   const cfgDe = (loja, iso) => (loja === "L3" && iso >= R824_L3 ? Object.assign({}, LOJAS.L3, { max8: true }) : LOJAS[loja]);
   // Hora do almoço de cada pessoa (Athila, 09/12 à tarde). Minutos desde 0h.
   // L1, terça e quinta (1h): Tatiane (ter) ou Marines (qui) + Bárbara 11h · Rayra 12h · Sofia 13h. Seg/qua/sex (1h30; 2h p/ quem folga no sábado): Marines e Rayra 11h · Sofia 12h · Tatiane 13h;
