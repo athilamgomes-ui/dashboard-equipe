@@ -92,7 +92,7 @@ body{
 .lojas-section{padding:10px 22px 6px;max-width:920px;margin:0 auto;width:100%}
 .section-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:12px}
 .lojas-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (min-width: 640px){.lojas-mini{grid-template-columns:repeat(4,1fr)}}
+@media (min-width: 640px){.lojas-mini{grid-template-columns:repeat(5,1fr)}}
 .loja-mini{
   background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 12px;
   text-decoration:none;text-align:center;color:var(--text);box-shadow:var(--shadow);
@@ -105,6 +105,7 @@ body{
 .loja-mini[data-l="L3"]{--lc:#0891b2}
 .loja-mini[data-l="L4"]{--lc:#dc2626}
 .loja-mini[data-l="L5"]{--lc:#6366f1}
+.loja-mini[data-l="L6"]{--lc:#0d9488}
 .loja-mini-cod{font-size:15px;font-weight:800;margin-bottom:4px;color:var(--lc,var(--accent))}
 .loja-mini-nome{font-size:10.5px;color:var(--muted);line-height:1.35;font-weight:500}
 
@@ -256,7 +257,7 @@ footer .dot{color:var(--accent)}
   <a href="escala_5x2.html" class="card planej">
     <span class="card-icon">🗓️</span>
     <div class="card-title">Escala 5x2</div>
-    <div class="card-desc">Folgas, almoço e horas por semana de cada funcionário nas 4 lojas, com troca de folga e renomeação.</div>
+    <div class="card-desc">Folgas, almoço e horas por semana de cada funcionário nas 5 lojas, com troca de folga e renomeação.</div>
     <div class="card-chips">
       <span class="chip">Folgas</span>
       <span class="chip">Almoço</span>
@@ -297,6 +298,10 @@ footer .dot{color:var(--accent)}
     <a href="loja.html?l=L5&dono=1" class="loja-mini" data-l="L5">
       <div class="loja-mini-cod">L5</div>
       <div class="loja-mini-nome">MissBeleza Santarém</div>
+    </a>
+    <a href="loja.html?l=L6&dono=1" class="loja-mini" data-l="L6">
+      <div class="loja-mini-cod">L6</div>
+      <div class="loja-mini-nome">MissBeleza Express</div>
     </a>
   </div>
 </div>
