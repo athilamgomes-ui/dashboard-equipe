@@ -78,7 +78,9 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const log = m => process.stderr.write(`[precos] ${m}\n`);
 const EMPRESAS = [1, 3, 4, 10, 12];
 const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };
-const LOJA_TO_GROUP = { L1: "ALTAMIRA", L4: "ALTAMIRA", L3: "ITAITUBA", L5: "SANTAREM", L6: "ALTAMIRA" };
+// ⚠️ 25/12/2026: L6 é SANTARÉM e tem grupo PRÓPRIO no planejamento ("EXPRESS"), não ALTAMIRA.
+// (Esta constante hoje não é lida em nenhum ponto do arquivo, mas estava induzindo a erro.)
+const LOJA_TO_GROUP = { L1: "ALTAMIRA", L4: "ALTAMIRA", L3: "ITAITUBA", L5: "SANTAREM", L6: "EXPRESS" };
 const MARCA_ALIAS = { GAMA: ["BRASITECH"] }; // pedido marca → marcas de NF equivalentes (fornecedor fatura com outro nome)
 const URL_NFE = "https://linx.microvix.com.br/gestor_web/produtos/entrada_nfe/index.html";
 const HOJE = new Date();

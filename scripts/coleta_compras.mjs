@@ -29,8 +29,10 @@ const stage = (process.argv[2] || "all").toLowerCase();
 
 const log = m => process.stderr.write(`[compras] ${m}\n`);
 
-const EMPRESAS = [1, 3, 4, 10];
-const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
+// ⚠️ 25/12/2026: emp 12 = L6 MissBeleza Express (SANTARÉM, não Altamira — ver memória
+// l6_express_santarem). Inaugurada 16/11 e ficou fora do dashboard de compras até aqui.
+const EMPRESAS = [1, 3, 4, 10, 12];
+const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };
 
 const URL_SALDO = "https://linx.microvix.com.br/gestor_web/produtos/relatorio_compra_venda_saldo_empresa.asp";
 const URL_NOTAS = "https://linx.microvix.com.br/gestor_web/produtos/relatorio_notas.asp?modulo=estoque";
@@ -323,7 +325,7 @@ async function coletaNotas(page) {
   await page.waitForTimeout(800);
   const baseline = await page.evaluate(() => document.querySelectorAll("table tr").length).catch(() => 0);
 
-  await page.evaluate(({ hoje, ini }) => {
+  await page.evaluate(({ hoje, ini, empresas }) => {
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.checked = v; };
     // Desmarca TODA empresa que a tela oferecer, em vez de uma lista fixa. A lista antiga
     // ([1,3,4,9,10,11]) nasceu antes da emp 12 (MissBeleza Express) existir e não a desmarcava.
@@ -331,7 +333,7 @@ async function coletaNotas(page) {
     // contaminação — mas bastaria o ERP lembrar o estado para a L6 entrar no saldo das outras
     // lojas em silêncio. Derivar do DOM fecha a classe de erro e já cobre a próxima loja.
     document.querySelectorAll('input[id^="empresas_"]').forEach(e => set(e.id, false));
-    [1, 3, 4, 10].forEach(i => set("empresas_" + i, true));
+    empresas.forEach(i => set("empresas_" + i, true));   // inclui a emp 12 (L6)
     document.getElementById("data1").value = ini;
     document.getElementById("data2").value = hoje;
     // tipo_data = data_documento (Emissão)
@@ -344,7 +346,7 @@ async function coletaNotas(page) {
       [...sel.options].forEach(o => o.selected = /\[E\][\s\S]*COMPRA/.test((o.text || "").toUpperCase()));
       try { window.jQuery && window.jQuery(sel).multiselect("refresh"); } catch (e) {}
     }
-  }, { hoje: fmtBR(HOJE), ini: `01/01/${HOJE.getFullYear()}` });
+  }, { hoje: fmtBR(HOJE), ini: `01/01/${HOJE.getFullYear()}`, empresas: EMPRESAS });
   await page.waitForTimeout(400);
 
   await page.evaluate(() => {
