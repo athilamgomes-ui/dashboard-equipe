@@ -149,17 +149,20 @@ async function coletaSaldoLoja(page, E) {
   await aguardarTabelaEstavel(page, { baseline, minDelta: 200, maxMs: 180000 });
   const byBrand = await page.evaluate(() => {
     const num = s => { s = String(s || "").replace(/\./g, "").replace(",", ".").replace(/[^\d.\-]/g, ""); const n = parseFloat(s); return isNaN(n) ? 0 : n; };
-    let curBrand = null;
+    let curBrand = null, curBrandId = null;
     const out = {};
     let prodCount = 0;
     for (const tr of document.querySelectorAll("tr")) {
       const txt = (tr.textContent || "").trim();
       const m = txt.match(/Marca:\s*([A-ZÁÉÍÓÚÇÃÕ0-9 .\-\/\&]+?)\s*\((\d+)\)/i);
-      if (m) { curBrand = m[1].trim(); continue; }
+      // O código da marca vem no próprio cabeçalho do relatório ("Marca: NOME (422)").
+      // Guardar aqui evita uma consulta extra ao ERP toda vez que uma marca nova entra
+      // na curva e precisa de código no marca_ids.json (caso Labotrat, 25/12/2026).
+      if (m) { curBrand = m[1].trim(); curBrandId = m[2]; continue; }
       const c = tr.cells; if (!c || c.length !== 11) continue;
       const cod = (c[0].textContent || "").trim(); if (!/^\d+$/.test(cod)) continue;
       if (!curBrand || /GERAL/.test(curBrand)) continue;
-      if (!out[curBrand]) out[curBrand] = { prods: [] };
+      if (!out[curBrand]) out[curBrand] = { id: curBrandId, prods: [] };
       out[curBrand].prods.push({
         c: cod, d: (c[1].textContent || "").trim(), r: (c[2].textContent || "").trim(),
         v: num(c[8].textContent), t: num(c[9].textContent), s: num(c[10].textContent),
@@ -248,15 +251,15 @@ async function coletaSaldoParadoLoja(page, E) {
     if (!n) return { erro: "cabeçalho não encontrado" };
     // as 3 últimas colunas são sempre o bloco da loja: vendas · trânsito · saldo
     const iV = n - 3, iT = n - 2, iS = n - 1;
-    const out = {}; let marca = null, linhas = 0;
+    const out = {}; let marca = null, marcaId = null, linhas = 0;
     for (const tr of trs) {
       const txt = (tr.textContent || "").trim();
       const m = txt.match(/Marca:\s*([A-ZÁÉÍÓÚÇÃÕ0-9 .\-\/\&]+?)\s*\((\d+)\)/i);
-      if (m) { marca = m[1].trim(); continue; }
+      if (m) { marca = m[1].trim(); marcaId = m[2]; continue; }
       const c = tr.cells; if (!c || c.length !== n) continue;
       const cod = (c[0].textContent || "").trim(); if (!/^\d+$/.test(cod)) continue;
       if (!marca || /GERAL/.test(marca)) continue;
-      (out[marca] = out[marca] || { prods: [] }).prods.push({
+      (out[marca] = out[marca] || { id: marcaId, prods: [] }).prods.push({
         c: cod, d: (c[1].textContent || "").trim(), r: (c[2].textContent || "").trim(),
         v: num(c[iV].textContent), t: num(c[iT].textContent), s: num(c[iS].textContent),
       });
@@ -277,7 +280,7 @@ function mesclarSaldoParado(base, parado, loja) {
   for (const [marca, blk] of Object.entries(parado)) {
     for (const p of blk.prods) {
       if (jaTem.has(p.c)) continue;
-      (base[marca] = base[marca] || { prods: [] }).prods.push(p);
+      (base[marca] = base[marca] || { id: blk.id || null, prods: [] }).prods.push(p);
       jaTem.add(p.c); n++; un += p.s;
     }
   }
