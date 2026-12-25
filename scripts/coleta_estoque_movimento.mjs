@@ -26,7 +26,7 @@ const D_DIR = path.join(DIR, "..", "dados_estoque");
 const PROFILE_DIR = path.join(homedir(), ".claude", "microvix-profile");
 const URL_MOV = "https://linx.microvix.com.br/gestor_web/produtos/relatorio_movimento_produto.asp";
 const URL_HOME = "https://linx.microvix.com.br/v4/home/index.asp";
-const LOJA_TO_EMP = { L1: 1, L3: 3, L4: 4, L5: 10 };
+const LOJA_TO_EMP = { L1: 1, L3: 3, L4: 4, L5: 10, L6: 12 };   // + L6 (emp 12, MissBeleza Express/Santarém, inaugurada 16/11/2026)
 const MAX = Number(process.env.MAX_MOV || 250);
 const TTL_DIAS = 7;
 const log = m => process.stderr.write(`[movimento] ${m}\n`);

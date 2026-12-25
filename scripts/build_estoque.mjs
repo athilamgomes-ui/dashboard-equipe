@@ -27,8 +27,11 @@ const LOJAS = [
   { key: "L3", emp: 3, nome: "Casa da Beleza", cidade: "Itaituba", cor: "#3b82f6" },
   { key: "L4", emp: 4, nome: "MissBeleza", cidade: "Altamira", cor: "#a855f7" },
   { key: "L5", emp: 10, nome: "MissBeleza", cidade: "Santarém", cor: "#10b981" },
+  // L6 inaugurada 16/11/2026 — filial da MissBeleza Santarém (CNPJ 0002). Cor igual à da
+  // premiação (--L6) para a loja ter a MESMA cor nos dois painéis.
+  { key: "L6", emp: 12, nome: "MissBeleza Express", cidade: "Santarém", cor: "#38bdf8" },
 ];
-const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
+const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };
 const DIAS_BALANCO = Number(process.env.DIAS_BALANCO || 120);
 const RUIDO = 3;                       // ±3 unidades = ruído de contagem
 const RAZAO_ALTA = 10;                 // preço ≥ 10× o custo médio
@@ -99,7 +102,9 @@ const P_HD = path.join(D_DIR, "hist_deposito2.json");
 const histNeg = fs.existsSync(P_HN) ? JSON.parse(fs.readFileSync(P_HN, "utf8")) : {};
 const histDep = fs.existsSync(P_HD) ? JSON.parse(fs.readFileSync(P_HD, "utf8")) : {};
 
-if (!snap.lojas || Object.keys(snap.lojas).length !== 4) morre(`snapshot tem ${Object.keys(snap.lojas || {}).length} lojas (esperado 4)`);
+// ⚠️ conferir contra LOJAS.length, não contra um 4 escrito à mão: ao abrir a L6 (25/12/2026)
+// este guard reprovaria todo run com "esperado 4" e o painel pararia em silêncio.
+if (!snap.lojas || Object.keys(snap.lojas).length !== LOJAS.length) morre(`snapshot tem ${Object.keys(snap.lojas || {}).length} lojas (esperado ${LOJAS.length})`);
 const geradoEm = snap.gerado_em;
 // idade real do dado de CADA loja (a coleta pode cobrir só algumas)
 // null = a loja veio de um snapshot anterior sem carimbo; o painel diz "data desconhecida"
@@ -517,11 +522,33 @@ for (const L of LOJAS)
   for (const b of (bal.listas[String(L.emp)] || []))
     if (b.ajuste) excluidos.push({ loja: L.key, id: b.id, data: b.data, nome: b.nome, itens: (bal.itens[String(b.id)] || []).length });
 
+// ══════════════════════ BLOCO 7 — CONFERÊNCIA FÍSICA ═══════════════════════
+// Pedido da Ana em 01/09/2026: o que o saneamento NÃO pode resolver por dado, porque depende
+// de alguém olhar a prateleira. Equipamento é o caso claro — é caro, tem número de série, está
+// em balanço de CONTAGEM real (não os de "AJUSTE" de junho, que ninguém contou) e por isso o
+// saldo dele não pode ser zerado por inferência de giro.
+const RX_EQUIP = /SECADOR|PRANCHA|M[ÁA]QUINA|MODELADOR|CACHEADOR|\bMACA\b|MOCHO|CADEIRA|POLTRONA|ESTUFA|AUTOCLAVE|VAPORIZADOR|REFLETOR|CARRINHO|LIXADEIRA|BABYLISS|CHAPINHA/i;
+const conferir = [];
+for (const L of LOJAS) {
+  const S = snap.lojas[L.key];
+  for (const [cod, p] of Object.entries(S.prods)) {
+    if (!(p.sal > 0) || !RX_EQUIP.test(p.d || "")) continue;
+    const c = ultimaContagem[L.key][cod];              // só balanço de CONTAGEM entra aqui
+    conferir.push({
+      loja: L.key, cod, desc: p.d, marca: S.marca[cod] || "—", sal: p.sal,
+      custo: p.cus, valor: (p.cus || 0) * p.sal,
+      contado_em: c ? c.data : null, contado_qtd: c ? c.contado : null, balanco: c ? c.nome : null,
+    });
+  }
+}
+conferir.sort((a, b) => b.valor - a.valor);
+
+
 const DADOS = {
   geradoEm, geradoEmBR: `${dBR(isoHoje)} às ${horaLocal(geradoEm)}`,
   diasBalanco: DIAS_BALANCO, corteBalanco: corteISO,
   lojas: LOJAS, kpis, coletaLoja, geradoEm2: isoHoje,
-  recon: itensRecon, cobertura, negativos, vencidos, precos: precosTop, fator, excluidos,
+  recon: itensRecon, cobertura, negativos, vencidos, precos: precosTop, fator, excluidos, conferir,
   zeramentos: Object.values(zerado).map(a => ({ loja: a.loja, cod: a.cod, desc: a.desc, grupo: a.grupo,
     quando: a.quando.slice(0, 10), de: a.saldo_anterior, para: a.saldo_confirmado })),
   precosPorTipo: precos.reduce((a, p) => (a[p.tipo] = (a[p.tipo] || 0) + 1, a), {}),

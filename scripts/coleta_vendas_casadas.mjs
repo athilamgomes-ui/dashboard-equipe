@@ -12,7 +12,7 @@
  *
  * USO: node coleta_vendas_casadas.mjs [di dd/mm/aaaa] [df dd/mm/aaaa]
  *   sem args = hoje. Ex.: node coleta_vendas_casadas.mjs 08/09/2026 08/09/2026
- * ENV: LOJAS=1,4 restringe as empresas (default 1,3,4,10 = L1,L3,L4,L5)
+ * ENV: LOJAS=1,4 restringe as empresas (default 1,3,4,10,12 = L1,L3,L4,L5,L6)
  *
  * Exit: 0 ok · 1 falha · 2 credenciais · 30 (o wrapper .sh trata o lock)
  */
@@ -31,8 +31,8 @@ const B = "https://linx.microvix.com.br/gestor_web/";
 const URL_MOVDIARIO = B + "faturamento/relatorio_diario.asp";
 const RETENCAO_DIAS = 45;
 
-const LOJA_POR_EMP = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
-const EMPS = (process.env.LOJAS ? process.env.LOJAS.split(",").map(Number) : [1, 3, 4, 10]);
+const LOJA_POR_EMP = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };   // + L6 (emp 12, Express) em 25/12/2026
+const EMPS = (process.env.LOJAS ? process.env.LOJAS.split(",").map(Number) : [1, 3, 4, 10, 12]);
 const WAIT = +(process.env.WAIT_MS || 1200), INTERDOC = +(process.env.INTERDOC_MS || 200), RETRIES = +(process.env.RETRIES || 3);
 
 const hoje = new Date();
@@ -159,7 +159,10 @@ async function detalhar(page, empId, mov, wait){
     // merge no casadas.json existente
     let base={atualizado_em:null,def:"subfuncoes-complementares-mesma-familia",dias:{}};
     try{ base=JSON.parse(fs.readFileSync(OUT,"utf8")); base.dias=base.dias||{}; }catch{}
-    for(const dia of Object.keys(agg)) base.dias[dia]=agg[dia]; // datas recoletadas sobrescrevem
+    // ⚠️ 25/12/2026: isto fazia base.dias[dia]=agg[dia] e apagava as OUTRAS lojas do dia sempre
+    // que a coleta era parcial (LOJAS=12 ao ligar a L6 zerou L1/L3/L4/L5 de 22–24/12; recuperado
+    // do git). Mesclar por LOJA: a recoletada sobrescreve a sua chave e as demais ficam.
+    for(const dia of Object.keys(agg)) base.dias[dia]={...(base.dias[dia]||{}), ...agg[dia]};
     // poda datas antigas
     const corte=new Date(Date.now()-RETENCAO_DIAS*864e5).toISOString().slice(0,10);
     for(const dia of Object.keys(base.dias)) if(dia<corte)delete base.dias[dia];

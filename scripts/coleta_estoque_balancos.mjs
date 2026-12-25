@@ -30,8 +30,8 @@ const OUT_DIR = path.join(RAIZ, "dados_estoque");
 const CACHE = path.join(OUT_DIR, "balancos.json");
 const PROFILE_DIR = path.join(homedir(), ".claude", "microvix-profile");
 
-const EMPRESAS = [1, 3, 4, 10];
-const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
+const EMPRESAS = [1, 3, 4, 10, 12];
+const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };   // + L6 (emp 12, MissBeleza Express/Santarém, inaugurada 16/11/2026)
 const DATA_INICIAL = "2024-01-01";
 // balanços que NÃO são contagem física (injeção de saldo) — excluídos da reconciliação
 const NAO_CONTAGEM = /AJUSTE|ZERAR|SEM\s*BALAN[ÇC]O/i;

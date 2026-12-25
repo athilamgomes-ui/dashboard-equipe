@@ -29,7 +29,7 @@ const OUT_DIR = path.join(DIR, "..", "dados_estoque");
 const PROFILE_DIR = path.join(homedir(), ".claude", "microvix-profile");
 const URL_NOTAS = "https://linx.microvix.com.br/gestor_web/produtos/relatorio_notas.asp?modulo=estoque";
 
-const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
+const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };   // + L6 (emp 12, MissBeleza Express/Santarém, inaugurada 16/11/2026)
 const DIAS_BALANCO = Number(process.env.DIAS_BALANCO || 120);
 const MAX_NF = Number(process.env.MAX_NF || 120);     // cópias de NF novas por execução
 const log = m => process.stderr.write(`[estoque-notas] ${m}\n`);
@@ -70,8 +70,8 @@ async function rodarRelatorio(page, { ini, fim, canceladas }) {
 
   await page.evaluate(({ d1, d2, canceladas }) => {
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.checked = v; };
-    [1, 3, 4, 9, 10, 11].forEach(i => set("empresas_" + i, false));
-    [1, 3, 4, 10].forEach(i => set("empresas_" + i, true));      // ⚠️ nunca 9 nem 11
+    [1, 3, 4, 9, 10, 11, 12].forEach(i => set("empresas_" + i, false));
+    [1, 3, 4, 10, 12].forEach(i => set("empresas_" + i, true));  // ⚠️ nunca 9 nem 11
     document.getElementById("data1").value = d1;
     document.getElementById("data2").value = d2;
     // data de LANÇAMENTO: é quando a nota mexeu no estoque (o relatório de saldo conta por aí)
@@ -165,6 +165,14 @@ async function copiaNF(ctx, href) {
       const iUnd = hdr.findIndex(h => /^und/i.test(h));
       const iQtd = hdr.findIndex(h => /^qtd/i.test(h));
       const iFat = hdr.findIndex(h => /fat\.?\s*conv/i.test(h));
+      const iVU = hdr.findIndex(h => /valor\s*unit/i.test(h));
+      const iVT = hdr.findIndex(h => /valor\s*total/i.test(h));
+      const iCST = hdr.findIndex(h => /^cst/i.test(h));
+      const iCFOP = hdr.findIndex(h => /^cfop/i.test(h));
+      const iICMS = hdr.findIndex(h => /icms\s*%/i.test(h));
+      const iIPI = hdr.findIndex(h => /^ipi\s*%/i.test(h));
+      const iVST = hdr.findIndex(h => /v\.?\s*st/i.test(h));
+      const iCEST = hdr.findIndex(h => /^cest/i.test(h));
       const itens = [];
       for (const tr of trs) {
         const c = tr.cells; if (!c || c.length !== nh) continue;
@@ -173,9 +181,18 @@ async function copiaNF(ctx, href) {
         const g = i => i >= 0 ? (c[i].textContent || "").trim() : "";
         // fat = null quando a coluna "Fat. Conv. Utilizado" NEM EXISTE nesta cópia (ela é
         // condicional). Null = sem evidência; "-" = evidência de que não há fator cadastrado.
-        itens.push({ cod, desc: g(iDesc), und: g(iUnd), qtd: g(iQtd), fat: iFat >= 0 ? g(iFat) : null });
+        itens.push({ cod, desc: g(iDesc), und: g(iUnd), qtd: g(iQtd), fat: iFat >= 0 ? g(iFat) : null,
+          // ── colunas de VALOR e FISCAL (02/09/2026) ──────────────────────────────────────
+          // A cópia da NF tem 13 colunas e eu guardava 5, jogando fora justamente "Valor Unit."
+          // e "Valor Total" — os únicos que dão o custo REAL. Sem eles o custo só podia ser
+          // derivado do custo velho ÷ fator, o que não resolve produto com custo perto de zero.
+          //   custo unitário = Valor Total ÷ (Qtd × fator)
+          // CST/CFOP vêm POR ITEM: o cabeçalho da nota mente em nota mista, e é o CST do item
+          // que decide se o imposto de saída é 0% (ST) ou 19%. Ver [[erp-formula-do-preco-markup-taxa]].
+          vunit: g(iVU), vtotal: g(iVT), cst: g(iCST), cfop: g(iCFOP),
+          icms: g(iICMS), ipi: g(iIPI), vst: g(iVST), cest: g(iCEST) });
       }
-      return { hdr, temColunaFat: iFat >= 0, itens };
+      return { hdr, temColunaFat: iFat >= 0, v: 2, itens };
     });
   } finally { await p.close().catch(() => {}); }
 }
@@ -213,7 +230,8 @@ try {
   log(`notas CANCELADAS: ${canc.length}`);
 
   // cópias de NF (fator de conversão) — só as que ainda não estão em cache
-  const pend = normais.filter(n => n.href && !cache.nf[`${n.loja}|${n.doc}`]);
+  // só reaproveita cópia gravada com as 13 colunas (v:2) — as antigas guardavam 5 e precisam voltar
+const pend = normais.filter(n => n.href && (cache.nf[`${n.loja}|${n.doc}`]?.v || 0) < 2);
   const alvo = pend.slice(-MAX_NF);       // as mais recentes primeiro (a lista vem cronológica)
   log(`cópias de NF: ${cache.nf ? Object.keys(cache.nf).length : 0} em cache · ${pend.length} pendentes · baixando ${alvo.length}`);
   let okNF = 0, erroNF = 0;
@@ -221,7 +239,9 @@ try {
     try {
       const r = await copiaNF(ctx, n.href);
       if (r.erro) { erroNF++; continue; }
-      cache.nf[`${n.loja}|${n.doc}`] = { loja: n.loja, doc: n.doc, data: n.lancamento, temColunaFat: !!r.temColunaFat, itens: r.itens };
+      // ⚠️ gravar o `v` do parser: sem ele a invalidação por versão nunca fecha e as mesmas notas
+      // voltam a ser baixadas para sempre (02/09/2026, ao ampliar a cópia para 13 colunas).
+      cache.nf[`${n.loja}|${n.doc}`] = { loja: n.loja, doc: n.doc, data: n.lancamento, v: r.v || 1, temColunaFat: !!r.temColunaFat, itens: r.itens };
       okNF++;
       if (okNF % 20 === 0) log(`  ...${okNF} cópias`);
     } catch (e) { erroNF++; }

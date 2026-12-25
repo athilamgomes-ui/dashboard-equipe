@@ -509,7 +509,7 @@ async function confirmarImportacao(){
   if(!previaCSV) return;
   const { map, corpo, arquivo } = previaCSV;
   if(map.descricao===undefined){ alert("Não achei a coluna de produto/descrição. Renomeie o cabeçalho para 'Produto' ou 'Descrição'."); return; }
-  const lj = lojaSel || prompt("De qual loja é esta planilha? (L1, L3, L4 ou L5)","L1");
+  const lj = lojaSel || prompt("De qual loja é esta planilha? (L1, L3, L4, L5 ou L6)","L1");
   if(!lj) return;
   const quem = quemConfere();
   const linhas = corpo.map(l=>({
@@ -732,7 +732,28 @@ function renderFat(){
       "unidade, com o mesmo descritivo.");
 }
 
-const RENDER = { rec:renderRec, cob:renderCob, neg:renderNeg, val:renderVal, dev:renderDev, pre:renderPre, fat:renderFat };
+
+// ── 8. conferir na loja (equipamento) ──
+function renderCnf(){
+  const arr = base(D.conferir || []);
+  const val = arr.reduce((a,b)=>a+(b.valor||0),0);
+  const linhas = arr.slice(0,2000).map(n=>
+    '<tr><td>'+pillLoja(n.loja)+'</td><td class="num">'+n.cod+'</td><td class="d">'+esc(n.desc)+'<div class="hint">'+esc(n.marca)+'</div></td>'+
+    '<td class="num">'+nq(n.sal)+'</td><td class="num">'+nf(n.valor)+'</td>'+
+    '<td>'+(n.contado_em? dBR(n.contado_em)+' <span class="hint">('+esc(n.balanco||'')+')</span>' : '<span class="pill p-alerta">nunca contado</span>')+'</td>'+
+    '<td class="num">'+(n.contado_qtd==null?'—':nq(n.contado_qtd))+'</td>'+
+    '<td>'+inputContagem(n.loja,n.cod,n.desc,n.sal,'conferir')+'</td></tr>');
+  document.getElementById("p-cnf").innerHTML = barraLote() + box("Conferir na loja",
+    arr.length.toLocaleString("pt-BR")+" equipamento(s) · "+nf(val)+" em estoque",
+    tabela([{t:"Loja"},{t:"Cód",n:1},{t:"Produto"},{t:"Saldo sistema",n:1},{t:"Valor",n:1},{t:"Última contagem"},{t:"Qtd contada",n:1},{t:"Contagem real"}], linhas),
+    "Equipamento é caro, tem número de série e <b>não pode ser zerado por inferência de giro</b> como o cosmético parado — "+
+    "por isso ficou de fora do saneamento e precisa de alguém olhando a prateleira. "+
+    "<b>Última contagem</b> mostra só balanço de CONTAGEM real: os balanços chamados <i>AJUSTE</i> de junho atribuíram "+
+    "saldo 0, 1 ou 10 sem ninguém contar e não valem como prova. Quem aparece como <b>nunca contado</b> é o mais urgente. "+
+    "Digite a quantidade encontrada na coluna da direita; ela fica salva e vira ajuste depois da conferência.");
+}
+
+const RENDER = { rec:renderRec, cob:renderCob, neg:renderNeg, val:renderVal, dev:renderDev, pre:renderPre, fat:renderFat, cnf:renderCnf };
 function pintar(){ RENDER[aba](); ligarInputs(); }
 
 function iniciar(){

@@ -34,8 +34,8 @@ const OUT_DIR = path.join(DIR, "..", "dados_estoque");
 const PROFILE_DIR = path.join(homedir(), ".claude", "microvix-profile");
 const URL = "https://linx.microvix.com.br/gestor_web/produtos/relatorio_compra_venda_saldo_empresa.asp";
 
-const EMPRESAS = (process.env.EMPS ? process.env.EMPS.split(",").map(Number) : [1, 3, 4, 10]);   // ⚠️ nunca 9 nem 11
-const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5" };
+const EMPRESAS = (process.env.EMPS ? process.env.EMPS.split(",").map(Number) : [1, 3, 4, 10, 12]);   // ⚠️ nunca 9 nem 11
+const EMP_TO_LOJA = { 1: "L1", 3: "L3", 4: "L4", 10: "L5", 12: "L6" };   // + L6 (emp 12, MissBeleza Express/Santarém, inaugurada 16/11/2026)
 // Balanço mais antigo que isso não entra na reconciliação (contagem velha = prova fraca,
 // e cada data distinta custa uma execução do relatório). Ajustável por env.
 const DIAS_BALANCO = Number(process.env.DIAS_BALANCO || 120);
@@ -81,7 +81,7 @@ function janelasNecessarias() {
 }
 
 // ── execução de um relatório ───────────────────────────────────────────────
-async function gerar(page, E, { ini, fim, deposito = 1, semMov = false, precos = false, saldoPositivo = false }) {
+async function gerar(page, E, { ini, fim, deposito = 1, semMov = false, precos = false, saldoPositivo = false, permiteVazio = false }) {
   const t0 = Date.now();
   await page.goto(URL, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector("#empresas_1", { timeout: 20000 });
@@ -173,7 +173,15 @@ async function gerar(page, E, { ini, fim, deposito = 1, semMov = false, precos =
   if (r.erro) throw new Error(r.erro);
   // depósito vazio é resultado legítimo (o cabeçalho renderizou, só não há saldo);
   // nos demais relatórios, zero linhas é falha — nunca dado.
-  if (!r.n && !saldoPositivo) throw new Error("relatório sem linhas de produto");
+  //
+  // EXCEÇÃO (01/09/2026): a janela ABERTA (a que termina hoje) pode estar legitimamente vazia —
+  // loja sem nenhum movimento no período, o que acontece antes de abrir, em domingo e feriado.
+  // Sem isso o coletor marcava falha, não gravava a janela, e o sanity do build reprovava a
+  // publicação inteira: em 01/09 o painel ficou preso no dado de 30/08 porque L3/L4/L5 não
+  // tinham movimento às 2h da manhã. Só vale com o CABEÇALHO renderizado — que é a mesma
+  // prova usada no caso do depósito — para não confundir com relatório que veio vazio por falha.
+  if (!r.n && !saldoPositivo && !permiteVazio) throw new Error("relatório sem linhas de produto");
+  if (!r.n && permiteVazio) log(`  vazio aceito (janela aberta sem movimento): ${ini}→${fim}`);
   log(`  emp${E} ${ini}→${fim} dep${deposito}${semMov ? " (catálogo)" : ""}: ${r.n} produtos em ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   return r;
 }
@@ -252,7 +260,7 @@ try {
       const chave = `${loja}|${j.ini}|${j.fim}`;
       if (!j.volatil && janCache.janelas[chave]) continue;         // fechada e já em cache = imutável
       try {
-        const r = await comRetry(() => gerar(page, E, { ini: j.ini, fim: j.fim, deposito: 1, semMov: false }), `${loja} ${j.ini}→${j.fim}`);
+        const r = await comRetry(() => gerar(page, E, { ini: j.ini, fim: j.fim, deposito: 1, semMov: false, permiteVazio: j.volatil }), `${loja} ${j.ini}→${j.fim}`);
         const mov = {};
         for (const [cod, v] of Object.entries(r.prods)) if (v.ent || v.ven) mov[cod] = [v.ent, v.ven];
         janCache.janelas[chave] = { ini: j.ini, fim: j.fim, loja, coletado_em: new Date().toISOString(), mov };

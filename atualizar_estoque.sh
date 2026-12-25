@@ -193,13 +193,17 @@ fi
 cat /tmp/estoque_build.err
 
 # ── 6) Sanity: dado parcial NUNCA vai pro ar (lição da L4 zerada em 07/08) ──
-if ! python3 - <<'PY'
+LOJAS_ESPERADAS="${LOJAS_ESPERADAS:-5}"   # L1 L3 L4 L5 L6 — subir junto quando abrir loja nova
+if ! LOJAS_ESPERADAS="$LOJAS_ESPERADAS" python3 - <<'PY'
 import json, sys, os
 d = json.load(open('/Users/elkgomes/Desktop/claude/dashboard-equipe/dados_estoque/estoque_dados.json'))
 ant_p = '/Users/elkgomes/Desktop/claude/dashboard-equipe/dados_estoque/estoque_dados_anterior.json'
 ant = json.load(open(ant_p)) if os.path.exists(ant_p) else None
 erros = []
-if len(d.get('kpis', {})) != 4: erros.append(f"kpis de {len(d.get('kpis',{}))} lojas (esperado 4)")
+# ⚠️ 25/12/2026: este 4 era escrito à mão; ao ligar a L6 ele reprovaria TODO run e o painel
+# pararia em silêncio (exit 10 preserva o anterior). Agora vem do .sh, num lugar só.
+esperado = int(os.environ.get('LOJAS_ESPERADAS', '5'))
+if len(d.get('kpis', {})) != esperado: erros.append(f"kpis de {len(d.get('kpis',{}))} lojas (esperado {esperado})")
 for lj, k in d.get('kpis', {}).items():
     if not k.get('skus'): erros.append(f"{lj} com 0 SKUs")
     if ant:
@@ -209,7 +213,8 @@ for lj, k in d.get('kpis', {}).items():
 if d.get('janelasFaltando'): erros.append(f"{len(d['janelasFaltando'])} janelas ausentes do cache")
 if erros:
     print("SANITY FALHOU: " + " · ".join(erros)); sys.exit(1)
-print("sanity ok: " + " · ".join(f"{lj} {k['skus']} SKUs, {k['pct']}% fecham" for lj, k in d['kpis'].items()))
+# pct None = loja sem contagem dentro da janela (L6 nunca contou; L5 contou há +120 dias)
+print("sanity ok: " + " · ".join(f"{lj} {k['skus']} SKUs, " + (f"{k['pct']}% fecham" if k.get('pct') is not None else "sem contagem na janela") for lj, k in d['kpis'].items()))
 PY
 then
   log "ERRO: sanity reprovou — restaurando versão anterior e NÃO publicando."
