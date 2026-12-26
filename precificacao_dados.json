@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-25T18:36:01.812Z",
+  "gerado_em": "2026-12-26T12:06:03.621Z",
   "cutoff_dias": 220,
   "dias_entrada": 3,
   "lojas": {
@@ -42508,6 +42508,51 @@
       }
     ],
     "L6": [
+      {
+        "id": 5263,
+        "chave_nfe": "15261253293772000125550020000003841059257906",
+        "numero": "384",
+        "serie": "2",
+        "fornecedor": "MISSBELEZA SANTAREM LTDA",
+        "cnpj": "53293772000125",
+        "data_emissao": "2026-12-22",
+        "valor": 118.84,
+        "lancada": true,
+        "natureza": "[S] - SAIDA TRANSF. ENTRE FILIAIS",
+        "marca_pendente": true,
+        "itens": [
+          {
+            "cprod": "4688",
+            "ean": "SEM GTIN",
+            "descricao": "CESTA CARTONADA COLORIDA PEQUENA",
+            "qtd": 2,
+            "cfop": "5409",
+            "marca": "MISSBELEZA SANTAREM LTDA",
+            "valor_bruto": 14.8,
+            "desconto": 0,
+            "frete": 0,
+            "seguro": 0,
+            "outras": 0,
+            "ipi": 0,
+            "icms_st": 0,
+            "fcp_st": 0,
+            "custo_cheio_total": 14.8,
+            "custo_unit_cheio": 7.4,
+            "cst": "060",
+            "icms_pct": 0,
+            "credito_icms_pct": 0,
+            "preco_atual": null,
+            "cod_erp": null,
+            "match_tipo": null,
+            "preco_manual": null,
+            "ncm": "42022220",
+            "cest": "2804000",
+            "st": true,
+            "st_motivo": "nf"
+          }
+        ],
+        "uf": "PA"
+      },
       {
         "id": 5217,
         "chave_nfe": "53261245911896000280550010000037371454663364",
