@@ -1076,7 +1076,7 @@ function isDesligada(nome) { return (VENDEDORAS_META[nome]?.status) === 'desliga
 // do cron (formato 'DD/MM/AAAA HH:MM'). O JS só LÊ esse valor pra exibir e
 // calcular "dado velho" — NUNCA sobrescrever com new Date() (bug do timestamp
 // mentiroso: a hora exibida tem que ser a da coleta real, não a do page-load).
-const DADOS_COLETADO_EM = '29/12/2026 15:11';
+const DADOS_COLETADO_EM = '29/12/2026 18:53';
 
 // MOCK DATA — substituir depois pelo carregamento de dados_premiacao.json gerado pelo agente
 // Atualizado pra Jun/2026 S1 em 01/06/2026 (dados parciais 01/06 — segunda; ontem=sáb 30/05)
@@ -1085,27 +1085,27 @@ const DADOS_LOJA = {
     nome_loja: 'Casa da Beleza Altamira',
     meta_mensal: 250000,
     meta_semana: 59785,
-    vendido_semana: 12269,
-    vendido_mes: 202484,
+    vendido_semana: 15496,
+    vendido_mes: 205711,
     posicao_loja: 1, // 1-4
-    ma_pct_loja_sem: 28.8,
-    ma_pct_loja_mes: 31.1,
+    ma_pct_loja_sem: 28.5,
+    ma_pct_loja_mes: 31,
     semana_atual: 'S5',
     semana_label: 'Semana 28 a 31/12',
     vendedoras: {
-      'Tatiane':  {sem:3247, mes:65236, ma_sem:57.4, ma_mes:37.6, melhorias:[
+      'Tatiane':  {sem:3283, mes:65272, ma_sem:56.8, ma_mes:37.6, melhorias:[
         'Suas Marcas A estão em 22%. Pra chegar em 30%, faça assim: pra cada 10 clientes que você atender, ofereça primeiro uma marca A (Truss, Marco Boni ou Itallian) pra 7 deles. Os outros 3 podem ser outras marcas.',
         'Você foi a vendedora que mais vendeu na loja essa semana. Mantenha o ritmo - quanto mais você fechar venda, mais cresce o prêmio de toda a equipe.'
       ]},
-      'Rayra':    {sem:4752, mes:52129, ma_sem:22.9, ma_mes:29.1, melhorias:[
+      'Rayra':    {sem:5475, mes:52852, ma_sem:27.1, ma_mes:29.4, melhorias:[
         'Suas Marcas A caíram de 21% (média do mês) pra 19% essa semana. Pra subir de novo: ofereça shampoo + condicionador + máscara da mesma marca como combo. Vendendo combo, suas Marcas A sobem e o valor do atendimento também.',
         'Quando um cliente que já comprou com você vem de novo, ele compra mais. Pegue o celular dos seus 10 melhores clientes e mande uma mensagem assim: "Oi fulana, chegou uma novidade da marca X que você vai amar". Mensagens assim trazem cliente pra loja.'
       ]},
-      'Bárbara':  {sem:893, mes:47756, ma_sem:14.9, ma_mes:28, melhorias:[
+      'Bárbara':  {sem:2445, mes:49308, ma_sem:22.3, ma_mes:27.9, melhorias:[
         'Bem-vinda à equipe! Como você está chegando agora, foque essa primeira semana em aprender as Marcas A da loja (Truss, Marco Boni, Itallian). Saber o que cada uma faz vai te dar confiança pra oferecer pro cliente.',
         'Pareie com a Tatiane (gerente) ou a Rayra (top de vendas) por 2 dias - observe como elas abordam o cliente e quais frases usam pra oferecer marca A. Depois aplique nas suas próprias vendas.'
       ]},
-      'Sofia':    {sem:3377, mes:37337, ma_sem:13.2, ma_mes:26.5, melhorias:[
+      'Sofia':    {sem:4287, mes:38247, ma_sem:12.3, ma_mes:26.1, melhorias:[
         'Você é nova e está aprendendo - cresceu 24% na semana passada, parabéns! Próximo passo: quando o cliente estiver olhando um produto, não espere ele decidir sozinho. Diga: "Esse aqui está fazendo sucesso, quer levar?" ou "Se quiser, eu já separo aqui pra você". Frases assim ajudam a fechar a venda.',
         'Seu foco dessa semana: aprender bem as 3 marcas A da loja - Truss, Marco Boni e Itallian. Saber o que cada uma faz e ter pelo menos 1 frase pronta pra oferecer ela. Quando você dominar uma marca, sua confiança sobe e você vende mais.'
       ]},
@@ -1115,19 +1115,19 @@ const DADOS_LOJA = {
     nome_loja: 'Miss Beleza Itaituba',
     meta_mensal: 96000,
     meta_semana: 9224,
-    vendido_semana: 5230,
-    vendido_mes: 92006,
+    vendido_semana: 8354,
+    vendido_mes: 95130,
     posicao_loja: 3, // 1-4
-    ma_pct_loja_sem: 21.4,
-    ma_pct_loja_mes: 0,
+    ma_pct_loja_sem: 15.9,
+    ma_pct_loja_mes: 14.2,
     semana_atual: 'S5',
     semana_label: 'Semana 28 a 31/12',
     vendedoras: {
-      'Ana Mira': {sem:654, mes:24174, ma_sem:0, ma_mes:13.8, melhorias:[
+      'Ana Mira': {sem:1437, mes:24957, ma_sem:18.7, ma_mes:14, melhorias:[
         'A loja vendeu 39% menos na semana 2 do que na semana 1. Precisamos retomar o ritmo. Olhe os números: o que mudou entre uma semana e outra? Faltou alguma marca importante? Algum dia ficou com pouca gente atendendo?',
         'Como gerente, sua maior ferramenta é a equipe. Conversa rápida individual com cada uma no início da semana: o que ela vai focar? Quanto ela quer vender? Quando cada uma tem uma meta clara, todo mundo bate mais.'
       ]},
-      'Raimunda': {sem:587, mes:22325, ma_sem:10.9, ma_mes:16.1, melhorias:[
+      'Raimunda': {sem:587, mes:22325, ma_sem:10.2, ma_mes:16.1, melhorias:[
         'Manter consistência é o segredo de quem chega no topo. Vendedora que vende todo dia, mesmo que seja pouco, bate mais meta do que quem vende muito num dia e zero no outro. Olhe seu número de hoje - se está em zero, vá em busca de cliente agora.',
         'Suas Marcas A estão em 20%. Pequena mudança que vai te fazer crescer: pra cada cliente novo que entrar, primeira sugestão sua é uma marca A (Truss, Itallian ou Natum). Se ele recusar, aí oferece outras marcas. Mas a primeira tem que ser A.'
       ]},
@@ -1139,11 +1139,11 @@ const DADOS_LOJA = {
         'Você está aprendendo ainda - tudo bem. Plano dessa semana, faça assim: 1) escolha 1 marca A pra dominar (sugiro Truss ou Itallian), 2) aprenda 3 frases prontas de venda dessa marca, 3) use essas frases com todo cliente novo que entrar.',
         'Quando for abordar o cliente, não pergunte "posso ajudar?" - a resposta vai ser sempre "só olhando". Em vez disso, vá direto na conversa: "Oi, quer ver essa marca nova que está fazendo sucesso?" - assim você puxa a interação e a venda acontece.'
       ]},
-      'Iris':     {sem:1560, mes:22379, ma_sem:38.5, ma_mes:13.2, melhorias:[
+      'Iris':     {sem:3023, mes:23842, ma_sem:16.8, ma_mes:12.6, melhorias:[
         'Bem-vinda ao acompanhamento! A primeira meta é simples: vender todo dia, mesmo que pouco. Vendedora constante bate mais meta do que quem vende muito num dia e zero no outro. Olhe seu número agora — se estiver parado, vá buscar o próximo cliente.',
         'Para crescer, foque nas Marcas A (Truss, Itallian, Natum): para cada cliente novo, sua primeira oferta é uma marca A. Elas têm margem melhor, então você vende o mesmo e lucra mais.'
       ]},
-      'Gisele':   {sem:2429, mes:23128, ma_sem:34.6, ma_mes:14.5, melhorias:[
+      'Gisele':   {sem:3307, mes:24006, ma_sem:14.9, ma_mes:14.1, melhorias:[
         'Que bom ter você no acompanhamento! Seu foco da semana é o combo: ofereça produto para antes do banho (shampoo + condicionador) e depois (máscara ou finalizador) — esse conjunto sobe seu ticket e suas Marcas A ao mesmo tempo.',
         'Consistência é o que leva ao topo. Acompanhe seu acumulado no caixa toda tarde e, se estiver abaixo do ritmo do dia, vá até os clientes que estão só olhando a vitrine — aborde com uma novidade em vez de "posso ajudar?".'
       ]},
@@ -1153,10 +1153,10 @@ const DADOS_LOJA = {
     nome_loja: 'MissBeleza Altamira',
     meta_mensal: 220000,
     meta_semana: 39457,
-    vendido_semana: 12294,
-    vendido_mes: 192837,
+    vendido_semana: 13910,
+    vendido_mes: 194453,
     posicao_loja: 2, // 1-4
-    ma_pct_loja_sem: 39.7,
+    ma_pct_loja_sem: 38.6,
     ma_pct_loja_mes: 28,
     semana_atual: 'S5',
     semana_label: 'Semana 28 a 31/12',
@@ -1165,7 +1165,7 @@ const DADOS_LOJA = {
         'Foco essa semana é liderar e delegar. Sua equipe vende muito quando você dá clareza do que cada uma precisa fazer. Reserve 10 minutos no início do dia pra alinhar com elas o foco do dia.',
         'Como gerente, dê suporte especial à Rosana (vendedora nova). Pareie ela com Bruna F. (sua top em Marcas A) por 2 dias dessa semana - vai ver Rosana atendendo junto com Bruna, anotando frases que funcionam, depois aplicando sozinha.'
       ]},
-      'Josilene': {sem:3769, mes:39865, ma_sem:49.6, ma_mes:29, melhorias:[
+      'Josilene': {sem:4043, mes:40139, ma_sem:50.5, ma_mes:29.2, melhorias:[
         'Você cresceu na semana passada, parabéns! Tem espaço pra subir ainda: você está em 24% de Marcas A. Pra chegar em 30% e destravar o bônus extra de R$50 no prêmio da loja, faça assim: oferece marca A pra cada cliente novo, primeiro.',
         'Estratégia que aumenta tanto vendas quanto Marcas A: combo. Pra cada cliente, ofereça shampoo + condicionador + máscara da mesma marca A. O cliente sai com 3 produtos em vez de 1, e seu ticket sobe.'
       ]},
@@ -1173,7 +1173,7 @@ const DADOS_LOJA = {
         'Você é a referência da loja em Marcas A (30%) - parabéns. Objetivo agora: manter esse nível e aumentar o volume total. Mais atendimentos = mais venda fechada = mais prêmio.',
         'Você já sabe vender Marca A com naturalidade. Continue assim. Quando suas colegas perguntarem como você faz, conte sem segredo - quanto mais a equipe inteira vender Marca A, mais o prêmio sobe pra todas vocês (loja em 30% leva bônus extra).'
       ]},
-      'Débora':   {sem:1206, mes:36768, ma_sem:27.1, ma_mes:26.7, melhorias:[
+      'Débora':   {sem:1895, mes:37457, ma_sem:19.1, ma_mes:26.3, melhorias:[
         'Bem-vinda à equipe! Primeira semana é aprendizado: aprenda as 3 marcas A da loja (Truss, Itallian, Marco Boni). Saber o que cada uma faz vai te dar segurança pra oferecer pro cliente.',
         'Pareie com a Bruna F. (top em Marcas A) por 2 dias - observa como ela aborda e oferece. Anota as frases que funcionam e aplica nos seus atendimentos.'
       ]},
@@ -1181,7 +1181,7 @@ const DADOS_LOJA = {
         'Bem-vindo à equipe! Primeira semana é aprendizado: aprenda as 3 marcas A da loja (Truss, Itallian, Marco Boni). Saber o que cada uma faz vai te dar segurança pra oferecer pro cliente.',
         'Pareie com a Bruna F. (top em Marcas A) por 2 dias - observa como ela aborda e oferece. Anota as frases que funcionam e aplica nos seus atendimentos.'
       ]},
-      'Helen':    {sem:4140, mes:31172, ma_sem:38.5, ma_mes:26.3, melhorias:[
+      'Helen':    {sem:4793, mes:31825, ma_sem:39, ma_mes:26.6, melhorias:[
         'Bem-vinda à equipe, Helen! Sua primeira semana é de aprendizado — não se cobre por meta ainda. Comece dominando as 3 marcas A da loja (Truss, Itallian, Marco Boni): saber o que cada uma faz te dá segurança pra oferecer.',
         'Pareie com a Bruna F. (a maior em Marcas A da loja) por alguns dias: observe como ela aborda e oferece, anote as frases que funcionam e vá aplicando nos seus atendimentos.'
       ]},
@@ -1191,24 +1191,24 @@ const DADOS_LOJA = {
     nome_loja: 'MissBeleza Santarém',
     meta_mensal: 135000,
     meta_semana: 61743,
-    vendido_semana: 4852,
-    vendido_mes: 78109,
+    vendido_semana: 5897,
+    vendido_mes: 79154,
     posicao_loja: 4, // 1-4
-    ma_pct_loja_sem: 19.8,
-    ma_pct_loja_mes: 19.4,
+    ma_pct_loja_sem: 22,
+    ma_pct_loja_mes: 19.6,
     semana_atual: 'S5',
     semana_label: 'Semana 28 a 31/12',
     vendedoras: {
-      'Rayssa':   {sem:2141, mes:31379, ma_sem:26.2, ma_mes:17.2, melhorias:[
+      'Rayssa':   {sem:2319, mes:31557, ma_sem:24.2, ma_mes:17.1, melhorias:[
         'Você lidera Santarém com R$14.021 acumulados - merecido. Foco agora: manter o ritmo. Tenta vender pelo menos R$1.500 por semana - assim você não cai do topo.',
         'Você converte bem e fecha bem. Quando Joyce ou Karina (que está aprendendo) perguntarem como você aborda o cliente, conte. Quando todo mundo da loja vende bem, o prêmio sobe pra todas (loja em 30% Marcas A leva bônus extra).'
       ]},
-      'Mikaelly': {sem:2376, mes:29428, ma_sem:16.8, ma_mes:14.9, melhorias:[]},
+      'Mikaelly': {sem:2643, mes:29695, ma_sem:23.1, ma_mes:15.5, melhorias:[]},
       'Joyce':    {sem:0, mes:0, ma_sem:0, ma_mes:0, melhorias:[
         'Você vendeu R$280 essa semana (sua média é R$4.000) - caiu muito. O que mudou? Tem dado certo o horário? Cliente difícil? Quando uma semana fica abaixo do normal, conversa rápida com Rosiene (gerente) pra entender e ajustar.',
         'Suas Marcas A estão em 18% - faltam 12 pontos pra chegar nos 30% onde a loja ganha bônus extra. Foco dessa semana: Truss e Itallian. Pra cada cliente novo que entrar, primeira sugestão sua é uma dessas duas marcas. Em uma semana você melhora 5 pontos.'
       ]},
-      'Rosiene':  {sem:335, mes:17345, ma_sem:0, ma_mes:30.8, melhorias:[
+      'Rosiene':  {sem:935, mes:17945, ma_sem:13.3, ma_mes:30.5, melhorias:[
         'A loja tem chance de bater meta de maio - precisa de ritmo todos os dias. Reforce escala de fim de semana (sexta e sábado) com todas presentes - são os dias que mais movimento entra.',
         'Karina (vendedora nova) precisa de apoio pra crescer. Combine com ela um esquema de meio período junto com você nos próximos 5 dias - acompanhe ela atendendo cliente e dê feedback na hora: o que falou bem, o que pode melhorar.'
       ]},
@@ -1225,17 +1225,17 @@ const DADOS_LOJA = {
     nome_loja: 'MissBeleza Express',
     meta_mensal: 80000,
     meta_semana: 13081,
-    vendido_semana: 2069,
-    vendido_mes: 46016,
+    vendido_semana: 2382,
+    vendido_mes: 46329,
     posicao_loja: 5,
-    ma_pct_loja_sem: 9.6,
+    ma_pct_loja_sem: 8.3,
     ma_pct_loja_mes: 3.6,
     semana_atual: 'S5',
     semana_label: 'Semana 28 a 31/12',
     vendedoras: {
-      'Joyce':  {sem:1125, mes:15476, ma_sem:3.2, ma_mes:3.5, melhorias:[]},
+      'Joyce':  {sem:1164, mes:15515, ma_sem:3.1, ma_mes:3.4, melhorias:[]},
       'Karina': {sem:742, mes:11662, ma_sem:8.6, ma_mes:2.5, melhorias:[]},
-      'Laiany': {sem:202, mes:18878, ma_sem:48.4, ma_mes:4.5, melhorias:[]},
+      'Laiany': {sem:476, mes:19152, ma_sem:20.5, ma_mes:4.4, melhorias:[]},
       'Davi':   {sem:0, mes:0, ma_sem:0, ma_mes:0, melhorias:[]},
     }
   }
@@ -1639,11 +1639,11 @@ const VENDAS_HIST = {
       S2:{Tatiane:20244,Rayra:14558,Sofia:7395,Bárbara:13791},
       S3:{Outros:7,Tatiane:17295,Rayra:11501,Sofia:8400,Bárbara:11142},
       S4:{Outros:19,Sofia:8242,Bárbara:12705,Tatiane:9562,Rayra:11339},
-      S5:{Tatiane:3247,Rayra:4752,Sofia:3377,Bárbara:893},
+      S5:{Outros:6,Tatiane:3283,Rayra:5475,Sofia:4287,Bárbara:2445},
     },
-    marcasA_loja: {S1:32.7,S2:32.4,S3:31.6,S4:27.7,S5:28.8},
+    marcasA_loja: {S1:32.7,S2:32.4,S3:31.6,S4:27.7,S5:28.5},
     ontem: {data:'28/12/2026', dia_semana:'segunda', vendas:{Tatiane:2460,Rayra:3580,Sofia:2269}},
-    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Tatiane:787,Rayra:1171,Sofia:1108,Bárbara:893}},
+    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Tatiane:823,Rayra:1895,Sofia:2018,Bárbara:2445}},
   },
   L3: {
     semanas: [{id:'S1', meta:17468},{id:'S2', meta:17430},{id:'S3', meta:20213},{id:'S4', meta:15949},{id:'S5', meta:9224}],
@@ -1652,11 +1652,11 @@ const VENDAS_HIST = {
       S2:{Iris:6118,'Ana Mira':6345,Raimunda:5851,Gisele:8540},
       S3:{'Ana Mira':6445,Raimunda:4834,Iris:5758,Gisele:4313},
       S4:{'Ana Mira':6919,Raimunda:7129,Gisele:3774,Iris:4377},
-      S5:{Raimunda:587,Iris:1560,Gisele:2429,'Ana Mira':654},
+      S5:{Raimunda:587,Iris:3023,Gisele:3307,'Ana Mira':1437},
     },
-    marcasA_loja: {S1:18.2,S2:13.6,S3:12.6,S4:12.8,S5:21.4},
+    marcasA_loja: {S1:18.2,S2:13.6,S3:12.6,S4:12.8,S5:15.9},
     ontem: {data:'28/12/2026', dia_semana:'segunda', vendas:{Raimunda:551,Iris:949,Gisele:610}},
-    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Raimunda:36,Iris:610,Gisele:1819,'Ana Mira':654}},
+    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Raimunda:36,Iris:2073,Gisele:2697,'Ana Mira':1437}},
   },
   L4: {
     semanas: [{id:'S1', meta:43175},{id:'S2', meta:52708},{id:'S3', meta:56729},{id:'S4', meta:58394},{id:'S5', meta:39457}],
@@ -1665,11 +1665,11 @@ const VENDAS_HIST = {
       S2:{Outros:40,'Bruna F.':16597,Josilene:8698,Débora:7617,Ronald:7857,Helen:7123},
       S3:{Outros:7,Josilene:9082,'Bruna F.':15263,Ronald:7756,Helen:7667,Débora:8686},
       S4:{Outros:37,Josilene:11819,Débora:13705,'Bruna F.':12568,Ronald:5023,Helen:7961},
-      S5:{Josilene:3769,'Bruna F.':3179,Helen:4140,Débora:1206},
+      S5:{Josilene:4043,'Bruna F.':3179,Helen:4793,Débora:1895},
     },
-    marcasA_loja: {S1:25.7,S2:23.4,S3:30.9,S4:28.3,S5:39.7},
+    marcasA_loja: {S1:25.7,S2:23.4,S3:30.9,S4:28.3,S5:38.6},
     ontem: {data:'28/12/2026', dia_semana:'segunda', vendas:{Josilene:3050,'Bruna F.':3179,Helen:3121}},
-    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Josilene:719,Helen:1020,Débora:1206}},
+    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Josilene:993,Helen:1672,Débora:1895}},
   },
   L5: {
     semanas: [{id:'S1', meta:19218},{id:'S2', meta:20328},{id:'S3', meta:36142},{id:'S4', meta:53115},{id:'S5', meta:61743}],
@@ -1678,11 +1678,11 @@ const VENDAS_HIST = {
       S2:{Rayssa:7532,Rosiene:4193,Mikaelly:6398},
       S3:{Outros:-43,Rosiene:5027,Mikaelly:7413,Rayssa:8810},
       S4:{Rosiene:5885,Mikaelly:8605,Rayssa:6389},
-      S5:{Rayssa:2141,Mikaelly:2376,Rosiene:335},
+      S5:{Rayssa:2319,Mikaelly:2643,Rosiene:935},
     },
-    marcasA_loja: {S1:15.3,S2:18.7,S3:19,S4:22.8,S5:19.8},
+    marcasA_loja: {S1:15.3,S2:18.7,S3:19,S4:22.8,S5:22},
     ontem: {data:'28/12/2026', dia_semana:'segunda', vendas:{Rayssa:1401,Mikaelly:1474}},
-    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Rayssa:740,Mikaelly:902,Rosiene:335}},
+    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Rayssa:918,Mikaelly:1169,Rosiene:935}},
   },
   L6: {
     semanas: [{id:'S1', meta:0},{id:'S2', meta:0},{id:'S3', meta:25380},{id:'S4', meta:23740},{id:'S5', meta:13081}],
@@ -1691,11 +1691,11 @@ const VENDAS_HIST = {
       S2:{Joyce:4411,Karina:1199,Laiany:4900},
       S3:{Outros:0,Joyce:3672,Karina:3444,Laiany:6220},
       S4:{Joyce:4062,Laiany:4394,Karina:4356},
-      S5:{Joyce:1125,Karina:742,Laiany:202},
+      S5:{Joyce:1164,Karina:742,Laiany:476},
     },
-    marcasA_loja: {S1:0,S2:0,S3:2.4,S4:3.4,S5:9.6},
+    marcasA_loja: {S1:0,S2:0,S3:2.4,S4:3.4,S5:8.3},
     ontem: {data:'28/12/2026', dia_semana:'segunda', vendas:{Joyce:599,Karina:742}},
-    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Joyce:526,Laiany:202}},
+    hoje: {data:'29/12/2026', dia_semana:'terça', vendas:{Joyce:565,Laiany:476}},
   },
 };
 
