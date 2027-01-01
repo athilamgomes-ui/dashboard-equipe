@@ -975,6 +975,82 @@ const DADOS = {
       }, marcasA_loja: {S1:0,S2:0,S3:2.4,S4:3.4,S5:4.5}, marcasA_indiv: {Joyce:3.6,Karina:2.8,Laiany:3.9}, tickets: {}, pecas: {}, cmv: {}, vendas_marca: {}
     },
   },
+  '2027-01': {
+    // JANEIRO/2027 — rollover 01/01/2027 (feriado, lojas fechadas). Metas semanais DEFINIDAS em 30/12/2026
+    // (Supabase metas_semanais); meta_mensal = soma das semanas. S1 = toco 01–02/01 (01/01 sexta feriado →
+    // só o sábado 02/01 vende). Demais semanas seg–sáb; 31/01 é domingo.
+    semana_atual: 'S1',
+    L1: {
+      meta_mensal: 110000,
+      semanas: [
+        {id:'S1', label:'Semana 1', periodo:'01/01–02/01', meta:3800, base:3800},{id:'S2', label:'Semana 2', periodo:'04/01–09/01', meta:27900, base:27900},{id:'S3', label:'Semana 3', periodo:'11/01–16/01', meta:23600, base:23600},{id:'S4', label:'Semana 4', periodo:'18/01–23/01', meta:27700, base:27700},{id:'S5', label:'Semana 5', periodo:'25/01–30/01', meta:27000, base:27000},
+      ],
+      vendas: {
+      },
+      marcasA_loja: {},
+      marcasA_indiv: {},
+      tickets: {},
+      pecas: {},
+      cmv: {},
+      vendas_marca: {}
+    },
+    L3: {
+      meta_mensal: 80000,
+      semanas: [
+        {id:'S1', label:'Semana 1', periodo:'01/01–02/01', meta:3700, base:3700},{id:'S2', label:'Semana 2', periodo:'04/01–09/01', meta:23200, base:23200},{id:'S3', label:'Semana 3', periodo:'11/01–16/01', meta:19100, base:19100},{id:'S4', label:'Semana 4', periodo:'18/01–23/01', meta:17100, base:17100},{id:'S5', label:'Semana 5', periodo:'25/01–30/01', meta:16900, base:16900},
+      ],
+      vendas: {
+      },
+      marcasA_loja: {},
+      marcasA_indiv: {},
+      tickets: {},
+      pecas: {},
+      cmv: {},
+      vendas_marca: {}
+    },
+    L4: {
+      meta_mensal: 110000,
+      semanas: [
+        {id:'S1', label:'Semana 1', periodo:'01/01–02/01', meta:3700, base:3700},{id:'S2', label:'Semana 2', periodo:'04/01–09/01', meta:26200, base:26200},{id:'S3', label:'Semana 3', periodo:'11/01–16/01', meta:24100, base:24100},{id:'S4', label:'Semana 4', periodo:'18/01–23/01', meta:30600, base:30600},{id:'S5', label:'Semana 5', periodo:'25/01–30/01', meta:25400, base:25400},
+      ],
+      vendas: {
+      },
+      marcasA_loja: {},
+      marcasA_indiv: {},
+      tickets: {},
+      pecas: {},
+      cmv: {},
+      vendas_marca: {}
+    },
+    L5: {
+      meta_mensal: 80000,
+      semanas: [
+        {id:'S1', label:'Semana 1', periodo:'01/01–02/01', meta:4000, base:4000},{id:'S2', label:'Semana 2', periodo:'04/01–09/01', meta:20200, base:20200},{id:'S3', label:'Semana 3', periodo:'11/01–16/01', meta:15900, base:15900},{id:'S4', label:'Semana 4', periodo:'18/01–23/01', meta:19000, base:19000},{id:'S5', label:'Semana 5', periodo:'25/01–30/01', meta:20900, base:20900},
+      ],
+      vendas: {
+      },
+      marcasA_loja: {},
+      marcasA_indiv: {},
+      tickets: {},
+      pecas: {},
+      cmv: {},
+      vendas_marca: {}
+    },
+    L6: {
+      meta_mensal: 45000,
+      semanas: [
+        {id:'S1', label:'Semana 1', periodo:'01/01–02/01', meta:1500, base:1500},{id:'S2', label:'Semana 2', periodo:'04/01–09/01', meta:11100, base:11100},{id:'S3', label:'Semana 3', periodo:'11/01–16/01', meta:9800, base:9800},{id:'S4', label:'Semana 4', periodo:'18/01–23/01', meta:11900, base:11900},{id:'S5', label:'Semana 5', periodo:'25/01–30/01', meta:10700, base:10700},
+      ],
+      vendas: {
+      },
+      marcasA_loja: {},
+      marcasA_indiv: {},
+      tickets: {},
+      pecas: {},
+      cmv: {},
+      vendas_marca: {}
+    },
+  },
 };
 
 // ─── METADADOS DAS VENDEDORAS ────────────────────────────────────────────────
@@ -3124,6 +3200,7 @@ const METAS_FUTURAS = {
   '2026-10': {L1:160000,L3:90000,L4:160000,L5:90000},
   '2026-11': {L1:170000,L3:75000,L4:145000,L5:90000}, // definidas Athila 03/11 (Black Friday)
   '2026-12': {L1:250000,L3:96000,L4:220000,L5:135000}, // definidas Athila 03/11 (Natal)
+  '2027-01': {L1:110000,L3:80000,L4:110000,L5:80000,L6:45000}, // soma das metas semanais gravadas em 30/12/2026
 };
 
 // ─── TABELAS DE PRÊMIO ───────────────────────────────────────────────────────
