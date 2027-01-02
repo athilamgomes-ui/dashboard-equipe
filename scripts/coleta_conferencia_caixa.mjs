@@ -45,9 +45,10 @@ const URL_RECEBER = B + "financeiro/relatorio_faturas_periodo.asp?tipolanc=receb
 
 const LOJAS = [
   { key: "L1", id: 1, nome: "Casa da Beleza Altamira" },
-  { key: "L3", id: 3, nome: "Casa da Beleza Itaituba" },
+  { key: "L3", id: 3, nome: "MissBeleza Itaituba" },
   { key: "L4", id: 4, nome: "MissBeleza Altamira" },
   { key: "L5", id: 10, nome: "MissBeleza Santarém" },
+  { key: "L6", id: 12, nome: "MissBeleza Express" },   // filial da L5, inaugurada 16/11/2026
 ];
 const ALVO = process.env.ONLY_EMP ? LOJAS.filter(l => String(l.id) === process.env.ONLY_EMP) : LOJAS;
 
@@ -467,7 +468,7 @@ async function coletarMovimentoDiario(page, empId, di, df) {
 // de quem é cada linha.
 const URL_CANCELADAS = B + "faturamento/relatorios/vendas_canceladas_pos/vendas_canceladas_pos.html";
 const NOME_EMPRESA = { 1: "1 – CASA DA BELEZA ALTAMIRA", 3: "3 – CASA DA BELEZA ITAITUBA",
-                       4: "4 – MISSBELEZA ALTAMIRA", 10: "10 – MISSBELEZA SANTAREM" };
+                       4: "4 – MISSBELEZA ALTAMIRA", 10: "10 – MISSBELEZA SANTAREM", 12: "12 – MISSBELEZA EXPRESS" };
 
 async function coletarCanceladas(page, empId, di, df) {
   await page.goto(URL_CANCELADAS, { waitUntil: "domcontentloaded", timeout: 45000 });

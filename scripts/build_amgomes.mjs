@@ -49,7 +49,7 @@ function lerMetasPremiacao(aaaa, mmStr) {
 }
 const LOJA = {
   L1: { emp: "1",  nome: "Casa Beleza Altamira",  cor: "#d97706", chart: "chart_L1", chartTitle: "Casa ATM",      vendTitle: "Casa Altamira" },
-  L3: { emp: "3",  nome: "Casa Beleza Itaituba",  cor: "#0891b2", chart: "chart_L3", chartTitle: "Casa Itaituba", vendTitle: "Casa Itaituba" },
+  L3: { emp: "3",  nome: "Casa Beleza Itaituba",  cor: "#0891b2", chart: "chart_L3", chartTitle: "MissBeleza Itaituba", vendTitle: "MissBeleza Itaituba" },
   L4: { emp: "4",  nome: "MissBeleza Altamira",   cor: "#dc2626", chart: "chart_L4", chartTitle: "MB Altamira",   vendTitle: "MB Altamira" },
   L5: { emp: "10", nome: "MissBeleza Santarém",   cor: "#6366f1", chart: "chart_L5", chartTitle: "MB Santarém",   vendTitle: "MB Santarém" },
   L6: { emp: "12", nome: "MissBeleza Express",    cor: "#0d9488", chart: "chart_L6", chartTitle: "MB Express",    vendTitle: "MB Express" },

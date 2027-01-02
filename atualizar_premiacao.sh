@@ -167,10 +167,10 @@ AVISOS: $(cat /tmp/premiacao_build_warns.txt)"
     git commit -q -m "$MSG
 
 (pipeline determinístico atualizar_premiacao.sh/build_premiacao.mjs)"
-    if git push origin main 2>/tmp/premiacao_push_err.txt; then
+    if git push origin main 2>/tmp/premiacao_push_err.txt || { git pull -q --rebase --autostash origin main 2>>/tmp/premiacao_push_err.txt && git push origin main 2>>/tmp/premiacao_push_err.txt; }; then
       log "push OK."
     else
-      log "ERRO no push:"; tail -3 /tmp/premiacao_push_err.txt
+      log "ERRO no push:"; tail -3 /tmp/premiacao_push_err.txt; PUSH_FALHOU=1
     fi
   fi
 fi
@@ -180,4 +180,5 @@ fi
 
 log "concluído. $RESUMO"
 [ -s /tmp/premiacao_build_warns.txt ] && { log "AVISOS do build:"; cat /tmp/premiacao_build_warns.txt; }
+[ -n "${PUSH_FALHOU:-}" ] && exit 20
 exit 0

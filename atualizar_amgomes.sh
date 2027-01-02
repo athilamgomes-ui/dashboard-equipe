@@ -60,7 +60,7 @@ log "coleta lojas rc=$R1 · vendedores rc=$R2"
 if [ $R1 -ne 0 ] || ! python3 -c "
 import json,sys
 d=json.load(open('/tmp/lojas_out.json'))
-ok=all(str(e) in d and d[str(e)].get('cells') for e in (1,3,4,10))
+ok=all(str(e) in d and d[str(e)].get('cells') for e in (1,3,4,10,12))
 sys.exit(0 if ok else 1)
 " 2>/dev/null; then
   log "ERRO: coleta de lojas falhou/incompleta — PRESERVANDO versão anterior (sem build/commit)."
@@ -194,10 +194,10 @@ if git diff --quiet -- dashboard_amgomes.html; then
 else
   git add dashboard_amgomes.html
   git commit -q -m "dashboard amgomes: atualização $HOJE $(date +%H:%M) (pipeline determinístico)"
-  if git push origin main 2>/tmp/push_err.txt; then
+  if git push origin main 2>/tmp/push_err.txt || { git pull -q --rebase --autostash origin main 2>>/tmp/push_err.txt && git push origin main 2>>/tmp/push_err.txt; }; then
     log "push OK."
   else
-    log "ERRO no push:"; cat /tmp/push_err.txt | tail -5
+    log "ERRO no push:"; cat /tmp/push_err.txt | tail -5; exit 20
   fi
 fi
 log "concluído."
