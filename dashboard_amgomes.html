@@ -231,7 +231,16 @@
 </style>
 </head>
 <body>
-<a href="index.html" class="btn-volta-painel" title="Voltar ao painel">← Painel</a>
+<nav id="menuGrupo" aria-label="Painéis do grupo">
+  <b>A.M. Gomes</b>
+  <a href="index.html">Início</a>
+  <a class="on" href="dashboard_amgomes.html">Vendas</a>
+  <a href="https://athilamgomes-ui.github.io/dashboard-compras-amgomes/dashboard_compras.html">Compras</a>
+  <a href="https://athilamgomes-ui.github.io/financeiro-amgomes/">Financeiro</a>
+  <a href="conferencia_caixa.html">Caixa</a>
+  <a href="dashboard_estoque.html">Estoque</a>
+  <a href="dashboard_premiacao.html">Premiação</a>
+</nav>
 
 <!-- HEADER -->
 <div class="header">
@@ -248,7 +257,7 @@
 <!-- ===== TOPO DO GESTOR ===== -->
 <style>
 #topoGestor{display:grid;gap:10px;margin:0 0 18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){#topoGestor{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}#topoGestor .tg-head{grid-column:1/-1}}
+
 #topoGestor .tg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:700}
 #topoGestor .tg-selo{font-size:12px;font-weight:600;border-radius:8px;padding:3px 8px;background:#dcfce7;color:#166534}
 #topoGestor .tg-selo.velho{background:#fee2e2;color:#991b1b}
@@ -788,15 +797,8 @@ function renderTopo() {
   const idadeH = (Date.now() - new Date(ano, mes - 1, dia, +m[4], +m[5])) / 36e5;  // só para o selo; o horário exibido é o da coleta
   const selo = (idadeH > 48 ? 'atrasado · ' : '') + 'coletado ' + m[1] + '/' + m[2] + ', ' + m[4] + 'h' + m[5];
   const mesNome = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][mes - 1];
-  el.innerHTML = '<div class="tg-head"><span>Vendas do grupo</span><span class="tg-selo' + (idadeH > 48 ? ' velho' : '') + '">' + selo + '</span></div>'
-    + '<div class="tg-card"><div class="tg-mut">' + mesNome + ' até agora</div><div class="tg-num">' + fR(total) + '</div>'
-    + '<div class="tg-mut">de ' + fR(metaT) + ' · ' + pc(total / metaT * 100) + ' da meta</div>'
-    + '<div class="tg-bar"><div style="width:' + Math.min(100, Math.max(1, total / metaT * 100)) + '%"></div></div>'
-    + '<div class="tg-lin"><div><div class="tg-mut">Precisa por dia</div><b style="font-size:18px">' + porDia(total, metaT) + '</b></div>'
-    + '<div style="text-align:right"><div class="tg-mut">Dias abertos restantes</div><b style="font-size:18px">' + restantes + '</b></div></div></div>'
-    + '<div class="tg-card"><b>Para fazer hoje</b>' + (alertas.slice(0, 3).map(a => '<div class="tg-al ' + a[0] + '">' + a[1] + '<div class="tg-mut">' + a[2] + '</div></div>').join('') || '<div class="tg-al am" style="border-left-color:#059669">Nada urgente nos dados coletados.</div>') + '</div>'
-    + '<div class="tg-card"><div class="tg-lin tg-mut" style="border-top:0;padding-top:0"><span>Loja · mês até agora</span><span>precisa por dia</span></div>'
-    + lojas.map(l => '<div class="tg-lin"><span>' + nomes[l.c] + ' · ' + fR(l.v) + '</span><b>' + porDia(l.v, l.meta) + '</b></div>').join('') + '</div>';
+  el.innerHTML = '<div class="tg-card"><b>Para fazer hoje</b>' + (alertas.slice(0, 3).map(a => '<div class="tg-al ' + a[0] + '">' + a[1] + '<div class="tg-mut">' + a[2] + '</div></div>').join('') || '<div class="tg-al am" style="border-left-color:#059669">Nada urgente nos dados coletados.</div>') + '</div>'
+    + (idadeH > 48 ? '<div class="tg-card" style="color:#991b1b;margin-top:8px">Dados atrasados: ' + selo.replace('atrasado · ', '') + '</div>' : '');
 }
 renderTopo();
 
@@ -1271,6 +1273,189 @@ makeStoreChart('chart_L1', 2, '#d97706');  // L1 Casa Beleza Altamira — rank5
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) checkUpdate();
   });
+})();
+</script>
+<!-- MODELO_VENDAS (aprovado 02/01/2027): visão geral + abas. Só lê os dados dos blocos acima. -->
+<style>
+body{padding-left:224px !important}
+#menuGrupo{position:fixed;left:0;top:0;bottom:0;width:200px;background:#fff;border-right:1px solid var(--border);padding:16px 10px;display:flex;flex-direction:column;gap:2px;font-size:14px;z-index:50}
+#menuGrupo b{padding:0 10px 12px}
+#menuGrupo a{padding:8px 10px;border-radius:8px;color:#0f172a;text-decoration:none;white-space:nowrap}
+#menuGrupo a.on{background:#eef2ff;color:#4f46e5;font-weight:600}
+#abas{display:flex;gap:4px;overflow-x:auto;margin-bottom:14px}
+#abas button,#nv .seg button{border:1px solid var(--border);background:#fff;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;border-radius:8px;white-space:nowrap}
+#abas button.on,#nv .seg button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.vista{display:none}.vista.on{display:block}
+#nv .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#nv h2{font-size:18px;margin:0}
+#nv .mut{color:var(--muted);font-size:12px}
+#nv .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#nv .cx{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;min-width:0;font-size:14px}
+#nv .num{font-size:24px;font-weight:700}
+#nv .grade{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media(min-width:1250px){#nv .grade{grid-template-columns:minmax(0,1fr) 340px}}
+#nv table{width:100%;border-collapse:collapse}
+#nv th{font-weight:500;color:var(--muted);font-size:12px;text-align:right;padding:4px 6px}
+#nv td{padding:10px 6px;border-top:1px solid var(--border);text-align:right;white-space:nowrap}
+#nv th:first-child,#nv td:first-child{text-align:left}
+#nv tbody tr{cursor:pointer}#nv tbody tr:hover,#nv tbody tr.on{background:#eef2ff}
+#nv tr button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;font-weight:600}
+#nv .bar{position:relative;height:9px;background:#e2e8f0;border-radius:5px;min-width:130px}
+#nv .bar i{display:block;height:9px;border-radius:5px}
+#nv .bar s{position:absolute;top:-3px;width:2px;height:15px;background:#0f172a}
+#nv .ok{color:#059669}#nv .bad{color:#dc2626}
+#nv .cols{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:8px}
+#nv .cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+#nv .cols i{width:100%;background:#4f46e5;border-radius:3px 3px 0 0}
+#nv .cols span{font-size:10px;color:var(--muted)}
+#nv .sec{margin-top:14px;font-weight:600}
+#nv .lin{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--border);font-size:13px}
+@media(max-width:760px){
+  body{padding-left:0 !important}
+  #menuGrupo{position:static;width:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--border);padding:8px;margin-bottom:10px}
+  #menuGrupo b{display:none}
+  body > .header{padding:12px}
+  body > .header h1{font-size:17px}
+  body > .header p{display:none}
+  #nv .kpis{gap:6px}#nv .kpis .cx{padding:10px}#nv .num{font-size:18px}
+  #nv .tw{overflow-x:auto}
+  #nv th:nth-child(3),#nv td:nth-child(3),#nv th:nth-child(6),#nv td:nth-child(6){display:none}
+  #nv td,#nv th{padding-left:3px;padding-right:3px;font-size:12px}
+}
+</style>
+<script>
+(function(){
+
+// Página de TESTE: lê os números direto do painel atual (dashboard_amgomes.html), sem coleta própria.
+const CODS = ['L5','L4','L1','L3','L6']; // ordem dos arrays do painel
+const NOMES = {L1:'Casa Altamira',L3:'MB Itaituba',L4:'MB Altamira',L5:'MB Santarém',L6:'MB Express'};
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const fR = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const pc = v => v.toLocaleString('pt-BR', {maximumFractionDigits: 1}) + '%';
+const $ = id => document.getElementById(id);
+let D, modo = 'atual', loja = null;
+
+const fechado = d => d.getDay() === 0 || (d.getMonth() === 0 && d.getDate() === 1) || (d.getMonth() === 11 && d.getDate() === 25);
+const abertos = (a, m, de, ate) => { let n = 0; for (let d = de; d <= ate; d++) if (!fechado(new Date(a, m, d))) n++; return n; };
+
+// venda de um mês fechado (ano, mês 0-11) — histórico; null se não houver
+const doMes = (c, a, m) => { const y = D.hist[a]; return y && y[c] && y[c][m] != null ? y[c][m] : null; };
+
+function linhas() {
+  const {ano, mes} = D;
+  if (modo === 'atual') return CODS.map((c, i) => ({c, v: D.acum[i], meta: D.metas[i], margem: D.margem[c]}));
+  const pm = mes === 0 ? 11 : mes - 1, pa = mes === 0 ? ano - 1 : ano;
+  const mg = D.limpa.periodo && D.limpa.periodo.di.slice(3) === String(pm + 1).padStart(2, '0') + '/' + pa;
+  return CODS.map((c, i) => ({c, v: D.faturado[i], antes: doMes(c, pa - 1, pm), margem: mg && D.limpa[c] ? D.limpa[c].margemLimpa : null}));
+}
+
+const variacao = (v, antes) => antes ? '<span class="' + (v >= antes ? 'ok">▲ ' : 'bad">▼ ') + pc(Math.abs(v / antes - 1) * 100) + '</span>' : '—';
+const margemTxt = m => m == null ? '—' : '<span class="' + (m < 0 ? 'bad' : '') + '">' + pc(m) + (m < 0 ? ' ⚠' : '') + '</span>';
+const kpi = (t, v, s) => '<div class="cx"><div class="mut">' + t + '</div><div class="num">' + v + '</div><div class="mut">' + s + '</div></div>';
+
+function desenhar() {
+  const {ano, mes, dia} = D;
+  const L = linhas().sort((a, b) => modo === 'atual' ? b.v / b.meta - a.v / a.meta : b.v - a.v);
+  const total = L.reduce((s, l) => s + l.v, 0);
+  if (!loja) loja = L[0].c;
+  $('bAtual').classList.toggle('on', modo === 'atual');
+  $('bFechado').classList.toggle('on', modo !== 'atual');
+
+  if (modo === 'atual') {
+    const feitos = abertos(ano, mes, 1, dia), resta = abertos(ano, mes, dia + 1, new Date(ano, mes + 1, 0).getDate());
+    const ritmo = feitos / (feitos + resta) * 100;
+    const metaT = L.reduce((s, l) => s + l.meta, 0);
+    const porDia = (v, m) => v >= m ? 'batida' : resta ? fR((m - v) / resta) : '—';
+    $('titulo').textContent = MESES[mes] + ' de ' + ano + ', em andamento';
+    $('kpis').innerHTML = kpi('Vendido', fR(total), pc(total / metaT * 100) + ' da meta') + kpi('Precisa por dia', porDia(total, metaT), 'meta ' + fR(metaT)) + kpi('Dias abertos restantes', resta, feitos + ' já contados');
+    $('th').innerHTML = '<tr><th>Loja</th><th>Vendido</th><th style="text-align:left">Meta do mês</th><th>%</th><th>Falta por dia</th><th>Margem</th></tr>';
+    $('tb').innerHTML = L.map(l => {
+      const p = l.v / l.meta * 100, cor = p >= ritmo ? 'var(--ok)' : p >= ritmo * .8 ? 'var(--warn)' : 'var(--bad)';
+      return tr(l, '<td>' + fR(l.v) + '</td><td><div class="bar"><i style="width:' + Math.min(100, p) + '%;background:' + cor + '"></i><s style="left:' + ritmo + '%"></s></div></td><td>' + pc(p) + '</td><td>' + porDia(l.v, l.meta) + '</td><td>' + margemTxt(l.margem) + '</td>');
+    }).join('');
+    $('nota').textContent = 'O risco preto é onde a loja deveria estar hoje (' + pc(ritmo) + ' do mês). Verde: no ritmo. Laranja: até 20% atrás. Vermelho: mais que isso. Margem do ERP.';
+  } else {
+    const pm = mes === 0 ? 11 : mes - 1, pa = mes === 0 ? ano - 1 : ano;
+    const comBase = L.filter(l => l.antes), vB = comBase.reduce((s, l) => s + l.v, 0), aB = comBase.reduce((s, l) => s + l.antes, 0);
+    const max = Math.max(...L.map(l => Math.max(l.v, l.antes || 0)));
+    $('titulo').textContent = MESES[pm] + ' de ' + pa + ', fechado';
+    $('kpis').innerHTML = kpi('Vendido', fR(total), 'cinco lojas') + kpi('Contra ' + (pa - 1), variacao(vB, aB), 'só lojas que já existiam') + kpi('Lojas em alta', comBase.filter(l => l.v >= l.antes).length + ' de ' + comBase.length, 'vs ' + MESES[pm].toLowerCase() + ' de ' + (pa - 1));
+    $('th').innerHTML = '<tr><th>Loja</th><th>Vendido</th><th style="text-align:left">Tamanho (risco = ' + (pa - 1) + ')</th><th>Um ano antes</th><th>Variação</th><th>Margem ajustada</th></tr>';
+    $('tb').innerHTML = L.map(l => tr(l, '<td>' + fR(l.v) + '</td><td><div class="bar"><i style="width:' + l.v / max * 100 + '%;background:var(--ac)"></i>' + (l.antes ? '<s style="left:' + l.antes / max * 100 + '%"></s>' : '') + '</div></td><td>' + (l.antes ? fR(l.antes) : '—') + '</td><td>' + variacao(l.v, l.antes) + '</td><td>' + margemTxt(l.margem) + '</td>')).join('');
+    $('nota').textContent = 'Todas as barras usam a mesma escala. Margem ajustada deixa de fora produtos com custo errado no cadastro.';
+  }
+  document.querySelectorAll('#tb tr').forEach(r => r.onclick = () => { loja = r.dataset.c; desenhar(); if (innerWidth < 1200) $('det').scrollIntoView({behavior: 'smooth'}); });
+  detalhe();
+}
+const tr = (l, celulas) => '<tr data-c="' + l.c + '" class="' + (l.c === loja ? 'on' : '') + '"><td><button aria-pressed="' + (l.c === loja) + '">' + NOMES[l.c] + '</button></td>' + celulas + '</tr>';
+
+function detalhe() {
+  const c = loja, {ano, mes} = D;
+  // 12 meses fechados até o mês anterior; escala única (maior mês entre todas as lojas)
+  const serie = cod => Array.from({length: 12}, (_, k) => { const d = new Date(ano, mes - 12 + k, 1); return {m: d.getMonth(), v: doMes(cod, d.getFullYear(), d.getMonth()) || 0}; });
+  const topo = Math.max(...CODS.flatMap(x => serie(x).map(s => s.v)));
+  const s = serie(c);
+  const vend = D.vend[c] || [], soma = vend.reduce((a, r) => a + r.v, 0), dif = Math.round(D.acum[CODS.indexOf(c)] - soma);
+  const marcas = Object.entries(D.marcas[c] || {}).sort((a, b) => b[1].rs - a[1].rs).slice(0, 5);
+  const lin = (a, b) => '<div class="lin"><span>' + a + '</span><b>' + b + '</b></div>';
+  $('det').innerHTML = '<b style="font-size:16px">' + NOMES[c] + '</b>'
+    + '<div class="sec">Últimos 12 meses</div><div class="cols">' + s.map(x => '<div title="' + MESES[x.m] + ': ' + fR(x.v) + '"><i style="height:' + x.v / topo * 100 + '%"></i><span>' + MESES[x.m].slice(0, 1) + '</span></div>').join('') + '</div>'
+    + '<div class="mut">Maior mês da loja: ' + fR(Math.max(...s.map(x => x.v))) + ' · mesma escala nas cinco lojas</div>'
+    + '<div class="sec">Vendedores · mês atual</div>' + (vend.map(r => lin(r.n, fR(r.v))).join('') || '<div class="mut">Sem vendas.</div>')
+    + (Math.abs(dif) >= 5 ? lin(dif > 0 ? 'Vendedor padrão' : 'Diferença ERP', (dif < 0 ? '−' : '') + fR(Math.abs(dif))) : '')
+    + '<div class="sec">Marcas que mais faturam</div>' + (marcas.map(([n, m]) => lin(n, fR(m.rs))).join('') || '<div class="mut">Sem dados.</div>')
+    + (D.marcasPer ? '<div class="mut">Período: ' + D.marcasPer.ini + ' a ' + D.marcasPer.fim + '</div>' : '');
+}
+
+const md = document.getElementById('lastUpdate').textContent.match(/(\d\d)\/(\d\d)\/(\d{4})/);
+D = {dia: +md[1], mes: +md[2] - 1, ano: +md[3], acum: maiAcum, faturado, metas, vend: vendedores,
+     margem: topoData.margem || {}, limpa: margemLimpaData, marcas: marcaMetricasData, marcasPer: marcaMetricasData.periodo, hist: FAT_HISTORICO};
+
+// ── monta as telas: visão geral nova + blocos antigos organizados em abas ──
+(function () {
+  const secoes = [...document.querySelectorAll('body > .section')];
+  const topo = document.getElementById('topoGestor');
+  const nv = document.createElement('div'); nv.id = 'nv';
+  nv.innerHTML = '<div class="head"><div><h2 id="titulo">Vendas</h2><div class="mut" id="coleta"></div></div>'
+    + '<div class="seg" role="group" aria-label="Período"><button id="bAtual" class="on">Mês atual</button> <button id="bFechado">Mês anterior</button></div></div>'
+    + '<div class="kpis" id="kpis"></div><div class="grade"><div class="cx"><div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div><div class="mut" id="nota" style="margin-top:8px"></div></div>'
+    + '<aside class="cx" id="det" aria-live="polite"></aside></div>';
+  const abas = [['geral','Visão geral'],['media','Média por dia'],['mes','Mês a mês'],['margem','Margem'],['vend','Vendedores'],['marcas','Marcas'],['graf','Gráficos'],['cartoes','Cartões das lojas']];
+  const barra = document.createElement('div'); barra.id = 'abas';
+  const vistas = {};
+  abas.forEach(([id, nome]) => {
+    vistas[id] = document.createElement('div'); vistas[id].className = 'vista';
+    const b = document.createElement('button'); b.textContent = nome; b.dataset.v = id; b.onclick = () => abrir(id); barra.appendChild(b);
+  });
+  topo.parentNode.insertBefore(barra, topo);
+  barra.after(...Object.values(vistas));
+  vistas.geral.append(nv, topo); topo.style.marginTop = '12px';
+  // cada bloco antigo vai para a sua aba, identificado pelo conteúdo
+  [...secoes[0].children].forEach(el => {
+    const alvo = el.querySelector('#fatDiaGrid') ? 'media' : el.querySelector('#yoyChart') ? 'mes' : el.querySelector('#margemLimpaGrid') ? 'margem'
+      : el.querySelector('[id^="vend_"]') ? 'vend' : el.querySelector('.kpi-card') ? 'cartoes' : el.querySelector('canvas') ? 'graf' : null;
+    if (alvo) vistas[alvo].appendChild(el);
+  });
+  secoes[0].remove();
+  if (secoes[1]) vistas.marcas.appendChild(secoes[1]);
+  function abrir(id) {
+    Object.entries(vistas).forEach(([k, v]) => v.classList.toggle('on', k === id));
+    barra.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === id));
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    if (window.Chart) Object.values(Chart.instances).forEach(c => c.resize());
+  }
+  // gráficos por loja na mesma escala
+  if (window.Chart) {
+    const g = Object.values(Chart.instances).filter(c => c.canvas.id !== 'yoyChart');
+    const max = Math.max(...g.flatMap(c => c.data.datasets.flatMap(d => d.data.map(Number).filter(isFinite))));
+    g.forEach(c => { c.options.scales.y.suggestedMax = max; c.update('none'); });
+  }
+  $('coleta').textContent = 'Coletado ' + document.getElementById('lastUpdate').textContent.replace('Atualizado ', '');
+  $('bAtual').onclick = () => { modo = 'atual'; desenhar(); };
+  $('bFechado').onclick = () => { modo = 'fechado'; desenhar(); };
+  desenhar();
+  abrir(vistas[location.hash.slice(1)] ? location.hash.slice(1) : 'geral');
+})();
 })();
 </script>
 </body>

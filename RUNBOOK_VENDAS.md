@@ -138,3 +138,12 @@ limitação a corrigir: é a única comparação honesta sem recoletar o parcial
 - `#topoGestor` + `renderTopo()` são HTML/JS estáticos em dashboard_amgomes.html, calculados de maiAcum, metas, vendedores e lastUpdate.
 - O build só grava `topoData` (entre `TOPO_INICIO/FIM`): margem por loja e data de `~/.claude/logs/caixa/ultimo_sucesso.txt`.
 - Alertas: margem negativa, caixa sem conferência há 3+ dias, vendedores somando 10%+ acima da loja e, a partir do 5º dia, loja abaixo de 80% do ritmo.
+
+## Layout "tabela de lojas + abas" (aprovado 02/01/2027)
+
+Menu lateral + Visão geral (tabela das 5 lojas, detalhe ao clicar) + abas com os blocos antigos.
+O código mora no fim do `dashboard_amgomes.html`, no bloco `<!-- MODELO_VENDAS -->`, fora dos
+marcadores do build: ele só LÊ os dados e, no navegador, move os blocos antigos para as abas
+(identifica cada um pelo conteúdo: `fatDiaGrid`, `yoyChart`, `margemLimpaGrid`, `vend_*`, `.kpi-card`,
+`canvas`, e a 2ª `.section` = marcas). Bloco novo no painel precisa entrar nesse mapa, senão some.
+Versão anterior: git, commit anterior a esta mudança.
