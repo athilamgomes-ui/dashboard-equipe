@@ -49,7 +49,7 @@ function lerMetasPremiacao(aaaa, mmStr) {
 }
 const LOJA = {
   L1: { emp: "1",  nome: "Casa Beleza Altamira",  cor: "#d97706", chart: "chart_L1", chartTitle: "Casa ATM",      vendTitle: "Casa Altamira" },
-  L3: { emp: "3",  nome: "Casa Beleza Itaituba",  cor: "#0891b2", chart: "chart_L3", chartTitle: "MissBeleza Itaituba", vendTitle: "MissBeleza Itaituba" },
+  L3: { emp: "3",  nome: "MissBeleza Itaituba",  cor: "#0891b2", chart: "chart_L3", chartTitle: "MissBeleza Itaituba", vendTitle: "MissBeleza Itaituba" },
   L4: { emp: "4",  nome: "MissBeleza Altamira",   cor: "#dc2626", chart: "chart_L4", chartTitle: "MB Altamira",   vendTitle: "MB Altamira" },
   L5: { emp: "10", nome: "MissBeleza Santarém",   cor: "#6366f1", chart: "chart_L5", chartTitle: "MB Santarém",   vendTitle: "MB Santarém" },
   L6: { emp: "12", nome: "MissBeleza Express",    cor: "#0d9488", chart: "chart_L6", chartTitle: "MB Express",    vendTitle: "MB Express" },
@@ -318,6 +318,15 @@ ${cards}
   `;
     html = html.slice(0, iIni) + novoGrid + html.slice(iFim);
   }
+}
+
+// ── 4b) Topo do gestor: margem do mês por loja e última conferência de caixa completa ──
+{
+  let caixaOk = null;
+  try { caixaOk = (fs.readFileSync(join(process.env.HOME, ".claude/logs/caixa/ultimo_sucesso.txt"), "utf8").match(/\d{4}-\d{2}-\d{2}/) || [null])[0]; } catch { /* sem log de caixa */ }
+  const topo = { margem: Object.fromEntries(Object.entries(M).map(([k, v]) => [k, v.margem])), caixaOk };
+  if (!html.includes("/* TOPO_INICIO */")) log("aviso: marcador TOPO ausente — topo sem margem/caixa.");
+  html = html.replace(/\/\* TOPO_INICIO \*\/[\s\S]*?\/\* TOPO_FIM \*\//, () => `/* TOPO_INICIO */ const topoData = ${JSON.stringify(topo)}; /* TOPO_FIM */`);
 }
 
 // ── 5) Vendedores (preserva m12 por nome) ──

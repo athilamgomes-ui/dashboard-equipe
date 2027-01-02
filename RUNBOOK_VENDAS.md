@@ -133,3 +133,8 @@ limitação a corrigir: é a única comparação honesta sem recoletar o parcial
   anterior projeta pelo ritmo atual; rótulos de ano derivados do relógio.
 - Marcas e margem da tela de Vendas só recalculam no run ≥17h (até lá mostram o último cálculo, com o período escrito).
 - Premiação (tela de gestão): seletor e visão anual estavam presos em 2026; agora seguem os dados.
+
+## Topo do gestor (aprovado 02/01/2027)
+- `#topoGestor` + `renderTopo()` são HTML/JS estáticos em dashboard_amgomes.html, calculados de maiAcum, metas, vendedores e lastUpdate.
+- O build só grava `topoData` (entre `TOPO_INICIO/FIM`): margem por loja e data de `~/.claude/logs/caixa/ultimo_sucesso.txt`.
+- Alertas: margem negativa, caixa sem conferência há 3+ dias, vendedores somando 10%+ acima da loja e, a partir do 5º dia, loja abaixo de 80% do ritmo.
