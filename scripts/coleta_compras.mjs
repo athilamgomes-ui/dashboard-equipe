@@ -41,6 +41,9 @@ const URL_NFE = "https://linx.microvix.com.br/gestor_web/produtos/entrada_nfe/in
 const pad = n => String(n).padStart(2, "0");
 const fmtBR = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
 const HOJE = new Date();
+// Janela MÓVEL de 12 meses (mês corrente + 11 anteriores), não "desde 01/01": na virada de 2027 o
+// painel nascia sem nenhum histórico. 12 meses mantém a chave de mês (1..12) sem repetição.
+const INI_JANELA = new Date(HOJE.getFullYear(), HOJE.getMonth() - 11, 1);
 
 // Espera a tabela ASP de RESULTADO terminar de renderizar. Os relatórios
 // carregam linhas progressivamente, mas a página do formulário (pré-submit) já
@@ -135,7 +138,7 @@ async function coletaSaldoLoja(page, E) {
     E,
     d60: fmtBR(new Date(HOJE.getTime() - 60 * 86400000)),
     hoje: fmtBR(HOJE),
-    ini: `01/01/${HOJE.getFullYear()}`,
+    ini: fmtBR(INI_JANELA),
   });
   await page.waitForTimeout(300);
 
@@ -228,7 +231,7 @@ async function coletaSaldoParadoLoja(page, E) {
     E,
     d60: fmtBR(new Date(HOJE.getTime() - 60 * 86400000)),
     hoje: fmtBR(HOJE),
-    ini: `01/01/${HOJE.getFullYear()}`,
+    ini: fmtBR(INI_JANELA),
   });
   await page.waitForTimeout(300);
   const nav = page.waitForNavigation({ waitUntil: "load", timeout: 420000 }).catch(() => null);
@@ -349,7 +352,7 @@ async function coletaNotas(page) {
       [...sel.options].forEach(o => o.selected = /\[E\][\s\S]*COMPRA/.test((o.text || "").toUpperCase()));
       try { window.jQuery && window.jQuery(sel).multiselect("refresh"); } catch (e) {}
     }
-  }, { hoje: fmtBR(HOJE), ini: `01/01/${HOJE.getFullYear()}`, empresas: EMPRESAS });
+  }, { hoje: fmtBR(HOJE), ini: fmtBR(INI_JANELA), empresas: EMPRESAS });
   await page.waitForTimeout(400);
 
   await page.evaluate(() => {

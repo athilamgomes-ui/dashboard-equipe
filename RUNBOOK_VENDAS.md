@@ -122,3 +122,13 @@ limitação a corrigir: é a única comparação honesta sem recoletar o parcial
   Atenção: `compras_mensais_rs` usa chave de mês SEM ano (`"2"`, `"8"`), então nunca tente guardar
   dois anos ali sem mudar a chave.
 - **Premiação**: metas do mês novo e estrutura de semanas continuam agênticas (ver o SKILL).
+
+### Virada 2027 (feita em 02/01/2027) — o que NÃO foi automático e já está corrigido no código
+- Vendas: em janeiro o "mês anterior" (dezembro) vem do `fat_historico.json`; rótulo usa o ano anterior;
+  o quadro de capacidade usa o último ano do `FAT_HISTORICO` (saiu a constante `fat2025Total`) e compara
+  com o parcial dos mesmos dias (`anteriorParcial`).
+- Compras: janela MÓVEL de 12 meses (coleta_compras.mjs, build_dashboard.py, reconcilia_transito.py),
+  não mais "desde 01/01". Colunas mensais da tela seguem `periodo.compra_ini`.
+- Financeiro: crescimento YoY usa os meses fechados do ano (neutro até março); loja sem o mês no ano
+  anterior projeta pelo ritmo atual; rótulos de ano derivados do relógio.
+- Marcas e margem da tela de Vendas só recalculam no run ≥17h (até lá mostram o último cálculo, com o período escrito).

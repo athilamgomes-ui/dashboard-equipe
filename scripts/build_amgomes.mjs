@@ -25,7 +25,8 @@ const HTML = join(__dirname, "..", "dashboard_amgomes.html");
 // ── Config (editável) ──
 // Metas mensais: LIDAS da premiação (fonte da verdade) por mês corrente; este é só o FALLBACK
 // caso a leitura falhe (mantido nos valores correntes p/ nunca ranquear com meta errada).
-const META_MENSAL_FALLBACK = { L1: 160000, L3: 90000, L4: 160000, L5: 90000 };
+const META_MENSAL_FALLBACK = { L1: 160000, L3: 90000, L4: 160000, L5: 90000, L6: 90000 };  // L6 = MissBeleza Express (emp 12, inaugurada 16/11/2026): metas por mês em META_L6_POR_MES (definidas pelo Athila 13/11/2026)
+const META_L6_POR_MES = { '2026-11': 90000, '2026-12': 200000 };
 const PREMIACAO_HTML = join(__dirname, "..", "dashboard_premiacao.html");
 // Lê meta_mensal por loja do bloco 'AAAA-MM' do DADOS da premiação. Robusto: meta_mensal é o
 // PRIMEIRO campo de cada bloco de loja, então o regex não cruza pra outra loja. null se não achar.
@@ -39,7 +40,7 @@ function lerMetasPremiacao(aaaa, mmStr) {
     const mProx = resto.slice(1).match(/'\d{4}-\d{2}'\s*:/);   // próxima chave de mês limita o bloco
     const bloco = mProx ? resto.slice(0, mProx.index + 1) : resto;
     const out = {};
-    for (const L of ["L1", "L3", "L4", "L5"]) {
+    for (const L of ["L1", "L3", "L4", "L5", "L6"]) {
       const m = bloco.match(new RegExp(`${L}\\s*:\\s*\\{\\s*meta_mensal\\s*:\\s*(\\d+)`));
       if (m) out[L] = parseInt(m[1], 10);
     }
@@ -51,12 +52,13 @@ const LOJA = {
   L3: { emp: "3",  nome: "Casa Beleza Itaituba",  cor: "#0891b2", chart: "chart_L3", chartTitle: "Casa Itaituba", vendTitle: "Casa Itaituba" },
   L4: { emp: "4",  nome: "MissBeleza Altamira",   cor: "#dc2626", chart: "chart_L4", chartTitle: "MB Altamira",   vendTitle: "MB Altamira" },
   L5: { emp: "10", nome: "MissBeleza Santarém",   cor: "#6366f1", chart: "chart_L5", chartTitle: "MB Santarém",   vendTitle: "MB Santarém" },
+  L6: { emp: "12", nome: "MissBeleza Express",    cor: "#0d9488", chart: "chart_L6", chartTitle: "MB Express",    vendTitle: "MB Express" },
 };
-const ORDEM_ARR = ["L5", "L4", "L1", "L3"];   // ordem dos arrays faturado/maiAcum/metas e idx do chart
-const IDX = { L5: 0, L4: 1, L1: 2, L3: 3 };
+const ORDEM_ARR = ["L5", "L4", "L1", "L3", "L6"];   // ordem dos arrays faturado/maiAcum/metas e idx do chart
+const IDX = { L5: 0, L4: 1, L1: 2, L3: 3, L6: 4 };
 const PESO_DIA = { 0: 0, 1: 19, 2: 16, 3: 15, 4: 16, 5: 16, 6: 18 }; // getDay() → peso (Dom=0)
 const MES_ABBR = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-const MEDALHA = ["🥇", "🥈", "🥉", "4º"];
+const MEDALHA = ["🥇", "🥈", "🥉", "4º", "5º"];
 
 const log = (...a) => console.error("[build]", ...a);
 const die = (m) => { log("ERRO:", m); process.exit(1); };
@@ -81,7 +83,7 @@ try {
   const _v = JSON.parse(fs.readFileSync(arqVend, "utf8"));
   if (_v && typeof _v === "object") vendData = _v;
 } catch { /* vend_out ausente/inválido → vendData {} → preserva bloco anterior */ }
-const vendVazio = !["L1", "L3", "L4", "L5"].some(L => Array.isArray(vendData[L]) && vendData[L].length);
+const vendVazio = !["L1", "L3", "L4", "L5", "L6"].some(L => Array.isArray(vendData[L]) && vendData[L].length);
 let html = fs.readFileSync(HTML, "utf8");
 
 // ── Data/hora atuais ──
@@ -99,8 +101,9 @@ const diaHoje = agora.getDate();
 // ── Metas mensais do mês corrente, LIDAS da premiação (alinha o ranking com o dashboard de premiação) ──
 const metasPrem = lerMetasPremiacao(aaaa, mm);
 const META_MENSAL = { ...META_MENSAL_FALLBACK, ...(metasPrem || {}) };
-if (metasPrem && Object.keys(metasPrem).length === 4)
-  log(`metas mensais lidas da premiação (${aaaa}-${mm}): ` + ["L1", "L3", "L4", "L5"].map(k => `${k} ${(META_MENSAL[k] / 1000)}k`).join(" · "));
+if (!(metasPrem && metasPrem.L6)) META_MENSAL.L6 = META_L6_POR_MES[`${aaaa}-${mm}`] ?? META_MENSAL_FALLBACK.L6;  // premiação ainda não tem a L6
+if (metasPrem && Object.keys(metasPrem).length === 5)
+  log(`metas mensais lidas da premiação (${aaaa}-${mm}): ` + ["L1", "L3", "L4", "L5", "L6"].map(k => `${k} ${(META_MENSAL[k] / 1000)}k`).join(" · "));
 else
   log(`⚠️ metas da premiação incompletas/não lidas p/ ${aaaa}-${mm} — usando ${metasPrem ? "parcial+fallback" : "fallback"}: ` + JSON.stringify(META_MENSAL));
 
@@ -119,10 +122,11 @@ log(`período: 01..${dd}/${mm}/${aaaa} · fração do mês = ${(fracMes * 100).t
 const M = {};
 for (const [k, info] of Object.entries(LOJA)) {
   const cells = lojasData?.[info.emp]?.cells;
-  if (!cells) die(`empresa ${info.emp} (${k}) ausente em ${arqLojas}`);
-  const vliq = intBR(cells[5]);
-  const qtd = intBR(cells[1]);
-  const margem = floatBR(cells[8]);
+  // L6 (Express, emp 12): o relatório do ERP só lista a loja depois da 1ª venda → ausente = zero (não é erro).
+  if (!cells && k !== "L6") die(`empresa ${info.emp} (${k}) ausente em ${arqLojas}`);
+  const vliq = cells ? intBR(cells[5]) : 0;
+  const qtd = cells ? intBR(cells[1]) : 0;
+  const margem = cells ? floatBR(cells[8]) : 0;
   const metaMensal = META_MENSAL[k];
   const metaPeriodo = Math.round(metaMensal * fracMes);
   const pct = metaPeriodo > 0 ? (vliq / metaPeriodo) * 100 : 0;
@@ -130,7 +134,7 @@ for (const [k, info] of Object.entries(LOJA)) {
 }
 
 // Sanity-check: pelo menos 1 loja com venda > 0 e 4 lojas presentes
-if (Object.keys(M).length !== 4) die("faltam lojas");
+if (Object.keys(M).length !== 5) die("faltam lojas");
 if (Object.values(M).every(m => m.vliq === 0)) die("todas as lojas com V.Líquida 0 — coleta suspeita, abortando");
 
 // ── Sanity: soma dos vendedores × acumulado da loja (não-fatal; tolerância 5% ou R$ 1.000) ──
@@ -138,7 +142,7 @@ if (Object.values(M).every(m => m.vliq === 0)) die("todas as lojas com V.Líquid
   const SANITY_FILE = "/tmp/amgomes_sanity_warn.txt";
   const avisos = [];
   for (const k of Object.keys(LOJA)) {
-    const arr = (vendData[k] || []).filter(x => x && x.n && Number.isFinite(Number(x.v)));
+    const arr = (Array.isArray(vendData[k]) ? vendData[k] : []).filter(x => x && x.n && Number.isFinite(Number(x.v)));
     if (!arr.length) continue; // coleta de vendedores vazia p/ esta loja — check pulado
     const soma = Math.round(arr.reduce((s, x) => s + Number(x.v), 0));
     const ref = M[k].vliq;
@@ -212,13 +216,19 @@ const novoGrid = `  <div class="grid4" style="margin-bottom:16px;">\n` +
 
 // ── 3) Arrays faturado / maiAcum / metas ──
 // faturado = mês fechado anterior (lido do fatMensal já atualizado)
+const anoMesAnt = mesIdx === 0 ? aaaa - 1 : aaaa;
 let faturadoArr;
 {
-  const mFat = html.match(/atual:\s*\{[\s\S]*?L1:\s*\[([^\]]*)\][\s\S]*?L3:\s*\[([^\]]*)\][\s\S]*?L4:\s*\[([^\]]*)\][\s\S]*?L5:\s*\[([^\]]*)\]/);
+  const mFat = html.match(/atual:\s*\{[\s\S]*?L1:\s*\[([^\]]*)\][\s\S]*?L3:\s*\[([^\]]*)\][\s\S]*?L4:\s*\[([^\]]*)\][\s\S]*?L5:\s*\[([^\]]*)\][\s\S]*?L6:\s*\[([^\]]*)\]/);
   const prevIdx = mesIdx - 1; // índice 0-based do mês anterior dentro do array (Jan=0)
-  if (mFat && prevIdx >= 0) {
+  if (prevIdx < 0) {
+    // Janeiro: o mês anterior é DEZEMBRO do ano fechado, que o fatMensal já não guarda.
+    const h = JSON.parse(fs.readFileSync(join(__dirname, "..", "fat_historico.json"), "utf8")).anos[String(aaaa - 1)];
+    if (!h) die(`fat_historico.json sem o ano ${aaaa - 1} — não dá para saber o dezembro fechado`);
+    faturadoArr = ORDEM_ARR.map(k => h[k]?.[11] ?? 0);
+  } else if (mFat) {
     const get = g => g.split(",").map(x => intBR(x.trim()));
-    const a = { L1: get(mFat[1]), L3: get(mFat[2]), L4: get(mFat[3]), L5: get(mFat[4]) };
+    const a = { L1: get(mFat[1]), L3: get(mFat[2]), L4: get(mFat[3]), L5: get(mFat[4]), L6: get(mFat[5]) };
     faturadoArr = ORDEM_ARR.map(k => a[k]?.[prevIdx] ?? 0);
   } else {
     // fallback: mantém o faturado atual do HTML
@@ -230,7 +240,7 @@ const maiAcumArr = ORDEM_ARR.map(k => M[k].vliq);
 const metasArr = ORDEM_ARR.map(k => META_MENSAL[k]);
 
 html = html.replace(/const faturado = \[[^\]]*\];[^\n]*/,
-  `const faturado = [${faturadoArr.join(", ")}];   // ${mesAntLabel}/${aaaa} — mês completo`);
+  `const faturado = [${faturadoArr.join(", ")}];   // ${mesAntLabel}/${anoMesAnt} — mês completo`);
 html = html.replace(/const maiAcum  = \[[^\]]*\];[^\n]*/,
   `const maiAcum  = [${maiAcumArr.join(", ")}];   // ${mesLabel}/${aaaa} — acum 01–${dd}/${mm} (V. Líquida — Vendas por Lojas)`);
 html = html.replace(/const metas    = \[[^\]]*\];[^\n]*/,
@@ -238,12 +248,12 @@ html = html.replace(/const metas    = \[[^\]]*\];[^\n]*/,
 
 // ── 4) Rótulos e ordem dos gráficos ──
 html = html.replace(/labels: \[[^\]]*Acum[^\]]*\],/,
-  `labels: ['${mesAntLabel}/${String(aaaa).slice(2)}', '${mesLabel} Acum', 'Meta ${mesLabel}'],`);
+  `labels: ['${mesAntLabel}/${String(anoMesAnt).slice(2)}', '${mesLabel} Acum', 'Meta ${mesLabel}'],`);
 {
   const novoCharts = ranking.map(m =>
     `makeStoreChart('${m.chart}', ${IDX[m.loja]}, '${m.cor}');  // ${m.loja} ${m.nome} — rank${m.rank}`
   ).join("\n");
-  html = html.replace(/(makeStoreChart\('chart_L\d+', \d+, '#[0-9a-fA-F]+'\);[^\n]*\n?){4}/, novoCharts + "\n");
+  html = html.replace(/(makeStoreChart\('chart_L\d+', \d+, '#[0-9a-fA-F]+'\);[^\n]*\n?){4,5}/, novoCharts + "\n");
 }
 
 // ── 4b) Cards dos gráficos (DOM) na MESMA ordem do ranking dos KPIs (lojas correspondem 1-a-1) ──
@@ -256,7 +266,7 @@ html = html.replace(/labels: \[[^\]]*Acum[^\]]*\],/,
     const yy2 = String(aaaa).slice(2);
     const cards = ranking.map(m =>
 `    <div class="card">
-      <div class="card-title"><span>📊</span> ${m.chartTitle} · ${mesAntLabel}/${yy2} · ${mesLabel} Acum · Meta</div>
+      <div class="card-title"><span>📊</span> ${m.chartTitle} · ${mesAntLabel}/${String(anoMesAnt).slice(2)} · ${mesLabel} Acum · Meta</div>
       <div style="position:relative;height:180px;"><canvas id="${m.chart}"></canvas></div>
     </div>`).join("\n");
     const novoGrid =
@@ -331,7 +341,7 @@ if (vendVazio) {
     } catch (e) { log("aviso: não consegui parsear vendedores antigos p/ m12: " + e.message); }
   }
   const linhasLoja = loja => {
-    const arr = (vendData[loja] || []).filter(x => x && x.n);
+    const arr = (Array.isArray(vendData[loja]) ? vendData[loja] : []).filter(x => x && x.n);
     return arr.map(v => {
       const nome = primeiroNome(v.n);
       const m12 = m12Map[loja]?.[nome.toLowerCase()];
@@ -354,6 +364,9 @@ ${linhasLoja("L4")}
   ],
   L5: [
 ${linhasLoja("L5")}
+  ],
+  L6: [
+${linhasLoja("L6")}
   ]
 };
 `;
@@ -366,7 +379,7 @@ ${linhasLoja("L5")}
   const iIni = html.indexOf(mIni), iFim = html.indexOf(mFim);
   let mm = null;
   try { mm = JSON.parse(fs.readFileSync("/tmp/marca_metricas.json", "utf8")); } catch { /* ausente */ }
-  const temDados = mm && ["L1", "L3", "L4", "L5"].some(L => mm[L] && Object.keys(mm[L]).length);
+  const temDados = mm && ["L1", "L3", "L4", "L5", "L6"].some(L => mm[L] && Object.keys(mm[L]).length);
   if (iIni < 0 || iFim < 0) {
     log("aviso: marcadores MARCAMETRICAS ausentes — Top 10 marcas não atualizado.");
   } else if (!temDados) {
@@ -375,7 +388,7 @@ ${linhasLoja("L5")}
     const ordem = ranking.map(m => m.loja);
     const titulo = {}; ranking.forEach(m => { titulo[m.loja] = m.vendTitle; });
     const dataObj = { geradoEm: mm.geradoEm || "", periodo: mm.periodo || {}, ordem, titulo };
-    for (const L of ["L1", "L3", "L4", "L5"]) dataObj[L] = mm[L] || {};
+    for (const L of ["L1", "L3", "L4", "L5", "L6"]) dataObj[L] = mm[L] || {};
     html = html.slice(0, iIni + mIni.length) + ` const marcaMetricasData = ${JSON.stringify(dataObj)}; ` + html.slice(iFim);
     const p = mm.periodo || {};
     if (p.ini && p.fim) html = html.replace(/(<span id="topMarcasPeriodo"[^>]*>)[^<]*(<\/span>)/, `$1${p.ini} a ${p.fim}$2`);
@@ -390,14 +403,14 @@ ${linhasLoja("L5")}
   const iIni = html.indexOf(mIni), iFim = html.indexOf(mFim);
   let ml = null;
   try { ml = JSON.parse(fs.readFileSync("/tmp/margem_limpa.json", "utf8")); } catch { /* ausente */ }
-  const temDados = ml && ["L1", "L3", "L4", "L5"].some(L => ml[L] && typeof ml[L].margemLimpa === "number");
+  const temDados = ml && ["L1", "L3", "L4", "L5", "L6"].some(L => ml[L] && typeof ml[L].margemLimpa === "number");
   if (iIni < 0 || iFim < 0) {
     log("aviso: marcadores MARGEMLIMPA ausentes — card não atualizado.");
   } else if (!temDados) {
     log("aviso: margem_limpa.json indisponível — margem descontaminada PRESERVADA (não atualizada).");
   } else {
     html = html.slice(0, iIni + mIni.length) + ` const margemLimpaData = ${JSON.stringify(ml)}; ` + html.slice(iFim);
-    const lojas = ["L1", "L3", "L4", "L5"].filter(L => ml[L]);
+    const lojas = ["L1", "L3", "L4", "L5", "L6"].filter(L => ml[L]);
     log(`Margem descontaminada atualizada (${lojas.map(L => `${L} ${ml[L].margemRaw}→${ml[L].margemLimpa}%`).join(" · ")}).`);
   }
 }
