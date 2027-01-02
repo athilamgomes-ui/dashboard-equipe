@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Premiação 2026 — Grupo A.M. Gomes</title>
+<title>Premiação — Grupo A.M. Gomes</title>
 <style>
 :root {
   --bg:#0f172a; --bg2:#1e293b; --bg3:#334155;
@@ -212,7 +212,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <div class="hdr">
   <div>
     <h1>Dashboard de Premiação — Grupo A.M. Gomes</h1>
-    <div class="hdr-sub" id="hdr-sub">Maio 2026</div>
+    <div class="hdr-sub" id="hdr-sub"></div>
   </div>
   <select class="mes-sel" id="mes-sel" onchange="setMes(this.value)">
     <option value="2026-05">Maio 2026</option>
@@ -223,6 +223,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
     <option value="2026-10">Outubro 2026</option>
     <option value="2026-11">Novembro 2026</option>
     <option value="2026-12">Dezembro 2026</option>
+    <option value="2027-01">Janeiro 2027</option>
   </select>
 </div>
 
@@ -4493,12 +4494,12 @@ function renderLoja(mesKey, lojaKey) {
 // ─── RENDER VISÃO ANUAL ───────────────────────────────────────────────────────
 
 function renderAnual() {
-  const meses = ['2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
-  const mesNomes = {
-    '2026-05':'Mai','2026-06':'Jun','2026-07':'Jul','2026-08':'Ago',
-    '2026-09':'Set','2026-10':'Out','2026-11':'Nov','2026-12':'Dez'
-  };
-  const lojas = ['L1','L3','L4','L5'];
+  const anoV = curMes.slice(0, 4);
+  const abrev = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  // 2026 começa em maio (início do painel); anos seguintes, em janeiro
+  const meses = abrev.map((_, i) => anoV + '-' + String(i + 1).padStart(2, '0')).filter(m => m >= '2026-05');
+  const mesNomes = Object.fromEntries(meses.map(m => [m, abrev[+m.slice(5) - 1]]));
+  const lojas = ['L1','L3','L4','L5','L6'];
 
   // Tabela: loja × mês  → faturamento e prêmios
   let thCols = meses.map(m=>`<th>${mesNomes[m]}</th>`).join('');
@@ -4578,7 +4579,7 @@ function renderAnual() {
     </div>`).join('');
 
   return `
-  <div class="nota" style="margin-top:16px">Visão consolidada maio–dezembro 2026. Meses futuros serão preenchidos automaticamente via ERP. Clique em uma aba de loja para ver detalhes.</div>
+  <div class="nota" style="margin-top:16px">Visão consolidada ${mesNomes[meses[0]]}–Dez ${anoV}. Meses futuros serão preenchidos automaticamente via ERP. Clique em uma aba de loja para ver detalhes.</div>
 
   <div class="sec-ttl">Faturamento por loja × mês</div>
   <div class="annual-table-wrap">
@@ -4591,7 +4592,7 @@ function renderAnual() {
     </table>
   </div>
 
-  <div class="sec-ttl">Top 10 vendedoras — acumulado ${mesNomes[meses[0]]}–${ultimoMesComDados?mesNomes[ultimoMesComDados]:'—'} 2026</div>
+  <div class="sec-ttl">Top 10 vendedoras — acumulado ${mesNomes[meses[0]]}–${ultimoMesComDados?mesNomes[ultimoMesComDados]:'—'} ${anoV}</div>
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;max-width:640px">
     ${rankHtml}
   </div>
@@ -4599,12 +4600,12 @@ function renderAnual() {
   <div class="sec-ttl">Resumo de metas futuras configuradas</div>
   <div class="annual-table-wrap">
     <table class="annual-table">
-      <thead><tr><th style="text-align:left">Loja</th>${['2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'].map(m=>`<th>${mesNomes[m]}</th>`).join('')}</tr></thead>
+      <thead><tr><th style="text-align:left">Loja</th>${meses.filter(m => METAS_FUTURAS[m]).map(m=>`<th>${mesNomes[m]}</th>`).join('')}</tr></thead>
       <tbody>
         ${lojas.map(lk=>{
-          const cells2 = ['2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'].map(mk=>{
+          const cells2 = meses.filter(m => METAS_FUTURAS[m]).map(mk=>{
             const m = METAS_FUTURAS[mk];
-            return `<td class="cell-muted">${m?fR(m[lk]):'—'}</td>`;
+            return `<td class="cell-muted">${m&&m[lk]?fR(m[lk]):'—'}</td>`;
           }).join('');
           return `<tr><td class="loja-col" style="color:${LOJAS_BASE[lk].cor}">${LOJAS_BASE[lk].nome}</td>${cells2}</tr>`;
         }).join('')}
@@ -6766,11 +6767,20 @@ let curMes = (function() {
 })();
 let curTab = 'L1';
 
+// Opções de mês novas entram sozinhas no seletor (virada de mês/ano)
+(function() {
+  const sel = document.getElementById('mes-sel'); if (!sel) return;
+  const nomes = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  Object.keys(DADOS).filter(k => DADOS[k]).sort().forEach(k => {
+    if (!sel.querySelector('option[value="' + k + '"]')) sel.add(new Option(nomes[+k.slice(5) - 1] + ' ' + k.slice(0, 4), k));
+  });
+})();
+
 function setMes(m) {
   curMes = m;
   const _sel = document.getElementById('mes-sel'); if (_sel) _sel.value = m;
   document.getElementById('hdr-sub').textContent =
-    {'05':'Maio','06':'Junho','07':'Julho','08':'Agosto','09':'Setembro','10':'Outubro','11':'Novembro','12':'Dezembro'}[m.slice(5)] + ' 2026';
+    {'05':'Maio','06':'Junho','07':'Julho','08':'Agosto','09':'Setembro','10':'Outubro','11':'Novembro','12':'Dezembro','01':'Janeiro','02':'Fevereiro','03':'Março','04':'Abril'}[m.slice(5)] + ' ' + m.slice(0,4);
   rerender();
 }
 
