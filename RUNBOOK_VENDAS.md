@@ -132,3 +132,4 @@ limitação a corrigir: é a única comparação honesta sem recoletar o parcial
 - Financeiro: crescimento YoY usa os meses fechados do ano (neutro até março); loja sem o mês no ano
   anterior projeta pelo ritmo atual; rótulos de ano derivados do relógio.
 - Marcas e margem da tela de Vendas só recalculam no run ≥17h (até lá mostram o último cálculo, com o período escrito).
+- Premiação (tela de gestão): seletor e visão anual estavam presos em 2026; agora seguem os dados.
